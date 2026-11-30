@@ -1,7 +1,7 @@
 // Run: npm test  (Node's built-in test runner with TypeScript type stripping)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeQuests, completeEq, fresh, need, step, tick, type Msg } from './logic.ts';
+import { activeQuests, completeEq, fresh, migrate, need, reward, step, tick, type Msg } from './logic.ts';
 
 const at = (s: string) => new Date(s);
 const rnd = () => 0.5;
@@ -76,4 +76,33 @@ test('death drops a level and halves gold', () => {
   assert.equal(g.lv, 4);
   assert.equal(g.gold, 50);
   assert.ok(need(1) > 0);
+});
+
+test('a habit kept 7 days in a row becomes a shadow that boosts rewards', () => {
+  const g = fresh(at('2026-12-01T10:00')), m: Msg[] = [];
+  tick(g, at('2026-12-01T10:00'), m, rnd);
+  const base = reward(g, g.quests[0])[0];
+  for (let i = 0; i < 7; i++) {
+    step(g, 'q0', 'all', m);
+    tick(g, new Date(at('2026-12-01T10:00').getTime() + (i + 1) * 864e5), m, rnd);
+  }
+  assert.equal(g.shadows.length, 1);
+  assert.equal(g.shadows[0].from, 'q0');
+  assert.ok(m.some(x => x.shadow));
+  assert.ok(g.ach.includes('shadow'));
+  g.penalty = false; g.streak = 0;
+  assert.ok(reward(g, g.quests[0])[0] > base);
+});
+
+test('rank change produces an awakening message and old saves migrate', () => {
+  const g = fresh(), m: Msg[] = [];
+  tick(g, new Date(), m, rnd);
+  g.lv = 9; g.xp = need(9) - 1;
+  for (const q of g.quests) step(g, q.id, 'all', m);
+  assert.ok(m.some(x => x.rank === 'D'));
+  const old: any = { ...fresh(), v: 1 };
+  delete old.look; delete old.shadows;
+  const mg = migrate(old)!;
+  assert.equal(mg.v, 2);
+  assert.deepEqual(mg.shadows, []);
 });

@@ -6,12 +6,15 @@ import { useFonts, RussoOne_400Regular } from '@expo-google-fonts/russo-one';
 import { Exo2_400Regular, Exo2_500Medium, Exo2_700Bold } from '@expo-google-fonts/exo-2';
 import {
   activeQuests, addQuest, buy, completeEq, daysLeftInWeek, fresh, JOBS, need, rankOf, removeQuest, reward, SHOP, spendPoint,
-  STAT_KEYS, STATS, step, tick, titleOf, topStat, ymd, type Game, type Msg, type Quest, type StatKey,
+  STAT_KEYS, STATS, step, tick, titleOf, topStat, ymd, ACHIEVEMENTS, EYE_COLORS, HAIR_COLORS, HAIR_STYLES, SKINS, SHADOW_BONUS, SHADOW_DAYS, setLook, shadowMult, type Game, type Look, type Msg, type Quest, type StatKey,
 } from './src/game/logic';
 import { loadGame, saveGame } from './src/storage';
+import Avatar from './src/components/Avatar';
 import { setupNotifications, syncNotifications } from './src/notifications';
 
-const C = { bg: '#04060c', win: 'rgba(10,24,44,0.92)', cy: '#4fd8ff', ink: '#e6f6ff', mut: '#8fb3c9', red: '#ff3b5c', gold: '#ffd166', field: '#02101d' };
+const C = { vio: '#b388ff', bg: '#04060c', win: 'rgba(10,24,44,0.92)', cy: '#4fd8ff', ink: '#e6f6ff', mut: '#8fb3c9', red: '#ff3b5c', gold: '#ffd166', field: '#02101d' };
+const TIERS = ['E', 'D', 'C', 'B', 'A', 'S'];
+const tierOf = (lv: number) => TIERS.indexOf(rankOf(lv)[1]);
 const F = { d: 'RussoOne_400Regular', r: 'Exo2_400Regular', m: 'Exo2_500Medium', b: 'Exo2_700Bold' };
 
 export default function App() {
@@ -29,6 +32,7 @@ function Main() {
   const [queue, setQueue] = useState<Msg[]>([]);
   const [now, setNow] = useState(Date.now());
   const [adding, setAdding] = useState(false);
+  const [styling, setStyling] = useState(false);
   const ref = useRef<Game | null>(null);
 
   const commit = useCallback((next: Game, msgs: Msg[]) => {
@@ -81,6 +85,10 @@ function Main() {
           <Text style={s.sub}>Ти обраний гравцем. Виконуй щоденні завдання — або отримаєш штраф.</Text>
 
           <Win title="СТАТУС">
+            <View style={s.avatarBox}>
+              <Avatar lv={g.lv} st={g.st} hp={g.hp} look={g.look} shadows={g.shadows.length} streak={g.streak} rankColor={r[2]} tier={tierOf(g.lv)} size={230} />
+              <Pressable onPress={() => setStyling(true)} style={s.styleBtn} hitSlop={8}><Text style={[s.small, { color: C.cy }]}>Вигляд ✎</Text></Pressable>
+            </View>
             <View style={s.who}>
               <View style={[s.rank, { borderColor: r[2], shadowColor: r[2] }]}><Text style={[s.rankT, { color: r[2], textShadowColor: r[2] }]}>{r[1]}</Text></View>
               <View style={{ flex: 1 }}>
@@ -122,6 +130,34 @@ function Main() {
 
           {g.boss && <BossCard g={g} />}
 
+          <Win title="ТІНІ" tone={C.vio}>
+            {g.shadows.length ? <>
+              <Text style={[s.small, { marginBottom: 8 }]}>Звички, які ти тримав {SHADOW_DAYS} днів поспіль, стали тінями. Разом вони дають +{Math.round((shadowMult(g) - 1) * 100)}% EXP і золота.</Text>
+              {g.shadows.map(sh => (
+                <View key={sh.id} style={s.item}>
+                  <View style={s.shadowDot} />
+                  <View style={{ flex: 1 }}><Text style={s.qt}>{sh.name}</Text><Text style={s.small}>{STATS[sh.stat]} · пробуджена {sh.born}</Text></View>
+                  <Text style={[s.small, { color: C.vio }]}>+{SHADOW_BONUS * 100}%</Text>
+                </View>
+              ))}
+            </> : <Text style={s.small}>Тримай будь-яку звичку {SHADOW_DAYS} днів поспіль, і вона стане твоєю тінню: з'явиться поруч з аватаром і назавжди даватиме +{SHADOW_BONUS * 100}% до нагород. Прогрес видно під кожним завданням.</Text>}
+          </Win>
+
+          <Win title="ДОСЯГНЕННЯ" tone={C.gold}>
+            <Text style={[s.small, { marginBottom: 8 }]}>Відкрито {g.ach.length} з {ACHIEVEMENTS.length} · кожне +25 ◆</Text>
+            <View style={s.achGrid}>
+              {ACHIEVEMENTS.map(a => {
+                const on = g.ach.includes(a.id);
+                return (
+                  <View key={a.id} style={[s.ach, on && { borderColor: C.gold, backgroundColor: '#ffd16614' }]}>
+                    <Text style={[s.achName, { color: on ? C.gold : C.mut }]}>{on ? a.name : '???'}</Text>
+                    <Text style={[s.small, { fontSize: 12, lineHeight: 16 }]}>{a.desc}</Text>
+                  </View>
+                );
+              })}
+            </View>
+          </Win>
+
           <Win title="МАГАЗИН">
             {SHOP.map(([name, price], i) => (
               <View key={name} style={s.item}>
@@ -147,6 +183,8 @@ function Main() {
               'Раз на день (9:00–21:00) — позачергове завдання на 2 години: +60 EXP, +30 ◆, +1 характеристика. Провал: −10 HP.',
               'Щотижня — бос. Завдання б’ють його; переміг до неділі: +200 EXP, +100 ◆, +3 очки. Не встиг: −25 HP.',
               'HP 0 — смерть: −1 рівень і половина золота.',
+              `Звичка ${SHADOW_DAYS} днів поспіль стає тінню: вона з'являється поруч з аватаром і дає +${SHADOW_BONUS * 100}% до нагород.`,
+              'Аватар росте разом з тобою: одяг змінюється з рангом, Сила робить плечі ширшими, Спритність додає швидкість, Інтелект запалює очі, Сприйняття — іскри навколо.',
               'Телефон нагадає о 20:00 і 23:00, про позачергові завдання і про боса.',
             ].map((t, i) => <Text key={i} style={[s.small, { marginBottom: 6 }]}>• {t}</Text>)}
             <ResetBtn onReset={() => commit(fresh(), [])} />
@@ -155,6 +193,7 @@ function Main() {
       </SafeAreaView>
 
       <AddQuest visible={adding} onClose={() => setAdding(false)} onAdd={(n, c, u, st) => { apply(d => addQuest(d, n, c, u, st)); setAdding(false); }} />
+      <LookModal visible={styling} g={g} onClose={() => setStyling(false)} onSave={look => { apply(d => setLook(d, look)); setStyling(false); }} />
       <SystemModal msg={queue[0]} onOk={() => setQueue(q => q.slice(1))} />
     </View>
   );
@@ -201,7 +240,7 @@ function QuestRow({ g, q, onStep, onDelete }: { g: Game; q: Quest; onStep: (d: n
       <View style={s.row}>
         <View style={{ flex: 1, paddingRight: 8 }}>
           <Text style={[s.qt, q.pen && { color: '#ffb3c0' }]}>{q.name}{done && <Text style={{ color: C.cy, fontSize: 12 }}>  [ВИКОНАНО]</Text>}</Text>
-          <Text style={s.small}>{STATS[q.stat]} · +{x} EXP · +{gold} ◆</Text>
+          <Text style={s.small}>{STATS[q.stat]} · +{x} EXP · +{gold} ◆{!q.pen && (g.shadows.some(sh => sh.from === q.id) ? <Text style={{ color: C.vio }}> · тінь ✦</Text> : (q.sk || 0) > 0 ? <Text style={{ color: C.vio }}> · тінь {q.sk}/{SHADOW_DAYS}</Text> : null)}</Text>
         </View>
         {!q.pen && <Pressable onPress={onDelete} hitSlop={8} style={s.del}><Text style={{ color: C.mut, fontSize: 18 }}>×</Text></Pressable>}
       </View>
@@ -299,11 +338,54 @@ function SystemModal({ msg, onOk }: { msg?: Msg; onOk: () => void }) {
     <Modal visible={!!msg} transparent animationType="fade" onRequestClose={onOk}>
       <View style={s.ov}>
         {msg && <View style={{ width: '100%', maxWidth: 420 }}>
-          <Win title={msg.title} tone={msg.red ? C.red : C.cy}>
+          <Win title={msg.title} tone={msg.red ? C.red : msg.shadow ? C.vio : msg.rank ? rankColor(msg.rank) : C.cy}>
+            {msg.rank && <Text style={[s.bigRank, { color: rankColor(msg.rank), textShadowColor: rankColor(msg.rank) }]}>{msg.rank}</Text>}
+            {msg.shadow && <Text style={[s.bigRank, { color: C.vio, textShadowColor: C.vio, fontSize: 64, lineHeight: 76 }]}>✦</Text>}
             <Text style={[s.txt, { textAlign: 'center', marginBottom: 16 }]}>{msg.body}</Text>
-            <Btn label="OK" tone={msg.red ? C.red : C.cy} onPress={onOk} />
+            <Btn label={msg.rank ? 'ПРИЙНЯТИ' : 'OK'} tone={msg.red ? C.red : msg.shadow ? C.vio : msg.rank ? rankColor(msg.rank) : C.cy} onPress={onOk} />
           </Win>
         </View>}
+      </View>
+    </Modal>
+  );
+}
+
+const rankColor = (r: string) => RANKS_BY_LETTER[r] ?? C.cy;
+const RANKS_BY_LETTER: Record<string, string> = { E: '#8fb3c9', D: '#4fd8ff', C: '#7dff9a', B: '#ffd166', A: '#ff5c8a', S: '#b388ff' };
+
+function LookModal({ visible, g, onClose, onSave }: { visible: boolean; g: Game; onClose: () => void; onSave: (l: Look) => void }) {
+  const [look, set] = useState<Look>(g.look);
+  useEffect(() => { if (visible) set(g.look); }, [visible, g.look]);
+  const r = rankOf(g.lv);
+  const Swatches = ({ colors, k }: { colors: string[]; k: keyof Look }) => (
+    <View style={s.swRow}>{colors.map((c, i) => (
+      <Pressable key={c} onPress={() => set({ ...look, [k]: i })} style={[s.sw, { backgroundColor: c }, look[k] === i && s.swOn]} accessibilityLabel={`${k} ${i + 1}`} />
+    ))}</View>
+  );
+  return (
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+      <View style={s.ov}>
+        <ScrollView style={{ width: '100%', maxWidth: 440 }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingVertical: 16 }}>
+          <Win title="ВИГЛЯД">
+            <View style={{ alignItems: 'center' }}>
+              <Avatar lv={g.lv} st={g.st} hp={g.hp} look={look} shadows={g.shadows.length} streak={g.streak} rankColor={r[2]} tier={tierOf(g.lv)} size={170} />
+            </View>
+            <Text style={s.lab}>Шкіра</Text><Swatches colors={SKINS} k="skin" />
+            <Text style={s.lab}>Зачіска</Text>
+            <View style={s.swRow}>{HAIR_STYLES.map((h, i) => (
+              <Pressable key={h} onPress={() => set({ ...look, hair: i })} style={[s.chip, look.hair === i && { backgroundColor: C.cy }]}>
+                <Text style={[s.small, { color: look.hair === i ? C.bg : C.cy, fontFamily: F.m }]}>{h}</Text>
+              </Pressable>
+            ))}</View>
+            <Text style={s.lab}>Колір волосся</Text><Swatches colors={HAIR_COLORS} k="hairColor" />
+            <Text style={s.lab}>Колір очей (світяться з 10 рівня)</Text><Swatches colors={EYE_COLORS} k="eyes" />
+            <Text style={[s.small, { marginTop: 12 }]}>Одяг не обирається: його видає Система за ранг. Наступний комплект — на рангу {TIERS[Math.min(5, tierOf(g.lv) + 1)]}.</Text>
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 14, justifyContent: 'flex-end' }}>
+              <Btn label="Скасувати" tone={C.mut} onPress={onClose} />
+              <Btn label="Зберегти" onPress={() => onSave(look)} />
+            </View>
+          </Win>
+        </ScrollView>
       </View>
     </Modal>
   );
@@ -335,8 +417,19 @@ const s = StyleSheet.create({
   icT: { fontFamily: F.b, fontSize: 12 },
   h2: { fontFamily: F.d, fontSize: 18, letterSpacing: 0.6 },
   who: { flexDirection: 'row', gap: 16, alignItems: 'center' },
-  rank: { width: 104, height: 104, borderWidth: 2, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#000a', shadowOpacity: 0.8, shadowRadius: 16, shadowOffset: { width: 0, height: 0 }, elevation: 8 },
-  rankT: { fontFamily: F.d, fontSize: 76, lineHeight: 86, textShadowRadius: 14 },
+  avatarBox: { alignItems: 'center', marginTop: -6, marginBottom: 8 },
+  styleBtn: { position: 'absolute', top: 0, right: 0, borderWidth: 1, borderColor: '#2bc6ff66', borderRadius: 4, paddingHorizontal: 10, paddingVertical: 6 },
+  shadowDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: '#070a14', borderWidth: 2, borderColor: '#b388ff' },
+  achGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  ach: { width: '48%', flexGrow: 1, borderWidth: 1, borderColor: '#2bc6ff33', borderRadius: 4, padding: 10 },
+  achName: { fontFamily: F.d, fontSize: 14, marginBottom: 2 },
+  bigRank: { fontFamily: F.d, fontSize: 110, lineHeight: 120, textAlign: 'center', textShadowRadius: 24 },
+  lab: { fontFamily: F.m, fontSize: 13, color: C.ink, marginTop: 12, marginBottom: 6 },
+  swRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  sw: { width: 34, height: 34, borderRadius: 17, borderWidth: 2, borderColor: '#ffffff22' },
+  swOn: { borderColor: '#4fd8ff', transform: [{ scale: 1.12 }] },
+  rank: { width: 84, height: 84, borderWidth: 2, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#000a', shadowOpacity: 0.8, shadowRadius: 16, shadowOffset: { width: 0, height: 0 }, elevation: 8 },
+  rankT: { fontFamily: F.d, fontSize: 60, lineHeight: 70, textShadowRadius: 14 },
   lvn: { fontFamily: F.d, fontSize: 40, color: C.ink, lineHeight: 44 },
   txt: { fontFamily: F.r, fontSize: 15, color: C.ink },
   small: { fontFamily: F.r, fontSize: 13, color: C.mut, lineHeight: 19 },

@@ -2,15 +2,18 @@
 // mutates the state it is given and pushes pop-up messages into `msgs`.
 
 export type StatKey = 'STR' | 'AGI' | 'VIT' | 'INT' | 'PER';
-export type Quest = { id: string; name: string; n: number; u: string; stat: StatKey; c: number; pen?: boolean };
+export type Quest = { id: string; name: string; n: number; u: string; stat: StatKey; c: number; pen?: boolean; sk?: number };
+export type Look = { skin: number; hair: number; hairColor: number; eyes: number };
+export type Shadow = { id: string; from: string; name: string; stat: StatKey; born: string };
 export type Boss = { wk: string; name: string; hp: number; max: number; dead: boolean };
 export type EqPlan = { at: number; until: number; name: string; stat: StatKey };
 export type Eq = EqPlan & { day: string; state: 'wait' | 'on' | 'done' | 'fail' };
 export type LogLine = { t: string; c: '' | 'p' | 'n' | 'g' };
-export type Msg = { title: string; body: string; red?: boolean };
+export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean };
 
 export type Game = {
-  v: 1;
+  v: 2;
+  look: Look; shadows: Shadow[]; kills: number; eqDone: number; ach: string[];
   lv: number; xp: number; hp: number; gold: number; streak: number; pts: number;
   st: Record<StatKey, number>;
   day: string; penalty: boolean; bonus: boolean;
@@ -45,7 +48,8 @@ export const daysLeftInWeek = (now: Date) => 7 - ((now.getDay() + 6) % 7);
 export function fresh(now = new Date()): Game {
   const qs: [string, number, string, StatKey][] = [['Віджимання', 50, 'разів', 'STR'], ['Присідання', 50, 'разів', 'STR'], ['Біг', 3, 'км', 'AGI'], ['Читання', 20, 'сторінок', 'INT'], ['Без телефону перед сном', 1, '', 'PER'], ['Сон до 23:30', 1, '', 'VIT']];
   return {
-    v: 1, lv: 1, xp: 0, hp: 100, gold: 0, streak: 0, pts: 0,
+    v: 2, look: { skin: 1, hair: 0, hairColor: 0, eyes: 0 }, shadows: [], kills: 0, eqDone: 0, ach: [],
+    lv: 1, xp: 0, hp: 100, gold: 0, streak: 0, pts: 0,
     st: { STR: 10, AGI: 10, VIT: 10, INT: 10, PER: 10 },
     day: ymd(now), penalty: false, bonus: false,
     quests: qs.map((q, i) => ({ id: 'q' + i, name: q[0], n: q[1], u: q[2], stat: q[3], c: 0 })), pq: null,
@@ -53,11 +57,24 @@ export function fresh(now = new Date()): Game {
   };
 }
 
+/** Bring a save from an older version up to date. */
+export function migrate(raw: any): Game | null {
+  if (!raw || !Array.isArray(raw.quests) || !raw.st) return null;
+  const g = raw as Game;
+  if (raw.v === 1) {
+    g.v = 2; g.look = { skin: 1, hair: 0, hairColor: 0, eyes: 0 }; g.shadows = []; g.kills = 0; g.eqDone = 0; g.ach = [];
+  }
+  return g.v === 2 ? g : null;
+}
+
+export const SHADOW_BONUS = 0.05, SHADOW_DAYS = 7;
+export const shadowMult = (g: Game) => 1 + Math.min(g.shadows.length, 10) * SHADOW_BONUS;
+
 export const activeQuests = (g: Game): Quest[] => (g.penalty && g.pq ? [...g.quests, g.pq] : g.quests);
 
 export function reward(g: Game, q: Quest): [number, number] {
   const base = Math.min(40, 8 + Math.round(Math.sqrt(q.n) * 3));
-  const m = (1 + Math.min(g.streak, 10) / 10) * (g.penalty && !q.pen ? 0.5 : 1);
+  const m = (1 + Math.min(g.streak, 10) / 10) * (g.penalty && !q.pen ? 0.5 : 1) * shadowMult(g);
   return [Math.round(base * m), Math.round((base / 2) * m)];
 }
 
@@ -71,7 +88,8 @@ function gainXP(g: Game, n: number, msgs: Msg[]) {
     g.lv++; g.hp = 100; g.pts += 3;
     log(g, 'Рівень підвищено: ' + g.lv, 'p');
     const r = rankOf(g.lv)[1];
-    msgs.push({ title: 'РІВЕНЬ ПІДВИЩЕНО', body: `Рівень ${g.lv}. HP відновлено.\nОтримано 3 очки характеристик.` + (r !== old ? `\n\nРанг підвищено до ${r}!` : '') });
+    if (r !== old) msgs.push({ title: 'ПРОБУДЖЕННЯ', body: `Ти досяг рангу ${r}.\nТвій вигляд змінився.\nРівень ${g.lv}, +3 очки характеристик.`, rank: r });
+    else msgs.push({ title: 'РІВЕНЬ ПІДВИЩЕНО', body: `Рівень ${g.lv}. HP відновлено.\nОтримано 3 очки характеристик.` });
   }
 }
 
@@ -91,7 +109,7 @@ function hitBoss(g: Game, n: number, msgs: Msg[]) {
   if (!b || b.dead) return;
   b.hp = Math.max(0, b.hp - n);
   if (!b.hp) {
-    b.dead = true; g.gold += 100; g.pts += 3;
+    b.dead = true; g.gold += 100; g.pts += 3; g.kills++;
     log(g, 'Бос переможений: ' + b.name, 'g');
     msgs.push({ title: 'БОС ПЕРЕМОЖЕНИЙ', body: `${b.name} повержений.\nНагорода: +200 EXP, +100 ◆, +3 очки характеристик.` });
     gainXP(g, 200, msgs);
@@ -113,6 +131,14 @@ function rollover(g: Game, now: Date, msgs: Msg[]) {
   } else {
     g.streak++;
     log(g, 'Ідеальний день. Серія: ' + g.streak, 'p');
+  }
+  for (const q of g.quests) {
+    q.sk = q.c >= q.n && days === 1 ? (q.sk || 0) + 1 : 0;
+    if (q.sk >= SHADOW_DAYS && !g.shadows.some(sh => sh.from === q.id)) {
+      g.shadows.push({ id: 'sh' + q.id, from: q.id, name: q.name, stat: q.stat, born: t });
+      log(g, 'Пробуджено тінь: ' + q.name, 'g');
+      msgs.push({ title: 'ТІНЬ ПРОБУДЖЕНА', body: `«${q.name}» ${SHADOW_DAYS} днів поспіль.\nЗвичка стала твоєю тінню і тепер іде поруч.\n+${SHADOW_BONUS * 100}% до всього EXP і золота.`, shadow: true });
+    }
   }
   g.quests.forEach(q => (q.c = 0));
   g.bonus = false; g.day = t;
@@ -179,6 +205,7 @@ export function tick(g: Game, now: Date, msgs: Msg[], rnd: () => number = Math.r
   ensureBoss(g, now, msgs);
   planAhead(g, now, rnd);
   tickEq(g, now, msgs);
+  checkAch(g, msgs);
 }
 
 export function step(g: Game, id: string, d: number | 'all', msgs: Msg[]) {
@@ -206,6 +233,7 @@ export function step(g: Game, id: string, d: number | 'all', msgs: Msg[]) {
       gainXP(g, 50, msgs);
       hitBoss(g, 100, msgs);
     }
+    checkAch(g, msgs);
   } else if (was && !now) {
     g.gold = Math.max(0, g.gold - gold);
     g.xp = Math.max(0, g.xp - x);
@@ -216,10 +244,11 @@ export function step(g: Game, id: string, d: number | 'all', msgs: Msg[]) {
 export function completeEq(g: Game, msgs: Msg[]) {
   const e = g.eq;
   if (!e || e.state !== 'on') return;
-  e.state = 'done'; g.gold += 30; g.st[e.stat]++;
+  e.state = 'done'; g.gold += 30; g.st[e.stat]++; g.eqDone++;
   log(g, `+60 EXP +30 ◆ +1 ${STATS[e.stat]} · ${e.name}`, 'g');
   gainXP(g, 60, msgs);
   hitBoss(g, 150, msgs);
+  checkAch(g, msgs);
 }
 
 export function addQuest(g: Game, name: string, n: number, u: string, stat: StatKey) {
@@ -239,3 +268,36 @@ export function buy(g: Game, i: number, msgs: Msg[]) {
   log(g, `Куплено: ${it[0]} (−${it[1]} ◆)`, 'g');
   msgs.push({ title: 'ПОКУПКА', body: `Отримано: ${it[0]}.\nНасолоджуйся, гравцю.` });
 }
+
+export type Ach = { id: string; name: string; desc: string; ok: (g: Game) => boolean };
+export const ACHIEVEMENTS: Ach[] = [
+  { id: 'first', name: 'Перший крок', desc: 'Виконати перше завдання', ok: g => g.log.some(l => l.c === 'p' && l.t.startsWith('+')) },
+  { id: 'day', name: 'Ідеальний день', desc: 'Виконати все щоденне завдання', ok: g => g.bonus || g.streak > 0 },
+  { id: 's3', name: 'Розгін', desc: 'Серія 3 дні', ok: g => g.streak >= 3 },
+  { id: 's7', name: 'Тиждень заліза', desc: 'Серія 7 днів', ok: g => g.streak >= 7 },
+  { id: 's30', name: 'Нова людина', desc: 'Серія 30 днів', ok: g => g.streak >= 30 },
+  { id: 'eq', name: 'Завжди напоготові', desc: 'Виконати позачергове завдання', ok: g => g.eqDone >= 1 },
+  { id: 'eq10', name: 'Рефлекси мисливця', desc: '10 позачергових завдань', ok: g => g.eqDone >= 10 },
+  { id: 'boss', name: 'Перша кров', desc: 'Перемогти боса', ok: g => g.kills >= 1 },
+  { id: 'boss5', name: 'Мисливець на демонів', desc: 'Перемогти 5 босів', ok: g => g.kills >= 5 },
+  { id: 'shadow', name: 'Пробудження тіні', desc: 'Перетворити звичку на тінь', ok: g => g.shadows.length >= 1 },
+  { id: 'army', name: 'Власна армія', desc: '5 тіней', ok: g => g.shadows.length >= 5 },
+  { id: 'rD', name: 'Ранг D', desc: 'Досягти 10 рівня', ok: g => g.lv >= 10 },
+  { id: 'rC', name: 'Ранг C', desc: 'Досягти 20 рівня', ok: g => g.lv >= 20 },
+  { id: 'rS', name: 'Ранг S', desc: 'Досягти 60 рівня', ok: g => g.lv >= 60 },
+];
+
+function checkAch(g: Game, msgs: Msg[]) {
+  for (const a of ACHIEVEMENTS) {
+    if (g.ach.includes(a.id) || !a.ok(g)) continue;
+    g.ach.push(a.id); g.gold += 25;
+    log(g, 'Досягнення: ' + a.name + ' (+25 ◆)', 'g');
+    msgs.push({ title: 'ДОСЯГНЕННЯ', body: `«${a.name}»\n${a.desc}.\n+25 ◆` });
+  }
+}
+
+export const SKINS = ['#f6d7b8', '#e8b58f', '#c68a5e', '#8d5a3b', '#5c3a26'];
+export const HAIR_COLORS = ['#15161c', '#4a2f1f', '#b5793d', '#e8d9b0', '#cfd8e6', '#7b5cff'];
+export const HAIR_STYLES = ['Коротке', 'Довге', 'Їжак', 'Хвіст'];
+export const EYE_COLORS = ['#4fd8ff', '#ffd166', '#7dff9a', '#ff5c8a'];
+export function setLook(g: Game, look: Partial<Look>) { g.look = { ...g.look, ...look }; }
