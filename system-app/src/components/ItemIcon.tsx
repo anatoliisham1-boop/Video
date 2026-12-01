@@ -11,7 +11,7 @@ export default function ItemIcon({ id, size = 56, locked = false }: { id: string
   const metal = locked ? '#141b2a' : '#dfe8ff';
   const dark = locked ? '#0e1420' : '#2a2f3c';
   const line = locked ? '#2a3a50' : glow;
-  const P = (d: string, fill: string, extra: object = {}) => <Path d={d} fill={fill} stroke={line} strokeWidth={1.4} strokeLinejoin="round" {...extra} />;
+  const P = (d: string, fill: string, extra: object = {}, key?: string) => <Path key={key} d={d} fill={fill} stroke={line} strokeWidth={1.4} strokeLinejoin="round" {...extra} />;
 
   let art = null;
   switch (id) {
@@ -25,7 +25,7 @@ export default function ItemIcon({ id, size = 56, locked = false }: { id: string
     case 'halo': art = <G><Ellipse cx={32} cy={32} rx={24} ry={9} fill="none" stroke={locked ? '#2a3a50' : '#ffd166'} strokeWidth={5} />{!locked && <Ellipse cx={32} cy={32} rx={28} ry={13} fill="none" stroke="#ffd166" strokeOpacity={0.3} strokeWidth={5} />}</G>; break;
     case 'cloak': art = P('M22 8 Q32 4 42 8 L52 58 Q32 62 12 58Z', locked ? dark : '#0f1a3a'); break;
     case 'wings': {
-      const wing = (side: string) => [[48, 27, 6], [30, 27, 6], [12, 24, 5.5], [-6, 20, 5], [-24, 15, 4.5]].map(([ang, L, w], k) => P(`M0 0 Q${-L / 2} ${-w} ${-L} 0 Q${-L / 2} ${w} 0 0Z`, locked ? dark : '#fff7d6', { key: side + k, transform: `translate(30 38) rotate(${ang})`, opacity: locked ? 1 : 1 - k * 0.1 }));
+      const wing = (side: string) => [[48, 27, 6], [30, 27, 6], [12, 24, 5.5], [-6, 20, 5], [-24, 15, 4.5]].map(([ang, L, w], k) => P(`M0 0 Q${-L / 2} ${-w} ${-L} 0 Q${-L / 2} ${w} 0 0Z`, locked ? dark : '#fff7d6', { transform: `translate(30 38) rotate(${ang})`, opacity: locked ? 1 : 1 - k * 0.1 }, side + k));
       art = <G>{wing('l')}<G transform="translate(64 0) scale(-1 1)">{wing('r')}</G></G>;
       break;
     }
