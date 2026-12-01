@@ -23,7 +23,9 @@ const KEY = 'system-sfx-on';
 
 let enabled = true;
 let ready = false;
-const players: Partial<Record<Sfx, AudioPlayer>> = {};
+// two players per sound so quick repeats don't cut each other off
+const players: Partial<Record<Sfx, AudioPlayer[]>> = {};
+const next: Partial<Record<Sfx, number>> = {};
 
 export async function initSound() {
   if (ready) return;
@@ -34,7 +36,10 @@ export async function initSound() {
     await setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' });
   } catch {}
   for (const k of Object.keys(FILES) as Sfx[]) {
-    try { players[k] = createAudioPlayer(FILES[k]); players[k]!.volume = VOLUME[k]; } catch {}
+    try {
+      players[k] = [createAudioPlayer(FILES[k]), createAudioPlayer(FILES[k])];
+      players[k]!.forEach(p => { p.volume = VOLUME[k]; });
+    } catch {}
   }
 }
 
@@ -44,11 +49,23 @@ export async function setSoundOn(on: boolean) {
   try { await AsyncStorage.setItem(KEY, on ? '1' : '0'); } catch {}
 }
 
-export function play(name: Sfx, force = false) {
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+export async function play(name: Sfx, force = false) {
   if (!enabled && !force) return;
-  const p = players[name];
-  if (!p) return;
-  try { p.seekTo(0).catch(() => {}); p.play(); } catch {}
+  const list = players[name];
+  if (!list?.length) return;
+  // prefer an idle player; otherwise take turns
+  let i = list.findIndex(p => !p.playing);
+  if (i < 0) { i = next[name] ?? 0; }
+  next[name] = (i + 1) % list.length;
+  const p = list[i];
+  try {
+    for (let n = 0; n < 10 && !p.isLoaded; n++) await sleep(50); // still loading right after launch
+    if (p.playing) p.pause();
+    if (p.currentTime > 0) await p.seekTo(0); // wait for the rewind, or iOS may "play" from the end
+    p.play();
+  } catch {}
 }
 
 /** Pick the one sound that best fits what just happened. */
