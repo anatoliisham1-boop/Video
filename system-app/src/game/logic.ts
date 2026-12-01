@@ -4,7 +4,8 @@
 export type StatKey = 'STR' | 'AGI' | 'VIT' | 'INT' | 'PER';
 export type Quest = { id: string; name: string; n: number; u: string; stat: StatKey; c: number; pen?: boolean; sk?: number; auto?: 'steps'; ms?: number; ts?: number };
 export type Look = { skin: number; hair: number; hairColor: number; eyes: number };
-export type Shadow = { id: string; from: string; name: string; stat: StatKey; born: string };
+export type Shadow = { id: string; from: string; name: string; stat: StatKey; born: string; lv: number; xp: number; loyal: number };
+export type Zone = { day: string; need: number; state: 'pending' | 'active' | 'cleared' | 'failed'; start?: number; until?: number; base?: number; got?: number };
 export type Boss = { wk: string; name: string; hp: number; max: number; dead: boolean };
 export type EqPlan = { at: number; until: number; name: string; stat: StatKey };
 export type Eq = EqPlan & { day: string; state: 'wait' | 'on' | 'done' | 'fail' };
@@ -17,7 +18,8 @@ export type LogLine = { t: string; c: '' | 'p' | 'n' | 'g' };
 export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean; item?: string; confirm?: string[] };
 
 export type Game = {
-  v: 6;
+  v: 7;
+  zone: Zone | null; zones: number; perks: string[]; swWk: string; hist: Record<string, { q: number; p?: number }>;
   recent: number[]; flagAt: number;
   geo: GeoGate | null; geoDone: number;
   steps: Record<string, number>; stepsLinked: boolean;
@@ -58,7 +60,7 @@ export const daysLeftInWeek = (now: Date) => 7 - ((now.getDay() + 6) % 7);
 export function fresh(now = new Date()): Game {
   const qs: [string, number, string, StatKey][] = [['Віджимання', 50, 'разів', 'STR'], ['Присідання', 50, 'разів', 'STR'], ['Біг', 3, 'км', 'AGI'], ['Читання', 20, 'сторінок', 'INT'], ['Без телефону перед сном', 1, '', 'PER'], ['Сон до 23:30', 1, '', 'VIT']];
   return {
-    v: 6, recent: [], flagAt: 0, geo: null, geoDone: 0, steps: {}, stepsLinked: false, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
+    v: 7, zone: null, zones: 0, perks: [], swWk: '', hist: {}, recent: [], flagAt: 0, geo: null, geoDone: 0, steps: {}, stepsLinked: false, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
     look: { skin: 1, hair: 0, hairColor: 0, eyes: 0 }, shadows: [], kills: 0, eqDone: 0, ach: [],
     lv: 1, xp: 0, hp: 100, gold: 0, streak: 0, pts: 0,
     st: { STR: 10, AGI: 10, VIT: 10, INT: 10, PER: 10 },
@@ -81,10 +83,15 @@ export function migrate(raw: any): Game | null {
   if ((g.v as number) === 3) { (g as any).v = 4; g.steps = {}; g.stepsLinked = false; }
   if ((g.v as number) === 4) { (g as any).v = 5; g.geo = null; g.geoDone = 0; }
   if ((g.v as number) === 5) { (g as any).v = 6; g.recent = []; g.flagAt = 0; }
-  return (g.v as number) === 6 ? g : null;
+  if ((g.v as number) === 6) {
+    (g as any).v = 7; g.zone = null; g.zones = 0; g.perks = []; g.swWk = ''; g.hist = {};
+    g.shadows = g.shadows.map(sh => ({ ...sh, lv: sh.lv || 1, xp: sh.xp || 0, loyal: sh.loyal ?? 7 }));
+  }
+  return (g.v as number) === 7 ? g : null;
 }
 
 export const SHADOW_BONUS = 0.05, SHADOW_DAYS = 7;
+export const shadowDays = (g: Game) => (hasPerk(g, 'fastLearner') ? 5 : SHADOW_DAYS);
 export const shadowMult = (g: Game) => 1 + Math.min(g.shadows.length, 10) * SHADOW_BONUS;
 
 export const activeQuests = (g: Game): Quest[] => (g.penalty && g.pq ? [...g.quests, g.pq] : g.quests);
@@ -130,6 +137,7 @@ function hurt(g: Game, n: number, why: string, msgs: Msg[]) {
 function hitBoss(g: Game, n: number, msgs: Msg[]) {
   const b = g.boss;
   if (!b || b.dead) return;
+  if (hasPerk(g, 'breaker')) n = Math.round(n * 1.2);
   b.hp = Math.max(0, b.hp - n);
   if (!b.hp) {
     b.dead = true; g.gold += 100; g.pts += 3; g.kills++;
@@ -143,24 +151,40 @@ function hitBoss(g: Game, n: number, msgs: Msg[]) {
 function rollover(g: Game, now: Date, msgs: Msg[]) {
   const t = ymd(now);
   if (g.day === t) return;
+  if (g.zone && (g.zone.state === 'pending' || g.zone.state === 'active')) zoneFail(g, msgs);
   const days = Math.min(7, Math.max(1, dayDiff(g.day, t)));
   const missed = g.quests.filter(q => q.c < q.n);
   const penLeft = g.penalty && g.pq && g.pq.c < g.pq.n;
-  if (missed.length || penLeft || days > 1) {
+  const perfect = !missed.length && !penLeft && days === 1;
+  if (g.hist?.[g.day] && perfect) g.hist[g.day].p = 1;
+  if (!perfect && days === 1 && !penLeft && hasPerk(g, 'secondWind') && g.swWk !== weekKey(now)) {
+    g.swWk = weekKey(now);
+    log(g, 'Друге дихання: пропуск без штрафу', 'g');
+    msgs.push({ title: 'ДРУГЕ ДИХАННЯ', body: `Щоденне завдання не виконано, але Витривалість тебе врятувала.\nБез штрафу і зі збереженою серією.\nНаступного разу — тільки через тиждень.` });
+  } else if (!perfect) {
     const dmg = missed.length * 8 + (days - 1) * g.quests.length * 8 + (penLeft ? 15 : 0);
     if (dmg) hurt(g, dmg, 'невиконано: ' + (missed.length + (penLeft ? 1 : 0)), msgs);
-    g.streak = 0; g.penalty = true; g.pq = { ...PENALTY };
-    msgs.push({ title: 'ШТРАФНА ЗОНА', body: `Щоденне завдання не виконано.\n−${dmg} HP. Серію скинуто.\nEXP зменшено вдвічі, доки не виконаєш штрафне завдання.`, red: true });
+    g.streak = 0; g.penalty = true;
+    if (g.stepsLinked) {
+      g.pq = null;
+      g.zone = { day: t, need: ZONE_STEPS, state: 'pending' };
+      msgs.push({ title: 'ШТРАФНА ЗОНА', body: `Щоденне завдання не виконано. −${dmg} HP. Серію скинуто.\n\nСьогодні відкриється штрафна зона: ${ZONE_STEPS / 1000} 000 кроків за 4 години.\nВона почнеться, коли ти відкриєш гру після 7:00, або сама о 12:00.\nНе встигнеш — втратиш рівень.`, red: true });
+    } else {
+      g.pq = { ...PENALTY };
+      msgs.push({ title: 'ШТРАФНА ЗОНА', body: `Щоденне завдання не виконано.\n−${dmg} HP. Серію скинуто.\nEXP зменшено вдвічі, доки не виконаєш штрафне завдання.`, red: true });
+    }
   } else {
     g.streak++;
     log(g, 'Ідеальний день. Серія: ' + g.streak, 'p');
   }
+  shadowsAct(g, days, msgs);
+  const need = shadowDays(g);
   for (const q of g.quests) {
     q.sk = q.c >= q.n && days === 1 ? (q.sk || 0) + 1 : 0;
-    if (q.sk >= SHADOW_DAYS && !g.shadows.some(sh => sh.from === q.id)) {
-      g.shadows.push({ id: 'sh' + q.id, from: q.id, name: q.name, stat: q.stat, born: t });
+    if (q.sk >= need && !g.shadows.some(sh => sh.from === q.id)) {
+      g.shadows.push({ id: 'sh' + q.id + '-' + t, from: q.id, name: q.name, stat: q.stat, born: t, lv: 1, xp: 0, loyal: 7 });
       log(g, 'Пробуджено тінь: ' + q.name, 'g');
-      msgs.push({ title: 'ТІНЬ ПРОБУДЖЕНА', body: `«${q.name}» ${SHADOW_DAYS} днів поспіль.\nЗвичка стала твоєю тінню і тепер іде поруч.\n+${SHADOW_BONUS * 100}% до всього EXP і золота.`, shadow: true });
+      msgs.push({ title: 'ТІНЬ ПРОБУДЖЕНА', body: `«${q.name}» ${need} днів поспіль.\nЗвичка стала твоєю тінню.\nВона росте, поки ти тримаєш звичку, і щодня б'є боса.\nЗакинеш звичку — тінь піде.`, shadow: true });
     }
   }
   g.quests.forEach(q => { q.c = 0; q.ms = 0; delete q.ts; });
@@ -231,6 +255,8 @@ export function tick(g: Game, now: Date, msgs: Msg[], rnd: () => number = Math.r
   tickGate(g, now, msgs);
   tickGeo(g, now, msgs);
   tickTimers(g, now.getTime(), msgs);
+  tickZone(g, now, msgs);
+  checkPerks(g, msgs);
   checkAch(g, msgs);
 }
 
@@ -244,6 +270,10 @@ export function step(g: Game, id: string, d: number | 'all', msgs: Msg[], src: '
   const now = q.c >= q.n;
   const [x, gold] = reward(g, q);
   if (!was && now) {
+    g.hist = g.hist || {};
+    g.hist[g.day] = { ...(g.hist[g.day] || { q: 0 }), q: (g.hist[g.day]?.q || 0) + 1 };
+    const keep = Object.keys(g.hist).sort().slice(-14);
+    for (const k of Object.keys(g.hist)) if (!keep.includes(k)) delete g.hist[k];
     g.gold += gold;
     log(g, `+${x} EXP +${gold} ◆ · ${q.name}`, 'p');
     gainXP(g, x, msgs);
@@ -316,6 +346,9 @@ export const ACHIEVEMENTS: Ach[] = [
   { id: 'walk10k', name: 'Десять тисяч', desc: '10 000 кроків за день', ok: g => Object.values(g.steps).some(v => v >= 10000) },
   { id: 'geo', name: 'Мандрівник', desc: 'Дійти до брами на мапі', ok: g => g.geoDone >= 1 },
   { id: 'geo10', name: 'Дослідник світу', desc: '10 брам на мапі', ok: g => g.geoDone >= 10 },
+  { id: 'survivor', name: 'Вижив', desc: 'Пройти штрафну зону', ok: g => g.zones >= 1 },
+  { id: 'perk', name: 'Перша навичка', desc: 'Відкрити навичку', ok: g => g.perks.length >= 1 },
+  { id: 'shadow5', name: 'Командир тіней', desc: 'Тінь 5 рівня', ok: g => g.shadows.some(sh => sh.lv >= 5) },
   { id: 'rD', name: 'Ранг D', desc: 'Досягти 10 рівня', ok: g => g.lv >= 10 },
   { id: 'rC', name: 'Ранг C', desc: 'Досягти 20 рівня', ok: g => g.lv >= 20 },
   { id: 'rS', name: 'Ранг S', desc: 'Досягти 60 рівня', ok: g => g.lv >= 60 },
@@ -441,6 +474,7 @@ export function syncSteps(g: Game, day: string, count: number, msgs: Msg[], rnd:
   for (const k of Object.keys(g.steps)) if (!keep.includes(k)) delete g.steps[k];
   if (day !== g.day) return;
   const today = g.steps[day];
+  if (g.zone?.state === 'active') syncZone(g, today - (g.zone.base || 0), msgs);
   for (const q of g.quests) {
     if (q.auto !== 'steps') continue;
     const diff = Math.min(q.n, today) - q.c;
@@ -509,7 +543,7 @@ export const geoReward = (km: number) => [Math.round(60 + km * 30), Math.round(3
 export function checkGeo(g: Game, here: LatLon, accuracyM: number, msgs: Msg[], rnd: () => number = Math.random) {
   const gt = g.geo;
   if (!gt || gt.state !== 'active') return false;
-  if (distanceM(here, gt) > Math.max(GEO_RADIUS_M, Math.min(accuracyM || 0, 150))) return false;
+  if (distanceM(here, gt) > Math.max(geoRadius(g), Math.min(accuracyM || 0, 150))) return false;
   gt.state = 'done'; g.geoDone++;
   const [xp, gold] = geoReward(gt.km);
   g.gold += gold; g.st.AGI++; g.st.PER++;
@@ -525,14 +559,16 @@ export function checkGeo(g: Game, here: LatLon, accuracyM: number, msgs: Msg[], 
 }
 
 export const GEO_REROLLS = 2;
+export const geoRadius = (g: Game) => (hasPerk(g, 'lightFeet') ? 150 : GEO_RADIUS_M);
+export const geoRerolls = (g: Game) => GEO_REROLLS + (hasPerk(g, 'lightFeet') ? 1 : 0);
 /** Swap the target of the active map gate for another place (limited per day). */
 export function rerollGeo(g: Game, place: Place, here: LatLon, msgs: Msg[]) {
   const gt = g.geo;
-  if (!gt || gt.state !== 'active' || (gt.rerolls || 0) >= GEO_REROLLS) return;
+  if (!gt || gt.state !== 'active' || (gt.rerolls || 0) >= geoRerolls(g)) return;
   const km = Math.round(distanceM(here, place) / 100) / 10;
   g.geo = { ...gt, ...place, km, rerolls: (gt.rerolls || 0) + 1 };
   log(g, `Брама на мапі перенесена: ${place.name} (${km} км)`, '');
-  msgs.push({ title: 'БРАМУ ПЕРЕНЕСЕНО', body: `Нова ціль:\n«${place.name}»\n${km} км по прямій.\nЗалишилось замін: ${GEO_REROLLS - (gt.rerolls || 0) - 1}.` });
+  msgs.push({ title: 'БРАМУ ПЕРЕНЕСЕНО', body: `Нова ціль:\n«${place.name}»\n${km} км по прямій.\nЗалишилось замін: ${geoRerolls(g) - (gt.rerolls || 0) - 1}.` });
 }
 
 // ---------- Test tools (only shown in development builds) ----------
@@ -548,6 +584,10 @@ export const devTools = {
   },
   nextDay(g: Game) { const d = new Date(g.day + 'T12:00'); d.setDate(d.getDate() - 1); g.day = ymd(d); },
   xp(g: Game, msgs: Msg[]) { gainXP(g, 100, msgs); },
+  zoneNow(g: Game) { g.penalty = true; g.pq = null; g.zone = { day: g.day, need: ZONE_STEPS, state: 'pending' }; },
+  zoneSteps(g: Game, msgs: Msg[]) { if (g.zone?.state === 'active') syncZone(g, (g.zone.got || 0) + 1000, msgs); },
+  stats5(g: Game) { for (const k of STAT_KEYS) g.st[k] += 5; },
+  testShadow(g: Game) { const q = g.quests[0]; if (q) g.shadows.push({ id: 'sh-test-' + Date.now(), from: q.id, name: q.name, stat: q.stat, born: g.day, lv: 3, xp: 2, loyal: 5 }); },
 };
 
 export function cancelGeo(g: Game) { if (g.geo && g.geo.state === 'active') { g.geo.state = 'cancelled'; log(g, 'Брама на мапі: відмова', ''); } }
@@ -647,4 +687,104 @@ export function undoQuests(g: Game, ids: string[], msgs: Msg[]) {
     g.bonus = false; g.gold = Math.max(0, g.gold - 20); g.xp = Math.max(0, g.xp - 50);
   }
   log(g, 'Чесно скасовано: ' + ids.length, '');
+}
+
+// ---------- Penalty zone (verified by steps) ----------
+export const ZONE_STEPS = 3000, ZONE_MS = 4 * 3600e3, ZONE_FROM = 7, ZONE_AUTO = 12;
+
+function tickZone(g: Game, now: Date, msgs: Msg[]) {
+  const z = g.zone;
+  if (!z) return;
+  if (z.state === 'pending' && z.day === ymd(now) && now.getHours() >= ZONE_FROM) {
+    const noon = new Date(now); noon.setHours(ZONE_AUTO, 0, 0, 0);
+    z.start = Math.min(now.getTime(), noon.getTime());
+    z.until = z.start + ZONE_MS;
+    z.base = g.steps[ymd(now)] || 0;
+    z.got = 0; z.state = 'active';
+    log(g, 'Штрафна зона відкрита', 'n');
+    if (now.getTime() <= z.until) msgs.push({ title: 'ШТРАФНА ЗОНА ВІДКРИТА', body: `${z.need} кроків до ${hhmm(z.until)}.\nКроки рахує телефон, обдурити неможливо.\nНе встигнеш — втратиш рівень.`, red: true });
+  }
+  if (z.state === 'active' && z.until && now.getTime() > z.until && (z.got || 0) < z.need) zoneFail(g, msgs);
+}
+
+/** Steps walked since the zone opened (exact range on iOS, today's delta elsewhere). */
+export function syncZone(g: Game, inWindow: number, msgs: Msg[]) {
+  const z = g.zone;
+  if (!z || z.state !== 'active') return;
+  z.got = Math.max(z.got || 0, Math.max(0, Math.round(inWindow)));
+  if (z.got < z.need) return;
+  z.state = 'cleared'; g.zones++; g.penalty = false; g.pq = null;
+  log(g, 'Штрафну зону пройдено', 'g');
+  msgs.push({ title: 'ТИ ВИЖИВ', body: `Штрафну зону пройдено: ${z.got} кроків.\nEXP знову повний.\n+40 EXP` });
+  gainXP(g, 40, msgs);
+  checkAch(g, msgs);
+}
+
+function zoneFail(g: Game, msgs: Msg[]) {
+  const z = g.zone!;
+  z.state = 'failed'; g.penalty = false; g.pq = null;
+  const lost = g.lv > 1;
+  if (lost) { g.lv--; g.xp = 0; }
+  log(g, 'Штрафну зону провалено' + (lost ? ': −1 рівень' : ''), 'n');
+  msgs.push({ title: 'ШТРАФНУ ЗОНУ ПРОВАЛЕНО', body: `Пройдено ${z.got || 0} з ${z.need} кроків.\n${lost ? 'Рівень знижено на 1.' : 'Нижче рівня 1 падати нікуди.'}\nСистема чекає кращого завтра.`, red: true });
+}
+
+// ---------- Skills (unlocked by stats) ----------
+export type PerkId = 'secondWind' | 'hunterSense' | 'lightFeet' | 'breaker' | 'fastLearner';
+export const PERKS: { id: PerkId; stat: StatKey; need: number; name: string; desc: string }[] = [
+  { id: 'secondWind', stat: 'VIT', need: 20, name: 'Друге дихання', desc: 'Раз на тиждень пропущений день не відкриває штрафну зону і не скидає серію.' },
+  { id: 'hunterSense', stat: 'PER', need: 20, name: 'Чуття мисливця', desc: 'Бачиш час позачергового завдання заздалегідь, Система попереджає за 30 хвилин.' },
+  { id: 'lightFeet', stat: 'AGI', need: 20, name: 'Легкі ноги', desc: 'Брама на мапі зараховується з 150 м і дає ще одну заміну місця.' },
+  { id: 'breaker', stat: 'STR', need: 25, name: 'Руйнівник', desc: 'Усі удари по босу сильніші на 20%.' },
+  { id: 'fastLearner', stat: 'INT', need: 25, name: 'Швидке навчання', desc: 'Звички стають тінями за 5 днів замість 7.' },
+];
+export const hasPerk = (g: Game, id: PerkId) => { const p = PERKS.find(x => x.id === id)!; return (g.st?.[p.stat] ?? 0) >= p.need; };
+
+function checkPerks(g: Game, msgs: Msg[]) {
+  g.perks = g.perks || [];
+  for (const p of PERKS) {
+    if (g.perks.includes(p.id) || !hasPerk(g, p.id)) continue;
+    g.perks.push(p.id);
+    log(g, 'Нова навичка: ' + p.name, 'g');
+    msgs.push({ title: 'НОВА НАВИЧКА', body: `«${p.name}»\n${STATS[p.stat]} ${p.need}\n\n${p.desc}` });
+  }
+}
+
+// ---------- Living shadows ----------
+export const SHADOW_MAX_LV = 10, SHADOW_XP_PER_LV = 5;
+export const shadowDmg = (sh: Shadow) => 20 + 10 * sh.lv;
+
+/** At midnight: shadows whose habit was kept grow and strike the boss; neglected ones lose loyalty and leave at 0. */
+function shadowsAct(g: Game, days: number, msgs: Msg[]) {
+  let dmg = 0;
+  const gone: string[] = [];
+  for (const sh of g.shadows) {
+    const q = g.quests.find(x => x.id === sh.from);
+    if (q && q.c >= q.n && days === 1) {
+      sh.loyal = Math.min(7, sh.loyal + 1);
+      sh.xp++;
+      if (sh.xp >= SHADOW_XP_PER_LV && sh.lv < SHADOW_MAX_LV) { sh.lv++; sh.xp = 0; log(g, `Тінь «${sh.name}» досягла ${sh.lv} рівня`, 'g'); }
+      dmg += shadowDmg(sh);
+    } else {
+      sh.loyal -= days;
+      if (sh.loyal <= 0) gone.push(sh.id);
+    }
+  }
+  if (dmg) { log(g, `Тіні завдали босу ${dmg} шкоди`, 'p'); hitBoss(g, dmg, msgs); }
+  for (const id of gone) {
+    const sh = g.shadows.find(x => x.id === id)!;
+    g.shadows = g.shadows.filter(x => x.id !== id);
+    log(g, 'Тінь покинула тебе: ' + sh.name, 'n');
+    msgs.push({ title: 'ТІНЬ ПОКИНУЛА ТЕБЕ', body: `«${sh.name}» занадто довго без тебе.\nТінь розчинилася.\nПоверни звичку, і вона зможе пробудитися знову.`, red: true });
+  }
+}
+
+// ---------- Weekly share card ----------
+export function weekSummary(g: Game, now: Date) {
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(now); d.setDate(d.getDate() - (6 - i)); return ymd(d); });
+  const quests = days.reduce((a, d) => a + (g.hist?.[d]?.q || 0), 0);
+  const perfect = days.filter(d => g.hist?.[d]?.p).length;
+  const steps = days.reduce((a, d) => a + (g.steps?.[d] || 0), 0);
+  const stepDays = days.filter(d => g.steps?.[d]).length;
+  return { quests, perfect, steps, avgSteps: stepDays ? Math.round(steps / stepDays) : 0, streak: g.streak, shadows: g.shadows.length, kills: g.kills, gates: g.gates, geo: g.geoDone };
 }

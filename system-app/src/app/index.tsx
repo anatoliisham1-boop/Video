@@ -3,14 +3,18 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Avatar from '../components/Avatar';
 import { LookModal } from '../components/modals';
 import StepsCard from '../components/StepsCard';
+import SkillsCard from '../components/SkillsCard';
+import ShadowsCard from '../components/ShadowsCard';
+import ShareCard from '../components/ShareCard';
 import { Bar, Btn, KV, s, Screen, Win } from '../components/ui';
 import { useGame } from '../state/GameContext';
 import { C, F, tierOf } from '../theme';
-import { JOBS, need, rankOf, SHADOW_BONUS, SHADOW_DAYS, setLook, shadowMult, spendPoint, STAT_KEYS, STATS, titleOf, topStat } from '../game/logic';
+import { JOBS, need, rankOf, setLook, spendPoint, STAT_KEYS, STATS, titleOf, topStat } from '../game/logic';
 
 export default function StatusScreen() {
   const { g, apply } = useGame();
   const [styling, setStyling] = useState(false);
+  const [sharing, setSharing] = useState(false);
   if (!g) return null;
   const r = rankOf(g.lv), mx = Math.max(20, ...STAT_KEYS.map(k => g.st[k]));
 
@@ -43,24 +47,17 @@ export default function StatusScreen() {
           ))}
         </View>
         {!!g.pts && <Text style={[s.txt, { color: C.gold, marginTop: 8 }]}>Доступно очок: {g.pts}. Розподіли їх кнопками «+».</Text>}
-        {g.penalty && <View style={st.pen}><Text style={[s.txt, { color: '#ffd0d8' }]}><Text style={{ fontFamily: F.d, color: C.red }}>ШТРАФНА ЗОНА</Text> · EXP ×0.5, доки не виконаєш штрафне завдання.</Text></View>}
+        {g.penalty && <View style={st.pen}><Text style={[s.txt, { color: '#ffd0d8' }]}><Text style={{ fontFamily: F.d, color: C.red }}>ШТРАФНА ЗОНА</Text> · EXP ×0.5, {g.zone && (g.zone.state === 'pending' || g.zone.state === 'active') ? 'доки не пройдеш штрафну зону (вкладка «Завдання»).' : 'доки не виконаєш штрафне завдання.'}</Text></View>}
       </Win>
+      <View style={{ marginTop: -4 }}><Btn label="Поділитися тижнем ↗" onPress={() => setSharing(true)} /></View>
 
       <StepsCard />
 
-      <Win title="ТІНІ" tone={C.vio} icon="✦">
-        {g.shadows.length ? <>
-          <Text style={[s.small, { marginBottom: 8 }]}>Разом тіні дають +{Math.round((shadowMult(g) - 1) * 100)}% EXP і золота.</Text>
-          {g.shadows.map(sh => (
-            <View key={sh.id} style={s.item}>
-              <View style={st.shadowDot} />
-              <View style={{ flex: 1 }}><Text style={s.qt}>{sh.name}</Text><Text style={s.small}>{STATS[sh.stat]} · пробуджена {sh.born}</Text></View>
-              <Text style={[s.small, { color: C.vio }]}>+{SHADOW_BONUS * 100}%</Text>
-            </View>
-          ))}
-        </> : <Text style={s.small}>Тримай будь-яку звичку {SHADOW_DAYS} днів поспіль, і вона стане твоєю тінню: з’явиться поруч з аватаром і назавжди даватиме +{SHADOW_BONUS * 100}% до нагород.</Text>}
-      </Win>
+      <SkillsCard g={g} />
 
+      <ShadowsCard g={g} />
+
+      {sharing && <ShareCard g={g} visible onClose={() => setSharing(false)} />}
       {styling && <LookModal visible g={g} onClose={() => setStyling(false)} onSave={look => { apply(d => setLook(d, look)); setStyling(false); }} />}
     </Screen>
   );

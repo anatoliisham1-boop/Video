@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AddQuest } from '../components/modals';
+import ZoneCard from '../components/ZoneCard';
 import { Bar, Btn, s, Screen, Win } from '../components/ui';
 import { useGame } from '../state/GameContext';
 import { C, F } from '../theme';
-import { activeQuests, isTimer, pauseTimer, startTimer, timerElapsed, VERIFY, addQuest, completeEq, daysLeftInWeek, removeQuest, reward, SHADOW_DAYS, STATS, step, ymd, type Game, type Quest } from '../game/logic';
+import { activeQuests, isTimer, pauseTimer, startTimer, timerElapsed, VERIFY, addQuest, completeEq, daysLeftInWeek, removeQuest, reward, shadowDays, hasPerk, hhmm, STATS, step, ymd, type Game, type Quest } from '../game/logic';
 
 export default function QuestsScreen() {
   const { g, apply, now, steps } = useGame();
@@ -14,6 +15,8 @@ export default function QuestsScreen() {
 
   return (
     <Screen title="ЗАВДАННЯ" gold={g.gold}>
+      <ZoneCard />
+
       <EqCard g={g} now={now} onDone={() => apply((d, m) => completeEq(d, m))} />
 
       <Win title="ЩОДЕННЕ ЗАВДАННЯ">
@@ -51,7 +54,7 @@ function QuestRow({ g, q, now, autoOn, onStep, onTimer, onDelete }: { g: Game; q
           <Text style={[s.qt, q.pen && { color: '#ffb3c0' }]}>{q.name}{done && <Text style={{ color: C.cy, fontSize: 12 }}>  [ВИКОНАНО]</Text>}</Text>
           <Text style={s.small}>
             {STATS[q.stat]} · +{x} EXP · +{gold} ◆
-            {!q.pen && (isShadow ? <Text style={{ color: C.vio }}> · тінь ✦</Text> : (q.sk || 0) > 0 ? <Text style={{ color: C.vio }}> · тінь {q.sk}/{SHADOW_DAYS}</Text> : null)}
+            {!q.pen && (isShadow ? <Text style={{ color: C.vio }}> · тінь ✦</Text> : (q.sk || 0) > 0 ? <Text style={{ color: C.vio }}> · тінь {q.sk}/{shadowDays(g)}</Text> : null)}
           </Text>
           <Text style={[s.small, { fontSize: 12, color: badge.c }]}>{badge.t}</Text>
         </View>
@@ -93,7 +96,7 @@ function EqCard({ g, now, onDone }: { g: Game; now: number; onDone: () => void }
     );
   }
   const text = !e || e.day !== today
-    ? (g.eqPlan[today] ? 'Система готує позачергове завдання. Будь напоготові.' : 'Позачергових завдань сьогодні більше не буде.')
+    ? (g.eqPlan[today] ? (hasPerk(g, 'hunterSense') ? `Чуття мисливця: позачергове завдання з’явиться о ${hhmm(g.eqPlan[today].at)}.` : 'Система готує позачергове завдання. Будь напоготові.') : 'Позачергових завдань сьогодні більше не буде.')
     : e.state === 'done' ? 'Позачергове завдання виконано. Система задоволена.' : e.state === 'fail' ? 'Позачергове завдання провалено.' : 'Система готує позачергове завдання.';
   return <View style={s.idle}><Text style={s.small}>{text}</Text></View>;
 }

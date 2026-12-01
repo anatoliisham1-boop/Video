@@ -1,7 +1,7 @@
 // Run: npm test  (Node's built-in test runner with TypeScript type stripping)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeQuests, startTimer, pauseTimer, undoQuests, isTimer, addQuest, addStepsQuest, syncSteps, rerollGeo, devTools, parseOverpass, pickPlace, distanceM, bearing, canOpenGeo, startGeo, checkGeo, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
+import { activeQuests, syncZone, hasPerk, weekSummary, startTimer, pauseTimer, undoQuests, isTimer, addQuest, addStepsQuest, syncSteps, rerollGeo, devTools, parseOverpass, pickPlace, distanceM, bearing, canOpenGeo, startGeo, checkGeo, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
 
 const at = (s: string) => new Date(s);
 const rnd = () => 0.5;
@@ -104,7 +104,7 @@ test('rank change produces an awakening message and old saves migrate', () => {
   const old: any = { ...fresh(), v: 1 };
   delete old.look; delete old.shadows;
   const mg = migrate(old)!;
-  assert.equal(mg.v, 6);
+  assert.equal(mg.v, 7);
   assert.equal(mg.onboarded, true);
   assert.deepEqual(mg.shadows, []);
 });
@@ -271,4 +271,74 @@ test('the steps quest cannot be ticked by hand', () => {
   const q = g.quests.find(z => z.auto)!;
   step(g, q.id, 'all', m);
   assert.equal(q.c, 0);
+});
+
+test('penalty zone: opens in the morning, steps clear it, timeout costs a level', () => {
+  const g = fresh(at('2026-12-01T10:00')), m: Msg[] = [];
+  tick(g, at('2026-12-01T10:00'), m, rnd);
+  g.stepsLinked = true; g.lv = 5;
+  tick(g, at('2026-12-02T06:00'), m, rnd); // missed everything
+  assert.equal(g.zone!.state, 'pending');
+  assert.equal(g.pq, null);
+  assert.ok(g.penalty);
+  tick(g, at('2026-12-02T08:30'), m, rnd);
+  assert.equal(g.zone!.state, 'active');
+  assert.equal(g.zone!.until, at('2026-12-02T12:30').getTime());
+  syncZone(g, 1500, m);
+  assert.equal(g.zone!.state, 'active');
+  syncZone(g, 3100, m);
+  assert.equal(g.zone!.state, 'cleared');
+  assert.ok(!g.penalty);
+  assert.equal(g.lv, 5);
+
+  const g2 = fresh(at('2026-12-01T10:00'));
+  tick(g2, at('2026-12-01T10:00'), m, rnd);
+  g2.stepsLinked = true; g2.lv = 5;
+  tick(g2, at('2026-12-02T15:00'), m, rnd); // first opened at 15:00 -> zone started at 12:00
+  assert.equal(g2.zone!.start, at('2026-12-02T12:00').getTime());
+  tick(g2, at('2026-12-02T16:30'), m, rnd);
+  assert.equal(g2.zone!.state, 'failed');
+  assert.equal(g2.lv, 4);
+});
+
+test('skills unlock from stats and change the rules', () => {
+  const g = fresh(at('2026-12-01T10:00')), m: Msg[] = [];
+  tick(g, at('2026-12-01T10:00'), m, rnd);
+  g.st.VIT = 20;
+  tick(g, at('2026-12-01T10:01'), m, rnd);
+  assert.ok(g.perks.includes('secondWind'));
+  assert.ok(m.some(x => x.title === 'НОВА НАВИЧКА'));
+  g.streak = 4;
+  tick(g, at('2026-12-02T08:00'), m, rnd); // missed day, saved by second wind
+  assert.ok(!g.penalty);
+  assert.equal(g.streak, 4);
+  tick(g, at('2026-12-03T08:00'), m, rnd); // second miss the same week -> penalty
+  assert.ok(g.penalty);
+  g.st.STR = 25;
+  const hp = g.boss!.hp;
+  addQuest(g, 'x', 1, '', 'STR');
+  const q = g.quests[g.quests.length - 1];
+  const [x] = reward(g, q);
+  step(g, q.id, 'all', m);
+  assert.equal(hp - g.boss!.hp, Math.round(x * 1.2));
+  g.st.INT = 25;
+  assert.ok(hasPerk(g, 'fastLearner'));
+});
+
+test('living shadows grow, hit the boss, and leave when neglected', () => {
+  const g = fresh(at('2026-12-01T10:00')), m: Msg[] = [];
+  tick(g, at('2026-12-01T10:00'), m, rnd);
+  g.shadows.push({ id: 's', from: 'q0', name: 'Віджимання', stat: 'STR', born: '2026-11-20', lv: 1, xp: 4, loyal: 7 });
+  const hp = g.boss!.hp;
+  step(g, 'q0', 'all', m);
+  const afterQuest = g.boss!.hp;
+  tick(g, at('2026-12-02T08:00'), m, rnd);
+  const sh = g.shadows.find(x => x.id === 's')!;
+  assert.equal(sh.lv, 2);
+  assert.ok(g.boss!.hp < afterQuest && afterQuest < hp, 'shadow struck the boss at midnight');
+  for (let d = 3; d <= 9; d++) tick(g, at(`2026-12-0${d}T08:00`), m, rnd);
+  assert.ok(!g.shadows.some(x => x.id === 's'), 'neglected shadow left');
+  assert.ok(m.some(x => x.title === 'ТІНЬ ПОКИНУЛА ТЕБЕ'));
+  const w = weekSummary(g, at('2026-12-09T08:00'));
+  assert.equal(typeof w.quests, 'number');
 });

@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import { Pedometer } from 'expo-sensors';
-import { syncSteps, ymd, type Game, type Msg } from '../game/logic';
+import { syncSteps, syncZone, ymd, type Game, type Msg } from '../game/logic';
 
 type Apply = (fn: (d: Game, msgs: Msg[]) => void, feel?: 'tap' | 'none') => void;
 export type StepsStatus = 'unknown' | 'unavailable' | 'denied' | 'ok';
@@ -38,6 +38,7 @@ export function startSteps(apply: Apply, getGame: () => Game | null): () => void
     try {
       const r = await Pedometer.getStepCountAsync(dayStart(0), new Date());
       if (!stopped) apply((d, m) => syncSteps(d, ymd(new Date()), r.steps, m), 'none');
+      await readZone(apply, getGame);
     } catch {}
   };
 
@@ -67,11 +68,22 @@ export function startSteps(apply: Apply, getGame: () => Game | null): () => void
   return () => { stopped = true; sub?.remove(); if (timer) clearInterval(timer); };
 }
 
+/** iOS: exact steps since the penalty zone opened. */
+async function readZone(apply: Apply, getGame: () => Game | null) {
+  const z = getGame()?.zone;
+  if (Platform.OS !== 'ios' || !z || z.state !== 'active' || !z.start) return;
+  try {
+    const r = await Pedometer.getStepCountAsync(new Date(z.start), new Date());
+    apply((d, m) => syncZone(d, r.steps, m), 'none');
+  } catch {}
+}
+
 /** Called when the app returns to the foreground on iOS. */
-export async function refreshSteps(apply: Apply) {
+export async function refreshSteps(apply: Apply, getGame: () => Game | null) {
   if (Platform.OS !== 'ios') return;
   try {
     const r = await Pedometer.getStepCountAsync(dayStart(0), new Date());
     apply((d, m) => syncSteps(d, ymd(new Date()), r.steps, m), 'none');
+    await readZone(apply, getGame);
   } catch {}
 }

@@ -55,7 +55,8 @@
         {
           "locationWhenInUsePermission": "Система шукає поруч цікаві місця (парки, пам’ятки) і зараховує, коли ти до них доходиш."
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "backgroundColor": "#04060c",
     "scheme": "system"

@@ -87,7 +87,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     if (!linked) return;
     askStepsPermission().then(setSteps);
     const stop = startSteps(apply, () => ref.current);
-    const sub = AppState.addEventListener('change', st => st === 'active' && refreshSteps(apply));
+    const sub = AppState.addEventListener('change', st => st === 'active' && refreshSteps(apply, () => ref.current));
     return () => { stop(); sub.remove(); };
   }, [linked, apply]);
 

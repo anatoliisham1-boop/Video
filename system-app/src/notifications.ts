@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
-import { activeQuests, daysLeftInWeek, hhmm, STATS, ymd, type Game } from './game/logic';
+import { hasPerk, activeQuests, daysLeftInWeek, hhmm, STATS, ymd, type Game } from './game/logic';
 
 const CHANNEL = 'system';
 const native = Platform.OS !== 'web';
@@ -67,6 +67,18 @@ export function planNotifications(g: Game, now: Date): Plan[] {
 
   for (const q of activeQuests(g)) {
     if (q.ts) out.push({ at: q.ts + q.n * 60e3 - (q.ms || 0), title: '[СИСТЕМА] Таймер завершено', body: `«${q.name}» — ${q.n} хв виконано. Нагорода зарахована.` });
+  }
+
+  const z = g.zone;
+  if (z && z.state === 'pending') {
+    const noon = new Date(z.day + 'T12:00').getTime();
+    out.push({ at: noon, title: '[СИСТЕМА] ШТРАФНА ЗОНА ВІДКРИТА', body: `${z.need} кроків за 4 години. Не встигнеш — втратиш рівень.` });
+  }
+  if (z && z.state === 'active' && z.until) {
+    out.push({ at: z.until - 3600e3, title: '[СИСТЕМА] Штрафна зона: 1 година', body: `Пройдено ${z.got || 0} з ${z.need} кроків. Рухайся.` });
+  }
+  if (hasPerk(g, 'hunterSense')) {
+    for (const p of Object.values(g.eqPlan)) out.push({ at: p.at - 30 * 60e3, title: '[СИСТЕМА] Чуття мисливця', body: `За 30 хвилин з'явиться позачергове завдання: «${p.name}».` });
   }
 
   const b = g.boss;

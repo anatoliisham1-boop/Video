@@ -5,7 +5,7 @@ import { Btn, s, Win } from './ui';
 import { useGame } from '../state/GameContext';
 import { fetchPlaces, PlacesError } from '../geo/places';
 import { C, F } from '../theme';
-import { bearing, GEO_REROLLS, rerollGeo, cancelGeo, canOpenGeo, checkGeo, distanceM, GEO_HOURS, GEO_KM, GEO_RADIUS_M, geoReward, hhmm, pickPlace, startGeo, ymd } from '../game/logic';
+import { bearing, geoRadius, geoRerolls, rerollGeo, cancelGeo, canOpenGeo, checkGeo, distanceM, GEO_HOURS, GEO_KM, geoReward, hhmm, pickPlace, startGeo, ymd } from '../game/logic';
 
 const GOLD = '#ff9f43';
 type Here = { lat: number; lon: number; acc: number };
@@ -26,7 +26,7 @@ export default function GeoCard() {
   const [here, setHere] = useState<Here | null>(null);
   const [heading, setHeading] = useState<number | null>(null);
   const active = g?.geo?.state === 'active' ? g.geo : null;
-  const activeId = active?.id, aLat = active?.lat, aLon = active?.lon;
+  const activeId = active?.id, aLat = active?.lat, aLon = active?.lon, radius = g ? geoRadius(g) : 80;
 
   // While a map gate is active: follow position and compass, complete on arrival.
   useEffect(() => {
@@ -39,13 +39,13 @@ export default function GeoCard() {
         const h = { lat: l.coords.latitude, lon: l.coords.longitude, acc: l.coords.accuracy ?? 50 };
         setHere(h);
         // only touch the game state once the player is actually close
-        if (aLat !== undefined && aLon !== undefined && distanceM(h, { lat: aLat, lon: aLon }) <= Math.max(GEO_RADIUS_M, Math.min(h.acc, 150))) apply((d, m) => { checkGeo(d, h, h.acc, m); }, 'none');
+        if (aLat !== undefined && aLon !== undefined && distanceM(h, { lat: aLat, lon: aLon }) <= Math.max(radius, Math.min(h.acc, 150))) apply((d, m) => { checkGeo(d, h, h.acc, m); }, 'none');
       });
       head = await Location.watchHeadingAsync(hd => setHeading(hd.trueHeading >= 0 ? hd.trueHeading : hd.magHeading)).catch(() => null);
       if (dead) { pos?.remove(); head?.remove(); }
     })();
     return () => { dead = true; pos?.remove(); head?.remove(); };
-  }, [activeId, aLat, aLon, apply]);
+  }, [activeId, aLat, aLon, radius, apply]);
 
   if (!g) return null;
   const nowD = new Date(now), hour = nowD.getHours();
@@ -122,14 +122,14 @@ export default function GeoCard() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={st.dist}>{dist === null ? '…' : fmtDist(Math.max(0, dist))}</Text>
-            <Text style={s.small}>{dist === null ? 'Шукаю тебе на мапі…' : dist <= GEO_RADIUS_M ? 'Ти на місці!' : `≈ ${Math.max(1, Math.round(dist / 80))} хв пішки`}</Text>
+            <Text style={s.small}>{dist === null ? 'Шукаю тебе на мапі…' : dist <= geoRadius(g) ? 'Ти на місці!' : `≈ ${Math.max(1, Math.round(dist / 80))} хв пішки`}</Text>
             <Text style={[s.small, { marginTop: 6 }]}>Нагорода: +{xp} EXP, +{gold} ◆, +1 Спритність, +1 Сприйняття, шанс знайти предмет</Text>
           </View>
         </View>
         {heading === null && Platform.OS !== 'web' && <Text style={[s.small, { fontSize: 12 }]}>Стрілка показує напрямок відносно півночі (N).</Text>}
         <View style={{ gap: 8, marginTop: 10 }}>
           <Btn label="Маршрут у Картах" tone={GOLD} wide onPress={() => openMaps(active.lat, active.lon, active.name)} />
-          {(active.rerolls || 0) < GEO_REROLLS && <Btn label={busy ? 'Шукаю інше місце…' : `Інше місце (ще ${GEO_REROLLS - (active.rerolls || 0)})`} tone={C.mut} wide disabled={busy} onPress={reroll} />}
+          {(active.rerolls || 0) < geoRerolls(g) && <Btn label={busy ? 'Шукаю інше місце…' : `Інше місце (ще ${geoRerolls(g) - (active.rerolls || 0)})`} tone={C.mut} wide disabled={busy} onPress={reroll} />}
           {!!err && <Text style={[s.small, { color: C.red }]}>{err}</Text>}
           <Pressable onPress={() => apply(d => cancelGeo(d))} style={{ alignItems: 'center', paddingVertical: 8 }}>
             <Text style={[s.small, { textDecorationLine: 'underline' }]}>Відмовитися від цієї брами</Text>
