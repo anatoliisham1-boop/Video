@@ -147,7 +147,7 @@ export default function GeoCard() {
           </View>
           {Platform.OS === 'web'
             ? <Text style={s.small}>Працює тільки на телефоні.</Text>
-            : <Btn label={busy ? 'Сканую місцевість…' : 'Знайти браму'} tone={GOLD} wide disabled={busy} onPress={search} />}
+            : <Btn label={busy ? 'Сканую місцевість… (до хвилини)' : 'Знайти браму'} tone={GOLD} wide disabled={busy} onPress={search} />}
           {!!err && <Text style={[s.small, { color: C.red, marginTop: 8 }]}>{err}</Text>}
         </>
       )}

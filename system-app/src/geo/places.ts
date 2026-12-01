@@ -9,18 +9,18 @@ const SERVERS = [
   'https://overpass.private.coffee/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
 ];
-const TOTAL_TIMEOUT_MS = 45000;
-const CACHE_KEY = 'system-places-cache-v1';
+const TOTAL_TIMEOUT_MS = 55000;
+const CACHE_KEY = 'system-places-cache-v2';
 
 export class PlacesError extends Error {
   constructor(public details: string[]) { super(details.join('; ')); }
 }
 
-/** Light query: nodes and ways only (no relations), tags + centre only. */
+/** Nodes and ways only (no relations). `out center` keeps node coordinates and gives ways a centre point. */
 export function buildQuery(here: LatLon, km: number) {
   const lat = here.lat.toFixed(3), lon = here.lon.toFixed(3), r = Math.round(km * 1400);
   const a = `(around:${r},${lat},${lon})`;
-  return `[out:json][timeout:20];(nw${a}[leisure~"^(park|garden|nature_reserve)$"][name];nw${a}[tourism~"^(viewpoint|attraction|artwork|museum)$"][name];nw${a}[historic~"^(monument|memorial|castle|ruins)$"][name];nw${a}[amenity=fountain][name];nw${a}[natural~"^(beach|peak)$"][name];);out tags center 250;`;
+  return `[out:json][timeout:40];(nw${a}[leisure~"^(park|garden|nature_reserve)$"][name];nw${a}[tourism~"^(viewpoint|attraction|artwork|museum)$"][name];nw${a}[historic~"^(monument|memorial|castle|ruins)$"][name];nw${a}[amenity=fountain][name];nw${a}[natural~"^(beach|peak)$"][name];);out center 250;`;
 }
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
@@ -46,10 +46,16 @@ async function askServer(url: string, q: string, signal: AbortSignal, details: s
       const text = await res.text();
       if ((res.status === 429 || res.status >= 500) && attempt === 0 && !signal.aborted) { await sleep(2500); continue; }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return parseOverpass(JSON.parse(text));
+      const json = JSON.parse(text);
+      // Overpass reports timeouts and overload as HTTP 200 with a "remark" and no elements
+      if (typeof json.remark === 'string' && /error|timed out|timeout|memory/i.test(json.remark)) throw new Error('сервер не встиг: ' + json.remark.slice(0, 50));
+      const places = parseOverpass(json);
+      if (!places.length) { details.push(`${host}: 0 місць`); throw new Error('empty'); }
+      return places;
     } catch (e: any) {
       if (signal.aborted) { details.push(`${host}: немає відповіді за ${Math.round((Date.now() - started) / 1000)} с`); throw e; }
-      if (attempt === 1 || !/HTTP/.test(e?.message || '')) { details.push(`${host}: ${e?.message || 'мережа'}`); throw e; }
+      if (e?.message === 'empty') throw e;
+      if (attempt === 1 || !/HTTP|не встиг/.test(e?.message || '')) { details.push(`${host}: ${e?.message || 'мережа'}`); throw e; }
     }
   }
   throw new Error('unreachable');
@@ -62,7 +68,7 @@ export async function fetchPlaces(here: LatLon, km: number): Promise<Place[]> {
   const rounded = { lat: +here.lat.toFixed(3), lon: +here.lon.toFixed(3) };
   try {
     const c: Cache | null = JSON.parse((await AsyncStorage.getItem(CACHE_KEY)) || 'null');
-    if (c && c.day === ymd(new Date()) && c.km >= km && Math.abs(c.lat - rounded.lat) < 0.004 && Math.abs(c.lon - rounded.lon) < 0.006) return c.places;
+    if (c && c.places?.length && c.day === ymd(new Date()) && c.km >= km && Math.abs(c.lat - rounded.lat) < 0.004 && Math.abs(c.lon - rounded.lon) < 0.006) return c.places;
   } catch {}
 
   const q = buildQuery(rounded, km), details: string[] = [], ctrl = new AbortController();
@@ -72,6 +78,8 @@ export async function fetchPlaces(here: LatLon, km: number): Promise<Place[]> {
     try { await AsyncStorage.setItem(CACHE_KEY, JSON.stringify({ day: ymd(new Date()), ...rounded, km, places } as Cache)); } catch {}
     return places;
   } catch {
+    // every server failed or found nothing; "nothing" is a real answer only if nobody errored
+    if (details.length && details.every(d => d.endsWith(': 0 місць'))) return [];
     throw new PlacesError(details.length ? details : ['усі сервери недоступні']);
   } finally {
     clearTimeout(timer);
