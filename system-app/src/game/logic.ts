@@ -11,11 +11,14 @@ export type Eq = EqPlan & { day: string; state: 'wait' | 'on' | 'done' | 'fail' 
 export type Slot = 'weapon' | 'head' | 'back';
 export type Item = { id: string; name: string; slot: Slot; rare: 'rare' | 'epic' | 'legend'; desc: string };
 export type Gate = { wk: string; rank: string; tasks: { name: string; stat: StatKey; done: boolean; steps?: number }[]; until: number; state: 'open' | 'cleared' | 'failed'; drop?: string };
+export type Place = { id: string; name: string; kind: string; lat: number; lon: number };
+export type GeoGate = Place & { day: string; until: number; km: number; state: 'active' | 'done' | 'expired' | 'cancelled' };
 export type LogLine = { t: string; c: '' | 'p' | 'n' | 'g' };
 export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean; item?: string };
 
 export type Game = {
-  v: 4;
+  v: 5;
+  geo: GeoGate | null; geoDone: number;
   steps: Record<string, number>; stepsLinked: boolean;
   name: string; onboarded: boolean;
   gate: Gate | null; gates: number; inv: string[]; gear: Partial<Record<Slot, string>>;
@@ -54,7 +57,7 @@ export const daysLeftInWeek = (now: Date) => 7 - ((now.getDay() + 6) % 7);
 export function fresh(now = new Date()): Game {
   const qs: [string, number, string, StatKey][] = [['Віджимання', 50, 'разів', 'STR'], ['Присідання', 50, 'разів', 'STR'], ['Біг', 3, 'км', 'AGI'], ['Читання', 20, 'сторінок', 'INT'], ['Без телефону перед сном', 1, '', 'PER'], ['Сон до 23:30', 1, '', 'VIT']];
   return {
-    v: 4, steps: {}, stepsLinked: false, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
+    v: 5, geo: null, geoDone: 0, steps: {}, stepsLinked: false, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
     look: { skin: 1, hair: 0, hairColor: 0, eyes: 0 }, shadows: [], kills: 0, eqDone: 0, ach: [],
     lv: 1, xp: 0, hp: 100, gold: 0, streak: 0, pts: 0,
     st: { STR: 10, AGI: 10, VIT: 10, INT: 10, PER: 10 },
@@ -75,7 +78,8 @@ export function migrate(raw: any): Game | null {
     (g as any).v = 3; g.name = ''; g.onboarded = true; g.gate = null; g.gates = 0; g.inv = []; g.gear = {};
   }
   if ((g.v as number) === 3) { (g as any).v = 4; g.steps = {}; g.stepsLinked = false; }
-  return (g.v as number) === 4 ? g : null;
+  if ((g.v as number) === 4) { (g as any).v = 5; g.geo = null; g.geoDone = 0; }
+  return (g.v as number) === 5 ? g : null;
 }
 
 export const SHADOW_BONUS = 0.05, SHADOW_DAYS = 7;
@@ -217,6 +221,7 @@ export function tick(g: Game, now: Date, msgs: Msg[], rnd: () => number = Math.r
   planAhead(g, now, rnd);
   tickEq(g, now, msgs);
   tickGate(g, now, msgs);
+  tickGeo(g, now, msgs);
   checkAch(g, msgs);
 }
 
@@ -298,6 +303,8 @@ export const ACHIEVEMENTS: Ach[] = [
   { id: 'gate5', name: 'Володар підземель', desc: 'Пройти 5 брам', ok: g => g.gates >= 5 },
   { id: 'gear', name: 'Екіпірований', desc: 'Вдягнути предмет з брами', ok: g => Object.values(g.gear).some(Boolean) },
   { id: 'walk10k', name: 'Десять тисяч', desc: '10 000 кроків за день', ok: g => Object.values(g.steps).some(v => v >= 10000) },
+  { id: 'geo', name: 'Мандрівник', desc: 'Дійти до брами на мапі', ok: g => g.geoDone >= 1 },
+  { id: 'geo10', name: 'Дослідник світу', desc: '10 брам на мапі', ok: g => g.geoDone >= 10 },
   { id: 'rD', name: 'Ранг D', desc: 'Досягти 10 рівня', ok: g => g.lv >= 10 },
   { id: 'rC', name: 'Ранг C', desc: 'Досягти 20 рівня', ok: g => g.lv >= 20 },
   { id: 'rS', name: 'Ранг S', desc: 'Досягти 60 рівня', ok: g => g.lv >= 60 },
@@ -436,4 +443,107 @@ export function addStepsQuest(g: Game, goal: number) {
   if (g.quests.some(q => q.auto === 'steps')) return;
   g.quests.push({ id: 'q' + Date.now(), name: 'Кроки', n: Math.max(1000, Math.min(50000, Math.round(goal))), u: 'кроків', stat: 'AGI', c: 0, auto: 'steps' });
   g.stepsLinked = true;
+}
+
+// ---------- Map gates: real places nearby ----------
+export type LatLon = { lat: number; lon: number };
+export const GEO_RADIUS_M = 80;
+export const GEO_HOURS: [number, number] = [7, 20]; // a new map gate can be opened only in daylight-ish hours
+export const GEO_KM = [1, 3, 5];
+
+const rad = (d: number) => (d * Math.PI) / 180;
+/** Great-circle distance in metres. */
+export function distanceM(a: LatLon, b: LatLon) {
+  const R = 6371e3, dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+/** Compass bearing from a to b, degrees 0..360 (0 = north). */
+export function bearing(a: LatLon, b: LatLon) {
+  const y = Math.sin(rad(b.lon - a.lon)) * Math.cos(rad(b.lat));
+  const x = Math.cos(rad(a.lat)) * Math.sin(rad(b.lat)) - Math.sin(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.cos(rad(b.lon - a.lon));
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+/** Pick a place roughly `km` away (straight line), randomly among the best few. */
+export function pickPlace(places: Place[], here: LatLon, km: number, rnd: () => number = Math.random): Place | null {
+  const t = km * 1000;
+  const scored = places
+    .map(p => ({ p, d: distanceM(here, p) }))
+    .filter(x => x.d >= Math.max(300, t * 0.5) && x.d <= t * 1.4)
+    .sort((a, b) => Math.abs(a.d - t) - Math.abs(b.d - t))
+    .slice(0, 6);
+  return scored.length ? scored[Math.floor(rnd() * scored.length)].p : null;
+}
+
+export const canOpenGeo = (g: Game, now: Date) => {
+  const h = now.getHours();
+  if (g.geo && g.geo.state === 'active') return false;
+  if (g.geo && g.geo.day === ymd(now)) return false;
+  return h >= GEO_HOURS[0] && h < GEO_HOURS[1];
+};
+
+export function startGeo(g: Game, place: Place, here: LatLon, now: Date, msgs: Msg[]) {
+  if (!canOpenGeo(g, now)) return;
+  const km = Math.round(distanceM(here, place) / 100) / 10;
+  const end = new Date(now); end.setHours(21, 0, 0, 0);
+  g.geo = { ...place, day: ymd(now), until: Math.min(end.getTime(), now.getTime() + 6 * 3600e3), km, state: 'active' };
+  log(g, `Брама на мапі: ${place.name} (${km} км)`, 'n');
+  msgs.push({ title: 'БРАМА НА МАПІ', body: `Брама відкрилася біля місця:\n«${place.name}»\n${km} км по прямій.\n\nДійди туди до ${hhmm(g.geo.until)}.\nНагорода: EXP, золото, +1 Спритність і +1 Сприйняття.` });
+}
+
+export const geoReward = (km: number) => [Math.round(60 + km * 30), Math.round(30 + km * 10)] as const;
+
+/** Call with the player's position; completes the gate when they are close enough. */
+export function checkGeo(g: Game, here: LatLon, accuracyM: number, msgs: Msg[], rnd: () => number = Math.random) {
+  const gt = g.geo;
+  if (!gt || gt.state !== 'active') return false;
+  if (distanceM(here, gt) > Math.max(GEO_RADIUS_M, Math.min(accuracyM || 0, 150))) return false;
+  gt.state = 'done'; g.geoDone++;
+  const [xp, gold] = geoReward(gt.km);
+  g.gold += gold; g.st.AGI++; g.st.PER++;
+  let drop: Item | undefined;
+  const left = ITEMS.filter(it => !g.inv.includes(it.id));
+  if (left.length && rnd() < 0.25) { drop = left[Math.floor(rnd() * left.length)]; g.inv.push(drop.id); }
+  log(g, `Дійшов до брами: ${gt.name} · +${xp} EXP +${gold} ◆` + (drop ? ` · ${drop.name}` : ''), 'g');
+  msgs.push({ title: 'БРАМУ НА МАПІ ЗАКРИТО', body: `Ти дійшов до «${gt.name}».\n+${xp} EXP, +${gold} ◆\n+1 Спритність, +1 Сприйняття` + (drop ? `\n\nЗнахідка: ${drop.name}\n${RARE_NAME[drop.rare]} · ${drop.desc}` : ''), item: drop?.id });
+  gainXP(g, xp, msgs);
+  hitBoss(g, 150, msgs);
+  checkAch(g, msgs);
+  return true;
+}
+
+export function cancelGeo(g: Game) { if (g.geo && g.geo.state === 'active') { g.geo.state = 'cancelled'; log(g, 'Брама на мапі: відмова', ''); } }
+
+function tickGeo(g: Game, now: Date, msgs: Msg[]) {
+  const gt = g.geo;
+  if (gt && gt.state === 'active' && now.getTime() > gt.until) {
+    gt.state = 'expired';
+    log(g, 'Брама на мапі закрилася', 'n');
+    msgs.push({ title: 'БРАМА НА МАПІ ЗАКРИЛАСЯ', body: `Брама біля «${gt.name}» зникла.\nШтрафу немає: Система розуміє, що погода буває різна. Спробуй завтра.` });
+  }
+}
+
+/** Turn an OpenStreetMap Overpass JSON answer into places. */
+export function parseOverpass(json: any): Place[] {
+  const kinds: [string, string, string][] = [
+    ['leisure', 'park', 'Парк'], ['leisure', 'garden', 'Сад'], ['leisure', 'nature_reserve', 'Заповідник'],
+    ['tourism', 'viewpoint', 'Оглядовий майданчик'], ['tourism', 'attraction', 'Пам’ятка'], ['tourism', 'artwork', 'Мистецтво'], ['tourism', 'museum', 'Музей'],
+    ['historic', 'monument', 'Пам’ятник'], ['historic', 'memorial', 'Меморіал'], ['historic', 'castle', 'Замок'], ['historic', 'ruins', 'Руїни'],
+    ['amenity', 'fountain', 'Фонтан'], ['natural', 'beach', 'Пляж'], ['natural', 'peak', 'Вершина'],
+  ];
+  const out: Place[] = [], seen = new Set<string>();
+  for (const el of json?.elements ?? []) {
+    const t = el.tags ?? {};
+    const name = t['name:uk'] || t.name;
+    const lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
+    if (!name || typeof lat !== 'number' || typeof lon !== 'number') continue;
+    if (t.access === 'private' || t.access === 'no') continue;
+    const k = kinds.find(([key, val]) => t[key] === val);
+    const id = `${el.type}/${el.id}`;
+    if (!k || seen.has(name)) continue;
+    seen.add(name);
+    out.push({ id, name: String(name).slice(0, 60), kind: k[2], lat, lon });
+  }
+  return out;
 }

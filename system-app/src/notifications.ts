@@ -62,6 +62,9 @@ export function planNotifications(g: Game, now: Date): Plan[] {
     out.push({ at: gt.until - 6 * 3600e3, title: '[СИСТЕМА] Брама закривається', body: `Залишилось 6 годин. Не зачищено випробувань: ${left}. Провал — −20 HP.` });
   }
 
+  const geo = g.geo;
+  if (geo && geo.state === 'active') out.push({ at: geo.until - 3600e3, title: '[СИСТЕМА] Брама на мапі зникає', body: `Залишилась година, щоб дійти до «${geo.name}».` });
+
   const b = g.boss;
   if (b && !b.dead) {
     const sun = new Date(now); sun.setDate(sun.getDate() + daysLeftInWeek(now) - 1);

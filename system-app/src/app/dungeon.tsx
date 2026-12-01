@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Avatar from '../components/Avatar';
+import GeoCard from '../components/GeoCard';
 import { Btn, s, Screen, Win } from '../components/ui';
 import { useGame } from '../state/GameContext';
 import { C, F, RANK_COLOR, tierOf } from '../theme';
@@ -15,6 +16,8 @@ export default function DungeonScreen() {
 
   return (
     <Screen title="ПІДЗЕМЕЛЛЯ" gold={g.gold}>
+      <GeoCard />
+
       <Win title={open ? `БРАМА РАНГУ ${gate!.rank}` : 'БРАМА'} tone={C.vio} icon="▣">
         {open ? renderGateOpen() : can ? (
           <>

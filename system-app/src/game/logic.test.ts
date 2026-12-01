@@ -1,7 +1,7 @@
 // Run: npm test  (Node's built-in test runner with TypeScript type stripping)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeQuests, addStepsQuest, syncSteps, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
+import { activeQuests, addStepsQuest, syncSteps, parseOverpass, pickPlace, distanceM, bearing, canOpenGeo, startGeo, checkGeo, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
 
 const at = (s: string) => new Date(s);
 const rnd = () => 0.5;
@@ -103,7 +103,7 @@ test('rank change produces an awakening message and old saves migrate', () => {
   const old: any = { ...fresh(), v: 1 };
   delete old.look; delete old.shadows;
   const mg = migrate(old)!;
-  assert.equal(mg.v, 4);
+  assert.equal(mg.v, 5);
   assert.equal(mg.onboarded, true);
   assert.deepEqual(mg.shadows, []);
 });
@@ -163,4 +163,40 @@ test('steps from the phone fill the auto quest and the gate trial', () => {
   g.gate = { wk: 'x', rank: 'E', until: now.getTime() + 1e6, state: 'open', tasks: [{ name: 'a', stat: 'STR', done: true }, { name: 'b', stat: 'STR', done: true }, { name: '10 000 кроків за день', stat: 'AGI', done: false, steps: 10000 }] };
   syncSteps(g, g.day, 10500, m, rnd);
   assert.equal(g.gate.state, 'cleared');
+});
+
+test('map gate: picks a real place at the chosen distance and completes on arrival', () => {
+  const here = { lat: 50.4501, lon: 30.5234 };
+  const osm = { elements: [
+    { type: 'way', id: 1, center: { lat: 50.4590, lon: 30.5234 }, tags: { leisure: 'park', name: 'Парк близько' } },           // ~1 km
+    { type: 'node', id: 2, lat: 50.4771, lon: 30.5234, tags: { tourism: 'viewpoint', 'name:uk': 'Оглядовий', name: 'View' } }, // ~3 km
+    { type: 'node', id: 3, lat: 50.4952, lon: 30.5234, tags: { historic: 'monument', name: 'Пам’ятник' } },                    // ~5 km
+    { type: 'node', id: 4, lat: 50.4600, lon: 30.5300, tags: { leisure: 'park' } },                                            // no name
+    { type: 'node', id: 5, lat: 50.4700, lon: 30.5300, tags: { leisure: 'park', name: 'Приватний', access: 'private' } },
+    { type: 'node', id: 6, lat: 50.4700, lon: 30.5300, tags: { shop: 'bakery', name: 'Пекарня' } },
+  ] };
+  const places = parseOverpass(osm);
+  assert.deepEqual(places.map(p => p.name), ['Парк близько', 'Оглядовий', 'Пам’ятник']);
+  assert.equal(pickPlace(places, here, 3, rnd)!.name, 'Оглядовий');
+  assert.ok(Math.abs(distanceM(here, places[1]) - 3000) < 50);
+  assert.ok(Math.abs(bearing(here, places[1])) < 1, 'due north');
+
+  const now = at('2026-12-01T10:00'), g = fresh(now), m: Msg[] = [];
+  tick(g, now, m, rnd);
+  assert.ok(canOpenGeo(g, now));
+  assert.ok(!canOpenGeo(g, at('2026-12-01T22:00')), 'no new gates at night');
+  startGeo(g, places[1], here, now, m);
+  assert.equal(g.geo!.km, 3);
+  assert.ok(!checkGeo(g, here, 10, m, rnd), 'still far away');
+  const agi = g.st.AGI;
+  assert.ok(checkGeo(g, { lat: 50.4770, lon: 30.5235 }, 15, m, rnd));
+  assert.equal(g.geo!.state, 'done');
+  assert.equal(g.st.AGI, agi + 1);
+  assert.ok(g.ach.includes('geo'));
+  assert.ok(!canOpenGeo(g, at('2026-12-01T12:00')), 'one map gate a day');
+
+  const g2 = fresh(now);
+  startGeo(g2, places[0], here, now, m);
+  tick(g2, at('2026-12-01T21:30'), m, rnd);
+  assert.equal(g2.geo!.state, 'expired');
 });
