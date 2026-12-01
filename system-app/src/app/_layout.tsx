@@ -34,6 +34,7 @@ function AppTabs() {
         <Tabs.Screen name="index" options={{ title: 'Статус', tabBarIcon: ({ color }) => <Icon glyph="◈" color={color} /> }} />
         <Tabs.Screen name="quests" options={{ title: 'Завдання', tabBarBadge: left || undefined, tabBarBadgeStyle: { backgroundColor: C.red, fontFamily: F.b }, tabBarIcon: ({ color }) => <Icon glyph="!" color={color} /> }} />
         <Tabs.Screen name="dungeon" options={{ title: 'Брама', tabBarBadge: g.gate?.state === 'open' ? '•' : undefined, tabBarBadgeStyle: { backgroundColor: C.vio }, tabBarIcon: ({ color }) => <Icon glyph="▣" color={color} /> }} />
+        <Tabs.Screen name="arsenal" options={{ title: 'Арсенал', tabBarIcon: ({ color }) => <Icon glyph="◆" color={color} /> }} />
         <Tabs.Screen name="more" options={{ title: 'Ще', tabBarIcon: ({ color }) => <Icon glyph="≡" color={color} /> }} />
       </Tabs>
       {!g.onboarded && <Onboarding g={g} apply={apply} enableNotifications={enableNotifications} />}

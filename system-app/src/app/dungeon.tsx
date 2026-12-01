@@ -1,12 +1,12 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 import Avatar from '../components/Avatar';
+import ItemIcon from '../components/ItemIcon';
 import GeoCard from '../components/GeoCard';
 import { Btn, s, Screen, Win } from '../components/ui';
 import { useGame } from '../state/GameContext';
 import { C, F, RANK_COLOR, tierOf } from '../theme';
-import { canOpenGate, daysLeftInWeek, equip, itemById, ITEMS, openGate, RARE_COLOR, RARE_NAME, rankOf, STATS, toggleGateTask, type Slot } from '../game/logic';
-
-const SLOT_NAME: Record<Slot, string> = { weapon: 'Зброя', head: 'Голова', back: 'Спина' };
+import { canOpenGate, daysLeftInWeek, itemById, ITEMS, openGate, RARE_COLOR, rankOf, STATS, toggleGateTask } from '../game/logic';
 
 export default function DungeonScreen() {
   const { g, apply, now } = useGame();
@@ -38,33 +38,15 @@ export default function DungeonScreen() {
       </Win>
 
       <Win title="СПОРЯДЖЕННЯ" tone={C.gold} icon="◆">
-        <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-          <Avatar lv={g.lv} st={g.st} hp={g.hp} look={g.look} shadows={0} streak={g.streak} rankColor={r[2]} tier={tierOf(g.lv)} size={130} gear={g.gear} />
-          <View style={{ flex: 1, gap: 8 }}>
-            {(Object.keys(SLOT_NAME) as Slot[]).map(sl => {
-              const it = itemById(g.gear[sl]);
-              return (
-                <View key={sl}>
-                  <Text style={s.small}>{SLOT_NAME[sl]}</Text>
-                  <Text style={[s.txt, { fontFamily: F.m, color: it ? RARE_COLOR[it.rare] : C.mut }]}>{it ? it.name : 'порожньо'}</Text>
-                </View>
-              );
-            })}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Avatar lv={g.lv} st={g.st} hp={g.hp} look={g.look} shadows={0} streak={g.streak} rankColor={r[2]} tier={tierOf(g.lv)} size={100} gear={g.gear} />
+          <View style={{ flex: 1, gap: 6 }}>
+            <Text style={s.txt}>Зібрано {g.inv.length} з {ITEMS.length} предметів</Text>
+            <View style={{ flexDirection: 'row', gap: 4, flexWrap: 'wrap' }}>
+              {g.inv.slice(-6).map(id => <ItemIcon key={id} id={id} size={28} />)}
+            </View>
+            <Btn label="Відкрити арсенал" tone={C.gold} onPress={() => router.navigate('/arsenal')} />
           </View>
-        </View>
-        <Text style={[s.small, { marginTop: 12, marginBottom: 8 }]}>Зібрано {g.inv.length} з {ITEMS.length}. Натисни на предмет, щоб вдягнути або зняти.</Text>
-        <View style={st.grid}>
-          {ITEMS.map(it => {
-            const have = g.inv.includes(it.id), on = g.gear[it.slot] === it.id, col = RARE_COLOR[it.rare];
-            return (
-              <Pressable key={it.id} disabled={!have} onPress={() => apply(d => equip(d, it.id))} accessibilityRole="button" accessibilityState={{ selected: on, disabled: !have }}
-                style={[st.cell, have && { borderColor: col + '88' }, on && { borderColor: col, backgroundColor: col + '22' }]}>
-                <Text style={[st.cellName, { color: have ? col : '#4a6275' }]} numberOfLines={2}>{have ? it.name : '???'}</Text>
-                <Text style={[s.small, { fontSize: 11, lineHeight: 15 }]}>{SLOT_NAME[it.slot]} · {RARE_NAME[it.rare]}</Text>
-                {on && <Text style={[s.small, { fontSize: 11, color: col }]}>вдягнуто</Text>}
-              </Pressable>
-            );
-          })}
         </View>
       </Win>
     </Screen>
@@ -101,7 +83,4 @@ const st = StyleSheet.create({
   portalT: { fontFamily: F.d, fontSize: 54, lineHeight: 62 },
   timer: { fontFamily: F.d, fontSize: 18, color: C.vio },
   box: { width: 26, height: 26, borderRadius: 4, borderWidth: 1.5, borderColor: C.vio, alignItems: 'center', justifyContent: 'center' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  cell: { width: '31%', flexGrow: 1, minHeight: 78, borderWidth: 1, borderColor: '#2bc6ff22', borderRadius: 4, padding: 8, justifyContent: 'space-between' },
-  cellName: { fontFamily: F.d, fontSize: 13, lineHeight: 16 },
 });
