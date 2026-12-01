@@ -1,0 +1,81 @@
+import { useState } from 'react';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { ResetBtn } from '../components/modals';
+import { Btn, s, Screen, Win } from '../components/ui';
+import { useGame } from '../state/GameContext';
+import { C, F } from '../theme';
+import { ACHIEVEMENTS, buy, SHADOW_BONUS, SHADOW_DAYS, SHOP } from '../game/logic';
+
+const RULES = [
+  'Кожне виконане завдання дає EXP і золото та б\'є боса. Усі завдання за день — бонус +50 EXP.',
+  'Серія ідеальних днів: +10% нагород за день, до +100%.',
+  'Новий рівень: +3 очки характеристик і повне HP. Ранг: E (1–9), D (10–19), C (20–29), B (30–39), A (40–59), S (60+).',
+  'Не виконав усе до півночі — штрафна зона: −HP, серія скидається, з\'являється штрафне завдання, EXP ×0.5.',
+  'Раз на день (9:00–21:00) — позачергове завдання на 2 години: +60 EXP, +30 ◆, +1 характеристика. Провал: −10 HP.',
+  'Щотижня — бос. Переміг до неділі: +200 EXP, +100 ◆, +3 очки. Не встиг: −25 HP.',
+  'Щотижня — брама підземелля: 3 випробування за 48 годин. Нагорода — спорядження для аватара. Провал: −20 HP.',
+  `Звичка ${SHADOW_DAYS} днів поспіль стає тінню: вона з'являється поруч з аватаром і дає +${SHADOW_BONUS * 100}% до нагород.`,
+  'Аватар росте з тобою: одяг змінюється з рангом, Сила робить плечі ширшими, Спритність додає швидкість, Інтелект запалює очі, Сприйняття — іскри.',
+  'HP 0 — смерть: −1 рівень і половина золота.',
+];
+
+export default function MoreScreen() {
+  const { g, apply, reset, enableNotifications } = useGame();
+  const [notif, setNotif] = useState<'idle' | 'on' | 'off'>('idle');
+  if (!g) return null;
+
+  return (
+    <Screen title="ЩЕ" gold={g.gold}>
+      <Win title="МАГАЗИН" tone={C.gold} icon="◆">
+        <Text style={[s.small, { marginBottom: 6 }]}>Нагороди з реального життя. Купуй їх золотом, а не відмовками.</Text>
+        {SHOP.map(([name, price], i) => (
+          <View key={name} style={s.item}>
+            <Text style={[s.txt, { flex: 1 }]}>{name}</Text>
+            <Btn label={`${price} ◆`} tone={C.gold} disabled={g.gold < price} onPress={() => apply((d, m) => buy(d, i, m))} />
+          </View>
+        ))}
+      </Win>
+
+      <Win title="ДОСЯГНЕННЯ" tone={C.gold} icon="★">
+        <Text style={[s.small, { marginBottom: 8 }]}>Відкрито {g.ach.length} з {ACHIEVEMENTS.length} · кожне +25 ◆</Text>
+        <View style={st.achGrid}>
+          {ACHIEVEMENTS.map(a => {
+            const on = g.ach.includes(a.id);
+            return (
+              <View key={a.id} style={[st.ach, on && { borderColor: C.gold, backgroundColor: '#ffd16614' }]}>
+                <Text style={[st.achName, { color: on ? C.gold : C.mut }]}>{on ? a.name : '???'}</Text>
+                <Text style={[s.small, { fontSize: 12, lineHeight: 16 }]}>{a.desc}</Text>
+              </View>
+            );
+          })}
+        </View>
+      </Win>
+
+      <Win title="ЖУРНАЛ" icon="≡">
+        {g.log.length ? g.log.slice(0, 30).map((l, i) => (
+          <Text key={i} style={[s.small, st.logLine, { color: l.c === 'p' ? C.cy : l.c === 'n' ? C.red : l.c === 'g' ? C.gold : C.mut }]}>{l.t}</Text>
+        )) : <Text style={s.small}>Система фіксуватиме тут кожну твою дію.</Text>}
+      </Win>
+
+      <Win title="ПРАВИЛА СИСТЕМИ" icon="?">
+        {RULES.map((t, i) => <Text key={i} style={[s.small, { marginBottom: 6 }]}>• {t}</Text>)}
+      </Win>
+
+      <Win title="НАЛАШТУВАННЯ" tone={C.mut} icon="⚙">
+        {Platform.OS !== 'web' && <>
+          <Text style={[s.small, { marginBottom: 8 }]}>Нагадування: о 20:00 і 23:00, позачергові завдання, брама і бос.</Text>
+          <Btn label={notif === 'on' ? 'Нагадування увімкнено ✓' : 'Увімкнути нагадування'} onPress={async () => setNotif((await enableNotifications()) ? 'on' : 'off')} />
+          {notif === 'off' && <Text style={[s.small, { color: C.red, marginTop: 6 }]}>Дозвіл не надано. Увімкни сповіщення для «Система» в налаштуваннях телефону.</Text>}
+        </>}
+        <ResetBtn onReset={reset} />
+      </Win>
+    </Screen>
+  );
+}
+
+const st = StyleSheet.create({
+  achGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  ach: { width: '48%', flexGrow: 1, borderWidth: 1, borderColor: '#2bc6ff33', borderRadius: 4, padding: 10 },
+  achName: { fontFamily: F.d, fontSize: 14, marginBottom: 2 },
+  logLine: { paddingVertical: 3, borderBottomWidth: 1, borderBottomColor: '#2bc6ff14' },
+});

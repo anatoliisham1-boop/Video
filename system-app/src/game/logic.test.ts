@@ -1,7 +1,7 @@
 // Run: npm test  (Node's built-in test runner with TypeScript type stripping)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeQuests, completeEq, fresh, migrate, need, reward, step, tick, type Msg } from './logic.ts';
+import { activeQuests, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
 
 const at = (s: string) => new Date(s);
 const rnd = () => 0.5;
@@ -103,6 +103,42 @@ test('rank change produces an awakening message and old saves migrate', () => {
   const old: any = { ...fresh(), v: 1 };
   delete old.look; delete old.shadows;
   const mg = migrate(old)!;
-  assert.equal(mg.v, 2);
+  assert.equal(mg.v, 3);
+  assert.equal(mg.onboarded, true);
   assert.deepEqual(mg.shadows, []);
+});
+
+test('dungeon gate: once a week, 3 tasks give an item, timeout hurts', () => {
+  const now = at('2026-12-01T10:00'), g = fresh(now), m: Msg[] = [];
+  tick(g, now, m, rnd);
+  assert.ok(canOpenGate(g, now));
+  openGate(g, now, m, rnd);
+  assert.equal(g.gate!.tasks.length, 3);
+  assert.equal(new Set(g.gate!.tasks.map(t => t.name)).size, 3);
+  assert.ok(!canOpenGate(g, now), 'only one gate a week');
+  [0, 1, 2].forEach(i => toggleGateTask(g, i, m, rnd));
+  assert.equal(g.gate!.state, 'cleared');
+  assert.equal(g.inv.length, 1);
+  assert.ok(m.some(x => x.item === g.inv[0]));
+  equip(g, g.inv[0]);
+  assert.ok(Object.values(g.gear).includes(g.inv[0]));
+  tick(g, now, m, rnd);
+  assert.ok(g.ach.includes('gate') && g.ach.includes('gear'));
+  assert.ok(!canOpenGate(g, at('2026-12-03T10:00')));
+  const next = at('2026-12-08T10:00');
+  tick(g, next, m, rnd);
+  assert.ok(canOpenGate(g, next));
+  openGate(g, next, m, rnd);
+  tick(g, new Date(next.getTime() + GATE_MS + 1000), m, rnd);
+  assert.equal(g.gate!.state, 'failed');
+  assert.ok(m.some(x => x.title === 'БРАМА ЗАКРИЛАСЯ'));
+});
+
+test('onboarding replaces starter quests with the picked presets', () => {
+  const g = fresh();
+  finishOnboarding(g, '  Тарас  ', { skin: 2, hair: 1, hairColor: 3, eyes: 1 }, [0, 6, 9]);
+  assert.equal(g.name, 'Тарас');
+  assert.equal(g.quests.length, 3);
+  assert.equal(g.quests[1].name, PRESETS[6].name);
+  assert.ok(g.onboarded);
 });

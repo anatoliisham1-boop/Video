@@ -8,11 +8,16 @@ export type Shadow = { id: string; from: string; name: string; stat: StatKey; bo
 export type Boss = { wk: string; name: string; hp: number; max: number; dead: boolean };
 export type EqPlan = { at: number; until: number; name: string; stat: StatKey };
 export type Eq = EqPlan & { day: string; state: 'wait' | 'on' | 'done' | 'fail' };
+export type Slot = 'weapon' | 'head' | 'back';
+export type Item = { id: string; name: string; slot: Slot; rare: 'rare' | 'epic' | 'legend'; desc: string };
+export type Gate = { wk: string; rank: string; tasks: { name: string; stat: StatKey; done: boolean }[]; until: number; state: 'open' | 'cleared' | 'failed'; drop?: string };
 export type LogLine = { t: string; c: '' | 'p' | 'n' | 'g' };
-export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean };
+export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean; item?: string };
 
 export type Game = {
-  v: 2;
+  v: 3;
+  name: string; onboarded: boolean;
+  gate: Gate | null; gates: number; inv: string[]; gear: Partial<Record<Slot, string>>;
   look: Look; shadows: Shadow[]; kills: number; eqDone: number; ach: string[];
   lv: number; xp: number; hp: number; gold: number; streak: number; pts: number;
   st: Record<StatKey, number>;
@@ -48,7 +53,8 @@ export const daysLeftInWeek = (now: Date) => 7 - ((now.getDay() + 6) % 7);
 export function fresh(now = new Date()): Game {
   const qs: [string, number, string, StatKey][] = [['Віджимання', 50, 'разів', 'STR'], ['Присідання', 50, 'разів', 'STR'], ['Біг', 3, 'км', 'AGI'], ['Читання', 20, 'сторінок', 'INT'], ['Без телефону перед сном', 1, '', 'PER'], ['Сон до 23:30', 1, '', 'VIT']];
   return {
-    v: 2, look: { skin: 1, hair: 0, hairColor: 0, eyes: 0 }, shadows: [], kills: 0, eqDone: 0, ach: [],
+    v: 3, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
+    look: { skin: 1, hair: 0, hairColor: 0, eyes: 0 }, shadows: [], kills: 0, eqDone: 0, ach: [],
     lv: 1, xp: 0, hp: 100, gold: 0, streak: 0, pts: 0,
     st: { STR: 10, AGI: 10, VIT: 10, INT: 10, PER: 10 },
     day: ymd(now), penalty: false, bonus: false,
@@ -62,9 +68,12 @@ export function migrate(raw: any): Game | null {
   if (!raw || !Array.isArray(raw.quests) || !raw.st) return null;
   const g = raw as Game;
   if (raw.v === 1) {
-    g.v = 2; g.look = { skin: 1, hair: 0, hairColor: 0, eyes: 0 }; g.shadows = []; g.kills = 0; g.eqDone = 0; g.ach = [];
+    (g as any).v = 2; g.look = { skin: 1, hair: 0, hairColor: 0, eyes: 0 }; g.shadows = []; g.kills = 0; g.eqDone = 0; g.ach = [];
   }
-  return g.v === 2 ? g : null;
+  if ((g.v as number) === 2) {
+    (g as any).v = 3; g.name = ''; g.onboarded = true; g.gate = null; g.gates = 0; g.inv = []; g.gear = {};
+  }
+  return (g.v as number) === 3 ? g : null;
 }
 
 export const SHADOW_BONUS = 0.05, SHADOW_DAYS = 7;
@@ -205,6 +214,7 @@ export function tick(g: Game, now: Date, msgs: Msg[], rnd: () => number = Math.r
   ensureBoss(g, now, msgs);
   planAhead(g, now, rnd);
   tickEq(g, now, msgs);
+  tickGate(g, now, msgs);
   checkAch(g, msgs);
 }
 
@@ -282,6 +292,9 @@ export const ACHIEVEMENTS: Ach[] = [
   { id: 'boss5', name: 'Мисливець на демонів', desc: 'Перемогти 5 босів', ok: g => g.kills >= 5 },
   { id: 'shadow', name: 'Пробудження тіні', desc: 'Перетворити звичку на тінь', ok: g => g.shadows.length >= 1 },
   { id: 'army', name: 'Власна армія', desc: '5 тіней', ok: g => g.shadows.length >= 5 },
+  { id: 'gate', name: 'Зачищувач брам', desc: 'Пройти браму підземелля', ok: g => g.gates >= 1 },
+  { id: 'gate5', name: 'Володар підземель', desc: 'Пройти 5 брам', ok: g => g.gates >= 5 },
+  { id: 'gear', name: 'Екіпірований', desc: 'Вдягнути предмет з брами', ok: g => Object.values(g.gear).some(Boolean) },
   { id: 'rD', name: 'Ранг D', desc: 'Досягти 10 рівня', ok: g => g.lv >= 10 },
   { id: 'rC', name: 'Ранг C', desc: 'Досягти 20 рівня', ok: g => g.lv >= 20 },
   { id: 'rS', name: 'Ранг S', desc: 'Досягти 60 рівня', ok: g => g.lv >= 60 },
@@ -301,3 +314,95 @@ export const HAIR_COLORS = ['#15161c', '#4a2f1f', '#b5793d', '#e8d9b0', '#cfd8e6
 export const HAIR_STYLES = ['Коротке', 'Довге', 'Їжак', 'Хвіст'];
 export const EYE_COLORS = ['#4fd8ff', '#ffd166', '#7dff9a', '#ff5c8a'];
 export function setLook(g: Game, look: Partial<Look>) { g.look = { ...g.look, ...look }; }
+
+// ---------- Dungeon gates & gear ----------
+export const GATE_MS = 48 * 3600e3;
+export const GATE_POOL: [string, StatKey][] = [
+  ['100 віджимань за день', 'STR'], ['Тренування 45 хвилин', 'STR'], ['Пробігти або пройти 5 км', 'AGI'], ['10 000 кроків за день', 'AGI'],
+  ['Встати о 6:00 і не лягати знову', 'VIT'], ['Цілий день без солодкого', 'VIT'], ['Холодний душ 3 хвилини', 'VIT'],
+  ['Прочитати 50 сторінок', 'INT'], ['2 години глибокої роботи без телефону', 'INT'], ['Вивчити 30 нових слів', 'INT'],
+  ['Цілий день без соцмереж', 'PER'], ['Медитація 20 хвилин', 'PER'], ['Зробити справу, яку відкладав тиждень', 'PER'], ['Прибрати всю кімнату до блиску', 'VIT'],
+];
+export const ITEMS: Item[] = [
+  { id: 'dagger', name: 'Кинджал тіні', slot: 'weapon', rare: 'rare', desc: 'Короткий клинок, що поглинає світло.' },
+  { id: 'sword', name: 'Клинок світанку', slot: 'weapon', rare: 'epic', desc: 'Світиться тим яскравіше, чим довша серія.' },
+  { id: 'staff', name: 'Посох мудреця', slot: 'weapon', rare: 'epic', desc: 'Зброя тих, хто качає Інтелект.' },
+  { id: 'scythe', name: 'Коса жнеця відмовок', slot: 'weapon', rare: 'legend', desc: 'Зрізає будь-яке «завтра почну».' },
+  { id: 'mask', name: 'Маска мисливця', slot: 'head', rare: 'rare', desc: 'Ховає обличчя, лишає тільки погляд.' },
+  { id: 'band', name: 'Пов\'язка воїна', slot: 'head', rare: 'rare', desc: 'Носять ті, хто не зупиняється.' },
+  { id: 'horns', name: 'Роги демона', slot: 'head', rare: 'epic', desc: 'Трофей з переможеного боса.' },
+  { id: 'halo', name: 'Німб пробудження', slot: 'head', rare: 'legend', desc: 'Рідкісний знак повної дисципліни.' },
+  { id: 'cloak', name: 'Плащ ночі', slot: 'back', rare: 'rare', desc: 'Тінь, що завжди за спиною.' },
+  { id: 'wings', name: 'Крила світла', slot: 'back', rare: 'epic', desc: 'Ширшають з кожним рангом.' },
+  { id: 'dwings', name: 'Крила демона', slot: 'back', rare: 'epic', desc: 'Для тих, хто перемагав у темряві.' },
+  { id: 'blades', name: 'Кільце клинків', slot: 'back', rare: 'legend', desc: 'Шість мечів ширяють за спиною.' },
+];
+export const RARE_NAME = { rare: 'Рідкісний', epic: 'Епічний', legend: 'Легендарний' } as const;
+export const RARE_COLOR = { rare: '#4fd8ff', epic: '#b388ff', legend: '#ffd166' } as const;
+export const itemById = (id?: string) => ITEMS.find(i => i.id === id);
+export const canOpenGate = (g: Game, now: Date) => !g.gate || (g.gate.wk !== weekKey(now) && g.gate.state !== 'open');
+
+export function openGate(g: Game, now: Date, msgs: Msg[], rnd: () => number = Math.random) {
+  if (!canOpenGate(g, now)) return;
+  const pool = [...GATE_POOL], tasks: Gate['tasks'] = [];
+  while (tasks.length < 3) { const [name, stat] = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; tasks.push({ name, stat, done: false }); }
+  const rank = rankOf(g.lv)[1];
+  g.gate = { wk: weekKey(now), rank, tasks, until: now.getTime() + GATE_MS, state: 'open' };
+  log(g, `Відкрито браму рангу ${rank}`, 'n');
+  msgs.push({ title: `БРАМА РАНГУ ${rank}`, body: `Брама відкрита. У тебе 48 годин.\n\n${tasks.map(t => '• ' + t.name).join('\n')}\n\nНагорода: рідкісний предмет.\nПровал: −20 HP.` });
+}
+
+export function toggleGateTask(g: Game, i: number, msgs: Msg[], rnd: () => number = Math.random) {
+  const gate = g.gate;
+  if (!gate || gate.state !== 'open' || !gate.tasks[i]) return;
+  gate.tasks[i].done = !gate.tasks[i].done;
+  if (!gate.tasks.every(t => t.done)) return;
+  gate.state = 'cleared'; g.gates++;
+  const left = ITEMS.filter(it => !g.inv.includes(it.id));
+  const weights = left.map(it => (it.rare === 'legend' ? 1 : it.rare === 'epic' ? 3 : 6));
+  let pick: Item | undefined, roll = rnd() * weights.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < left.length; k++) { roll -= weights[k]; if (roll <= 0) { pick = left[k]; break; } }
+  pick = pick ?? left[0];
+  const xp = 120 + g.lv * 4;
+  g.gold += 60;
+  if (pick) { g.inv.push(pick.id); gate.drop = pick.id; }
+  log(g, `Брама зачищена: +${xp} EXP +60 ◆` + (pick ? ` · ${pick.name}` : ''), 'g');
+  msgs.push({ title: 'БРАМУ ЗАЧИЩЕНО', body: `+${xp} EXP, +60 ◆` + (pick ? `\n\nЗдобуто: ${pick.name}\n${RARE_NAME[pick.rare]} · ${pick.desc}` : '\n\nУсі предмети вже зібрано.'), item: pick?.id });
+  gainXP(g, xp, msgs);
+  hitBoss(g, 200, msgs);
+  checkAch(g, msgs);
+}
+
+function tickGate(g: Game, now: Date, msgs: Msg[]) {
+  const gate = g.gate;
+  if (gate && gate.state === 'open' && now.getTime() > gate.until) {
+    gate.state = 'failed';
+    hurt(g, 20, 'брама не зачищена', msgs);
+    msgs.push({ title: 'БРАМА ЗАКРИЛАСЯ', body: 'Час вийшов. Монстри вирвалися назовні.\n−20 HP.', red: true });
+  }
+}
+
+export function equip(g: Game, id: string) {
+  const it = itemById(id);
+  if (!it || !g.inv.includes(id)) return;
+  g.gear[it.slot] = g.gear[it.slot] === id ? undefined : id;
+}
+
+// ---------- Onboarding ----------
+export const PRESETS: { name: string; n: number; u: string; stat: StatKey }[] = [
+  { name: 'Віджимання', n: 30, u: 'разів', stat: 'STR' }, { name: 'Присідання', n: 40, u: 'разів', stat: 'STR' },
+  { name: 'Прогулянка або біг', n: 30, u: 'хв', stat: 'AGI' }, { name: 'Розтяжка', n: 10, u: 'хв', stat: 'AGI' },
+  { name: 'Випити воду', n: 8, u: 'склянок', stat: 'VIT' }, { name: 'Сон до 23:30', n: 1, u: '', stat: 'VIT' },
+  { name: 'Читання', n: 20, u: 'сторінок', stat: 'INT' }, { name: 'Навчання / курс', n: 30, u: 'хв', stat: 'INT' },
+  { name: 'Без телефону годину перед сном', n: 1, u: '', stat: 'PER' }, { name: 'Медитація', n: 10, u: 'хв', stat: 'PER' },
+  { name: 'Щоденник: 3 речі за день', n: 1, u: '', stat: 'PER' }, { name: 'Прибрати 10 хвилин', n: 10, u: 'хв', stat: 'VIT' },
+];
+
+export function finishOnboarding(g: Game, name: string, look: Look, picks: number[]) {
+  g.name = name.trim().slice(0, 20);
+  g.look = look;
+  const chosen = picks.map(i => PRESETS[i]).filter(Boolean);
+  if (chosen.length) g.quests = chosen.map((p, i) => ({ id: 'q' + i, name: p.name, n: p.n, u: p.u, stat: p.stat, c: 0 }));
+  g.onboarded = true;
+  log(g, `Гравця зареєстровано: ${g.name || 'Безіменний'}`, 'p');
+}

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, Line, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { EYE_COLORS, HAIR_COLORS, SKINS, type Look, type StatKey } from '../game/logic';
+import { EYE_COLORS, HAIR_COLORS, SKINS, type Look, type Slot, type StatKey } from '../game/logic';
 
 export type AvatarProps = {
   lv: number; st: Record<StatKey, number>; hp: number; look: Look; shadows: number; streak: number;
-  rankColor: string; tier: number; size?: number;
+  rankColor: string; tier: number; size?: number; gear?: Partial<Record<Slot, string>>;
 };
 
 // Outfit palette per rank tier: E, D, C, B, A, S
@@ -20,7 +20,7 @@ const OUTFIT = [
 
 const rnd = (seed: number) => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 
-export default function Avatar({ lv, st, hp, look, shadows, streak, rankColor, tier, size = 260 }: AvatarProps) {
+export default function Avatar({ lv, st, hp, look, shadows, streak, rankColor, tier, size = 260, gear = {} }: AvatarProps) {
   const [bob] = useState(() => new Animated.Value(0));
   const [lift] = useState(() => bob.interpolate({ inputRange: [0, 1], outputRange: [0, -4] }));
   useEffect(() => {
@@ -84,6 +84,20 @@ export default function Avatar({ lv, st, hp, look, shadows, streak, rankColor, t
           </G>
         ))}
 
+        {/* back gear */}
+        {gear.back === 'cloak' && <Path d={`M${cx - tw} 110 Q${cx} 98 ${cx + tw} 110 L${cx + tw + 20} 250 Q${cx} 262 ${cx - tw - 20} 250Z`} fill="#0f1a3a" stroke="#4fd8ff" strokeOpacity={0.5} strokeWidth={1.5} />}
+        {(gear.back === 'wings' || gear.back === 'dwings') && [-1, 1].map(sd => (
+          <G key={'w' + sd}>
+            {gear.back === 'wings'
+              ? [0, 1, 2, 3].map(k => <Path key={k} d={`M${cx + sd * 18} ${124 + k * 6} Q${cx + sd * (70 + k * 6)} ${70 + k * 22} ${cx + sd * (96 - k * 8)} ${96 + k * 26} Q${cx + sd * (60 - k * 4)} ${120 + k * 14} ${cx + sd * 18} ${140 + k * 6}Z`} fill="#fff7d6" opacity={0.85 - k * 0.15} stroke="#ffd166" strokeWidth={1} />)
+              : <Path d={`M${cx + sd * 16} 122 L${cx + sd * 96} 70 L${cx + sd * 88} 112 L${cx + sd * 100} 126 L${cx + sd * 80} 140 L${cx + sd * 88} 166 L${cx + sd * 60} 158 L${cx + sd * 50} 182 L${cx + sd * 20} 150Z`} fill="#2a0f2e" stroke="#ff5c8a" strokeWidth={1.5} strokeLinejoin="round" />}
+          </G>
+        ))}
+        {gear.back === 'blades' && [0, 1, 2, 3, 4, 5].map(k => {
+          const a = (-150 + k * 24) * Math.PI / 180, x = cx + Math.cos(a) * 82, y = 140 + Math.sin(a) * 82, deg = (a * 180) / Math.PI + 90;
+          return <G key={'bl' + k} transform={`translate(${x} ${y}) rotate(${deg})`}><Path d="M0 -26 L4 -18 L3 10 L-3 10 L-4 -18Z" fill="#dfe8ff" stroke="#ffd166" strokeWidth={1} /><Rect x={-7} y={10} width={14} height={3} fill="#ffd166" /><Rect x={-1.5} y={13} width={3} height={8} fill="#5a3b22" /></G>;
+        })}
+
         {/* cape (rank S) */}
         {tier >= 5 && <Path d={`M${cx - tw} 112 Q${cx} 100 ${cx + tw} 112 L${cx + tw + 26} 262 Q${cx} 274 ${cx - tw - 26} 262Z`} fill="#2a1450" stroke="#b388ff" strokeOpacity={0.6} strokeWidth={1.5} />}
         {/* long coat tail (rank B) */}
@@ -116,6 +130,18 @@ export default function Avatar({ lv, st, hp, look, shadows, streak, rankColor, t
         {tier === 3 && <><Path d={`M${cx - 10} 108 L${cx} 150 L${cx + 10} 108`} fill="none" stroke={o.line} strokeWidth={2} /><Line x1={cx - tw + 2} y1={112} x2={cx - tw + 6} y2={190} stroke={o.line} strokeWidth={1.5} /><Line x1={cx + tw - 2} y1={112} x2={cx + tw - 6} y2={190} stroke={o.line} strokeWidth={1.5} /></>}
         {tier >= 4 && <><Path d={`M${cx - tw + 4} 116 Q${cx} 110 ${cx + tw - 4} 116 L${cx + tw - 8} 170 Q${cx} 180 ${cx - tw + 8} 170Z`} fill={o.top2} stroke={o.line} strokeWidth={1.5} /><Path d={`M${cx} 122 L${cx + 8} 140 L${cx} 158 L${cx - 8} 140Z`} fill={o.line} opacity={0.85} /><Path d={`M${cx - tw - aw} 108 Q${cx - tw} 96 ${cx - tw + 10} 112 L${cx - tw - aw + 2} 128Z`} fill={o.top2} stroke={o.line} strokeWidth={1.5} /><Path d={`M${cx + tw + aw} 108 Q${cx + tw} 96 ${cx + tw - 10} 112 L${cx + tw + aw - 2} 128Z`} fill={o.top2} stroke={o.line} strokeWidth={1.5} /></>}
 
+        {/* weapon in the right hand */}
+        {(() => {
+          const hx = cx + tw + aw / 2 - 2, hy = 184;
+          switch (gear.weapon) {
+            case 'dagger': return <G><Path d={`M${hx - 2} ${hy - 6} L${hx} ${hy - 40} L${hx + 4} ${hy - 6}Z`} fill="#c9d4ea" stroke="#4fd8ff" strokeWidth={1} /><Rect x={hx - 7} y={hy - 7} width={16} height={3} fill="#2a2f3c" /></G>;
+            case 'sword': return <G><Path d={`M${hx - 3} ${hy - 6} L${hx - 3} ${hy - 86} L${hx + 1} ${hy - 96} L${hx + 5} ${hy - 86} L${hx + 5} ${hy - 6}Z`} fill="#fff4cc" stroke="#ffd166" strokeWidth={1.5} /><Rect x={hx - 10} y={hy - 8} width={22} height={4} rx={2} fill="#ffd166" /><Rect x={hx - 1.5} y={hy - 4} width={5} height={12} fill="#5a3b22" /></G>;
+            case 'staff': return <G><Rect x={hx - 2} y={hy - 92} width={5} height={150} rx={2} fill="#6b4a2b" /><Circle cx={hx + 0.5} cy={hy - 98} r={9} fill="#4fd8ff" opacity={0.9} /><Circle cx={hx + 0.5} cy={hy - 98} r={15} fill="#4fd8ff" opacity={0.2} /></G>;
+            case 'scythe': return <G><Rect x={hx - 2} y={hy - 100} width={5} height={160} rx={2} fill="#2a1f33" /><Path d={`M${hx} ${hy - 100} Q${hx - 50} ${hy - 110} ${hx - 70} ${hy - 70} Q${hx - 44} ${hy - 92} ${hx} ${hy - 86}Z`} fill="#d9dde8" stroke="#b388ff" strokeWidth={1.5} /></G>;
+            default: return null;
+          }
+        })()}
+
         {/* neck + head */}
         <Rect x={cx - 7} y={96} width={14} height={14} fill={skin} />
         <Ellipse cx={cx} cy={76} rx={25} ry={28} fill={skin} />
@@ -131,6 +157,11 @@ export default function Avatar({ lv, st, hp, look, shadows, streak, rankColor, t
         {/* mouth */}
         <Path d={happy ? `M${cx - 6} 92 Q${cx} 97 ${cx + 6} 92` : tired ? `M${cx - 5} 94 Q${cx} 91 ${cx + 5} 94` : `M${cx - 5} 93 L${cx + 5} 93`} stroke="#5a2e22" strokeWidth={2} fill="none" strokeLinecap="round" />
         {tired && <Rect x={cx + 12} y={86} width={10} height={5} rx={1} fill="#f2efe6" transform={`rotate(-20 ${cx + 17} 88)`} />}
+        {/* head gear */}
+        {gear.head === 'mask' && <Path d={`M${cx - 24} 84 Q${cx} 80 ${cx + 24} 84 Q${cx + 20} 104 ${cx} 106 Q${cx - 20} 104 ${cx - 24} 84Z`} fill="#0d1220" stroke="#4fd8ff" strokeWidth={1.2} />}
+        {gear.head === 'band' && <><Rect x={cx - 26} y={60} width={52} height={7} rx={2} fill="#e0323f" /><Path d={`M${cx - 24} 63 L${cx - 40} 74 L${cx - 36} 60Z`} fill="#e0323f" /></>}
+        {gear.head === 'horns' && [-1, 1].map(sd => <Path key={'h' + sd} d={`M${cx + sd * 14} 54 Q${cx + sd * 30} 40 ${cx + sd * 26} 22 Q${cx + sd * 38} 40 ${cx + sd * 22} 60Z`} fill="#2a1520" stroke="#ff5c8a" strokeWidth={1.2} />)}
+        {gear.head === 'halo' && <><Ellipse cx={cx} cy={36} rx={22} ry={6} fill="none" stroke="#ffd166" strokeWidth={3} /><Ellipse cx={cx} cy={36} rx={26} ry={9} fill="none" stroke="#ffd166" strokeOpacity={0.3} strokeWidth={4} /></>}
         {/* rank S crown of light */}
         {tier >= 5 && <Path d={`M${cx - 22} 46 L${cx - 14} 30 L${cx - 6} 42 L${cx} 26 L${cx + 6} 42 L${cx + 14} 30 L${cx + 22} 46`} fill="none" stroke="#b388ff" strokeWidth={2.5} strokeLinejoin="round" />}
       </Svg>

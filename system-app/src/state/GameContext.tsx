@@ -1,0 +1,89 @@
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { AppState, Platform } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { fresh, tick, type Game, type Msg } from '../game/logic';
+import { loadGame, saveGame } from '../storage';
+import { setupNotifications, syncNotifications } from '../notifications';
+import { SystemModal } from '../components/modals';
+
+type Ctx = {
+  g: Game | null;
+  now: number;
+  /** Run a game action on a copy of the state, save it and show the System's messages. */
+  apply: (fn: (d: Game, msgs: Msg[]) => void, feel?: 'tap' | 'none') => void;
+  reset: () => void;
+  enableNotifications: () => Promise<boolean>;
+};
+
+const GameCtx = createContext<Ctx | null>(null);
+export const useGame = () => {
+  const c = useContext(GameCtx);
+  if (!c) throw new Error('useGame outside GameProvider');
+  return c;
+};
+
+function feedback(msgs: Msg[], feel: 'tap' | 'none') {
+  if (Platform.OS === 'web') return;
+  try {
+    if (msgs.some(m => m.red)) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    else if (msgs.some(m => m.rank || m.item || m.shadow)) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+    else if (msgs.length) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    else if (feel === 'tap') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  } catch {}
+}
+
+export function GameProvider({ children }: { children: ReactNode }) {
+  const [g, setG] = useState<Game | null>(null);
+  const [queue, setQueue] = useState<Msg[]>([]);
+  const [now, setNow] = useState(() => Date.now());
+  const ref = useRef<Game | null>(null);
+
+  const commit = useCallback((next: Game, msgs: Msg[], feel: 'tap' | 'none' = 'none') => {
+    ref.current = next; setG(next);
+    if (msgs.length) setQueue(q => [...q, ...msgs]);
+    feedback(msgs, feel);
+    saveGame(next);
+    if (next.onboarded) syncNotifications(next);
+  }, []);
+
+  const apply = useCallback<Ctx['apply']>((fn, feel = 'tap') => {
+    if (!ref.current) return;
+    const d = JSON.parse(JSON.stringify(ref.current)) as Game, msgs: Msg[] = [];
+    fn(d, msgs);
+    commit(d, msgs, feel);
+  }, [commit]);
+
+  const runTick = useCallback(() => {
+    if (!ref.current || !ref.current.onboarded) return;
+    const before = JSON.stringify(ref.current), d = JSON.parse(before) as Game, msgs: Msg[] = [];
+    tick(d, new Date(), msgs);
+    if (JSON.stringify(d) !== before) commit(d, msgs);
+  }, [commit]);
+
+  const enableNotifications = useCallback(async () => {
+    const ok = await setupNotifications();
+    if (ok && ref.current) syncNotifications(ref.current);
+    return ok;
+  }, []);
+
+  useEffect(() => {
+    loadGame().then(loaded => {
+      const msgs: Msg[] = [];
+      if (loaded.onboarded) tick(loaded, new Date(), msgs);
+      commit(loaded, msgs);
+      if (loaded.onboarded) enableNotifications();
+    });
+    const iv = setInterval(() => { setNow(Date.now()); runTick(); }, 1000);
+    const sub = AppState.addEventListener('change', st => st === 'active' && runTick());
+    return () => { clearInterval(iv); sub.remove(); };
+  }, [commit, runTick, enableNotifications]);
+
+  const reset = useCallback(() => commit(fresh(), []), [commit]);
+
+  return (
+    <GameCtx.Provider value={{ g, now, apply, reset, enableNotifications }}>
+      {children}
+      <SystemModal msg={queue[0]} g={g} onOk={() => setQueue(q => q.slice(1))} />
+    </GameCtx.Provider>
+  );
+}

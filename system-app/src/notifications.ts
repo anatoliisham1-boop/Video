@@ -56,6 +56,12 @@ export function planNotifications(g: Game, now: Date): Plan[] {
   const e = g.eq;
   if (e && e.state === 'on') out.push({ at: e.until - 30 * 60e3, title: '[СИСТЕМА] 30 хвилин', body: `Позачергове завдання «${e.name}» ще не виконано.` });
 
+  const gt = g.gate;
+  if (gt && gt.state === 'open') {
+    const left = gt.tasks.filter(x => !x.done).length;
+    out.push({ at: gt.until - 6 * 3600e3, title: '[СИСТЕМА] Брама закривається', body: `Залишилось 6 годин. Не зачищено випробувань: ${left}. Провал — −20 HP.` });
+  }
+
   const b = g.boss;
   if (b && !b.dead) {
     const sun = new Date(now); sun.setDate(sun.getDate() + daysLeftInWeek(now) - 1);

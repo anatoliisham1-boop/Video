@@ -33,8 +33,19 @@
         {
           "color": "#4FD8FF"
         }
+      ],
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#04060c"
+        }
       ]
     ],
-    "backgroundColor": "#04060c"
+    "backgroundColor": "#04060c",
+    "scheme": "system"
   }
 }
