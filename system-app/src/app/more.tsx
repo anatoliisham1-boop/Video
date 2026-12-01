@@ -4,7 +4,7 @@ import { ResetBtn } from '../components/modals';
 import { Btn, s, Screen, Win } from '../components/ui';
 import { useGame } from '../state/GameContext';
 import { C, F } from '../theme';
-import { ACHIEVEMENTS, buy, SHADOW_BONUS, SHADOW_DAYS, SHOP } from '../game/logic';
+import { ACHIEVEMENTS, devTools, buy, SHADOW_BONUS, SHADOW_DAYS, SHOP } from '../game/logic';
 
 const RULES = [
   'Кожне виконане завдання дає EXP і золото та б\'є боса. Усі завдання за день — бонус +50 EXP.',
@@ -71,6 +71,20 @@ export default function MoreScreen() {
         </>}
         <ResetBtn onReset={reset} />
       </Win>
+
+      {__DEV__ && (
+        <Win title="ТЕСТУВАННЯ" tone={C.red} icon="⚒">
+          <Text style={[s.small, { marginBottom: 8 }]}>Видно тільки в тестовій версії (Expo Go). У збірку для App Store не потрапить.</Text>
+          <View style={{ gap: 8 }}>
+            <Btn label="Нова брама на мапі зараз" tone={C.red} onPress={() => apply(d => devTools.newGeo(d))} />
+            <Btn label="Зарахувати прихід до брами на мапі" tone={C.red} disabled={g.geo?.state !== 'active'} onPress={() => apply((d, m) => devTools.arriveGeo(d, m))} />
+            <Btn label="Нова тижнева брама зараз" tone={C.red} onPress={() => apply(d => devTools.newGate(d))} />
+            <Btn label="Позачергове завдання зараз" tone={C.red} onPress={() => apply(d => devTools.emergencyNow(d, new Date()))} />
+            <Btn label="Наступний день (як справжня північ, зі штрафами)" tone={C.red} onPress={() => apply(d => devTools.nextDay(d))} />
+            <Btn label="+100 EXP" tone={C.red} onPress={() => apply((d, m) => devTools.xp(d, m))} />
+          </View>
+        </Win>
+      )}
     </Screen>
   );
 }

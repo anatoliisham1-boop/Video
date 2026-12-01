@@ -1,7 +1,7 @@
 // Run: npm test  (Node's built-in test runner with TypeScript type stripping)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeQuests, addStepsQuest, syncSteps, parseOverpass, pickPlace, distanceM, bearing, canOpenGeo, startGeo, checkGeo, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
+import { activeQuests, addStepsQuest, syncSteps, rerollGeo, devTools, parseOverpass, pickPlace, distanceM, bearing, canOpenGeo, startGeo, checkGeo, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
 
 const at = (s: string) => new Date(s);
 const rnd = () => 0.5;
@@ -199,4 +199,22 @@ test('map gate: picks a real place at the chosen distance and completes on arriv
   startGeo(g2, places[0], here, now, m);
   tick(g2, at('2026-12-01T21:30'), m, rnd);
   assert.equal(g2.geo!.state, 'expired');
+});
+
+test('map gate reroll swaps the target at most twice; dev tools reset gates', () => {
+  const here = { lat: 50.4501, lon: 30.5234 }, now = at('2026-12-01T10:00'), g = fresh(now), m: Msg[] = [];
+  const a = { id: 'a', name: 'A', kind: 'Парк', lat: 50.4771, lon: 30.5234 }, b = { ...a, id: 'b', name: 'B', lat: 50.4772 };
+  startGeo(g, a, here, now, m);
+  assert.equal(pickPlace([a, b], here, 3, rnd, ['a'])!.id, 'b');
+  rerollGeo(g, b, here, m); rerollGeo(g, a, here, m); rerollGeo(g, b, here, m);
+  assert.equal(g.geo!.rerolls, 2);
+  assert.equal(g.geo!.id, 'a', 'third reroll ignored');
+  devTools.arriveGeo(g, m);
+  assert.equal(g.geo!.state, 'done');
+  assert.ok(!canOpenGeo(g, now));
+  devTools.newGeo(g);
+  assert.ok(canOpenGeo(g, now));
+  devTools.emergencyNow(g, now);
+  tick(g, now, m, rnd);
+  assert.equal(g.eq!.state, 'on');
 });

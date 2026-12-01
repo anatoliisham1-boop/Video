@@ -5,7 +5,7 @@ import { Btn, s, Win } from './ui';
 import { useGame } from '../state/GameContext';
 import { fetchPlaces, PlacesError } from '../geo/places';
 import { C, F } from '../theme';
-import { bearing, cancelGeo, canOpenGeo, checkGeo, distanceM, GEO_HOURS, GEO_KM, GEO_RADIUS_M, geoReward, hhmm, pickPlace, startGeo, ymd } from '../game/logic';
+import { bearing, GEO_REROLLS, rerollGeo, cancelGeo, canOpenGeo, checkGeo, distanceM, GEO_HOURS, GEO_KM, GEO_RADIUS_M, geoReward, hhmm, pickPlace, startGeo, ymd } from '../game/logic';
 
 const GOLD = '#ff9f43';
 type Here = { lat: number; lon: number; acc: number };
@@ -78,6 +78,23 @@ export default function GeoCard() {
     }
   };
 
+  const reroll = async () => {
+    if (!active) return;
+    setErr(''); setBusy(true);
+    try {
+      const l = (await Location.getLastKnownPositionAsync({ maxAge: 5 * 60e3 }).catch(() => null)) ?? (await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }));
+      const pos = { lat: l.coords.latitude, lon: l.coords.longitude };
+      const places = await fetchPlaces(pos, active.km);
+      const place = pickPlace(places, pos, Math.max(1, active.km), Math.random, [active.id]);
+      if (!place) { setErr('Іншого місця на такій відстані не знайшлося.'); return; }
+      apply((d, m) => rerollGeo(d, place, pos, m));
+    } catch (e: any) {
+      setErr('Не вдалося знайти інше місце. ' + (e instanceof PlacesError ? e.details.join('\n') : e?.message || ''));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const safety = <Text style={[s.small, { marginTop: 10, fontSize: 12 }]}>Дивись по сторонах, а не в телефон. Обирай людні місця вдень. Щоб знайти місця, гра надсилає приблизні координати (до ~100 м) у відкриту базу OpenStreetMap.</Text>;
 
   if (active) {
@@ -112,6 +129,8 @@ export default function GeoCard() {
         {heading === null && Platform.OS !== 'web' && <Text style={[s.small, { fontSize: 12 }]}>Стрілка показує напрямок відносно півночі (N).</Text>}
         <View style={{ gap: 8, marginTop: 10 }}>
           <Btn label="Маршрут у Картах" tone={GOLD} wide onPress={() => openMaps(active.lat, active.lon, active.name)} />
+          {(active.rerolls || 0) < GEO_REROLLS && <Btn label={busy ? 'Шукаю інше місце…' : `Інше місце (ще ${GEO_REROLLS - (active.rerolls || 0)})`} tone={C.mut} wide disabled={busy} onPress={reroll} />}
+          {!!err && <Text style={[s.small, { color: C.red }]}>{err}</Text>}
           <Pressable onPress={() => apply(d => cancelGeo(d))} style={{ alignItems: 'center', paddingVertical: 8 }}>
             <Text style={[s.small, { textDecorationLine: 'underline' }]}>Відмовитися від цієї брами</Text>
           </Pressable>

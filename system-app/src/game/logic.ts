@@ -12,7 +12,7 @@ export type Slot = 'weapon' | 'head' | 'back';
 export type Item = { id: string; name: string; slot: Slot; rare: 'rare' | 'epic' | 'legend'; desc: string };
 export type Gate = { wk: string; rank: string; tasks: { name: string; stat: StatKey; done: boolean; steps?: number }[]; until: number; state: 'open' | 'cleared' | 'failed'; drop?: string };
 export type Place = { id: string; name: string; kind: string; lat: number; lon: number };
-export type GeoGate = Place & { day: string; until: number; km: number; state: 'active' | 'done' | 'expired' | 'cancelled' };
+export type GeoGate = Place & { day: string; until: number; km: number; state: 'active' | 'done' | 'expired' | 'cancelled'; rerolls?: number };
 export type LogLine = { t: string; c: '' | 'p' | 'n' | 'g' };
 export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean; item?: string };
 
@@ -466,11 +466,11 @@ export function bearing(a: LatLon, b: LatLon) {
 }
 
 /** Pick a place roughly `km` away (straight line), randomly among the best few. */
-export function pickPlace(places: Place[], here: LatLon, km: number, rnd: () => number = Math.random): Place | null {
+export function pickPlace(places: Place[], here: LatLon, km: number, rnd: () => number = Math.random, exclude: string[] = []): Place | null {
   const t = km * 1000;
   const scored = places
     .map(p => ({ p, d: distanceM(here, p) }))
-    .filter(x => x.d >= Math.max(300, t * 0.5) && x.d <= t * 1.4)
+    .filter(x => !exclude.includes(x.p.id) && x.d >= Math.max(300, t * 0.5) && x.d <= t * 1.4)
     .sort((a, b) => Math.abs(a.d - t) - Math.abs(b.d - t))
     .slice(0, 6);
   return scored.length ? scored[Math.floor(rnd() * scored.length)].p : null;
@@ -512,6 +512,32 @@ export function checkGeo(g: Game, here: LatLon, accuracyM: number, msgs: Msg[], 
   checkAch(g, msgs);
   return true;
 }
+
+export const GEO_REROLLS = 2;
+/** Swap the target of the active map gate for another place (limited per day). */
+export function rerollGeo(g: Game, place: Place, here: LatLon, msgs: Msg[]) {
+  const gt = g.geo;
+  if (!gt || gt.state !== 'active' || (gt.rerolls || 0) >= GEO_REROLLS) return;
+  const km = Math.round(distanceM(here, place) / 100) / 10;
+  g.geo = { ...gt, ...place, km, rerolls: (gt.rerolls || 0) + 1 };
+  log(g, `Брама на мапі перенесена: ${place.name} (${km} км)`, '');
+  msgs.push({ title: 'БРАМУ ПЕРЕНЕСЕНО', body: `Нова ціль:\n«${place.name}»\n${km} км по прямій.\nЗалишилось замін: ${GEO_REROLLS - (gt.rerolls || 0) - 1}.` });
+}
+
+// ---------- Test tools (only shown in development builds) ----------
+export const devTools = {
+  newGeo(g: Game) { g.geo = null; },
+  arriveGeo(g: Game, msgs: Msg[]) { if (g.geo?.state === 'active') checkGeo(g, { lat: g.geo.lat, lon: g.geo.lon }, 10, msgs); },
+  newGate(g: Game) { g.gate = null; },
+  emergencyNow(g: Game, now: Date) {
+    const day = ymd(now);
+    g.eq = null;
+    const [name, stat] = EQS[Math.floor(Math.random() * EQS.length)];
+    g.eqPlan[day] = { at: now.getTime() - 1000, until: now.getTime() + EQ_MS, name, stat };
+  },
+  nextDay(g: Game) { const d = new Date(g.day + 'T12:00'); d.setDate(d.getDate() - 1); g.day = ymd(d); },
+  xp(g: Game, msgs: Msg[]) { gainXP(g, 100, msgs); },
+};
 
 export function cancelGeo(g: Game) { if (g.geo && g.geo.state === 'active') { g.geo.state = 'cancelled'; log(g, 'Брама на мапі: відмова', ''); } }
 
