@@ -5,6 +5,7 @@ import { fresh, tick, undoQuests, type Game, type Msg } from '../game/logic';
 import { loadGame, saveGame } from '../storage';
 import { setupNotifications, syncNotifications } from '../notifications';
 import { SystemModal } from '../components/modals';
+import { initSound, play, soundFor } from '../sound';
 import { askStepsPermission, refreshSteps, startSteps, type StepsStatus } from './steps';
 
 type Ctx = {
@@ -25,7 +26,9 @@ export const useGame = () => {
   return c;
 };
 
-function feedback(msgs: Msg[], feel: 'tap' | 'none') {
+function feedback(msgs: Msg[], feel: 'tap' | 'none', questDone = false) {
+  const sfx = soundFor(msgs, questDone, feel === 'tap');
+  if (sfx) play(sfx);
   if (Platform.OS === 'web') return;
   try {
     if (msgs.some(m => m.red)) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
@@ -41,10 +44,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [now, setNow] = useState(() => Date.now());
   const ref = useRef<Game | null>(null);
 
-  const commit = useCallback((next: Game, msgs: Msg[], feel: 'tap' | 'none' = 'none') => {
+  const commit = useCallback((next: Game, msgs: Msg[], feel: 'tap' | 'none' = 'none', questDone = false) => {
     ref.current = next; setG(next);
     if (msgs.length) setQueue(q => [...q, ...msgs]);
-    feedback(msgs, feel);
+    feedback(msgs, feel, questDone);
     saveGame(next);
     if (next.onboarded) syncNotifications(next);
   }, []);
@@ -52,8 +55,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const apply = useCallback<Ctx['apply']>((fn, feel = 'tap') => {
     if (!ref.current) return;
     const d = JSON.parse(JSON.stringify(ref.current)) as Game, msgs: Msg[] = [];
+    const before = d.hist?.[d.day]?.q || 0;
     fn(d, msgs);
-    commit(d, msgs, feel);
+    commit(d, msgs, feel, (d.hist?.[d.day]?.q || 0) > before);
   }, [commit]);
 
   const runTick = useCallback(() => {
@@ -70,6 +74,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    initSound();
     loadGame().then(loaded => {
       const msgs: Msg[] = [];
       if (loaded.onboarded) tick(loaded, new Date(), msgs);

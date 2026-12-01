@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ResetBtn } from '../components/modals';
+import { play, setSoundOn, SFX_NAMES, soundOn, type Sfx } from '../sound';
 import { Btn, s, Screen, Win } from '../components/ui';
 import { useGame } from '../state/GameContext';
 import { C, F } from '../theme';
@@ -29,6 +30,7 @@ const RULES = [
 export default function MoreScreen() {
   const { g, apply, reset, enableNotifications } = useGame();
   const [notif, setNotif] = useState<'idle' | 'on' | 'off'>('idle');
+  const [sfx, setSfx] = useState(soundOn());
   if (!g) return null;
 
   return (
@@ -74,6 +76,15 @@ export default function MoreScreen() {
           <Btn label={notif === 'on' ? 'Нагадування увімкнено ✓' : 'Увімкнути нагадування'} onPress={async () => setNotif((await enableNotifications()) ? 'on' : 'off')} />
           {notif === 'off' && <Text style={[s.small, { color: C.red, marginTop: 6 }]}>Дозвіл не надано. Увімкни сповіщення для «Система» в налаштуваннях телефону.</Text>}
         </>}
+        <View style={{ marginTop: 14 }}>
+          <Btn label={sfx ? 'Звуки Системи: увімкнено' : 'Звуки Системи: вимкнено'} tone={sfx ? C.cy : C.mut} onPress={() => { const v = !sfx; setSfx(v); setSoundOn(v); if (v) play('window', true); }} />
+          <Text style={[s.small, { marginTop: 6 }]}>Звуки грають, тільки коли на айфоні вимкнено беззвучний режим, і не зупиняють твою музику. Прослухати:</Text>
+          <View style={st.sfxRow}>
+            {(Object.keys(SFX_NAMES) as Sfx[]).map(k => (
+              <Pressable key={k} onPress={() => play(k, true)} style={st.sfxChip}><Text style={[s.small, { color: C.cy }]}>▶ {SFX_NAMES[k]}</Text></Pressable>
+            ))}
+          </View>
+        </View>
         <ResetBtn onReset={reset} />
       </Win>
 
@@ -102,5 +113,7 @@ const st = StyleSheet.create({
   achGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   ach: { width: '48%', flexGrow: 1, borderWidth: 1, borderColor: '#2bc6ff33', borderRadius: 4, padding: 10 },
   achName: { fontFamily: F.d, fontSize: 14, marginBottom: 2 },
+  sfxRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 },
+  sfxChip: { borderWidth: 1, borderColor: '#2bc6ff55', borderRadius: 4, paddingHorizontal: 10, paddingVertical: 8 },
   logLine: { paddingVertical: 3, borderBottomWidth: 1, borderBottomColor: '#2bc6ff14' },
 });
