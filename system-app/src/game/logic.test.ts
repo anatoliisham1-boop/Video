@@ -1,7 +1,7 @@
 // Run: npm test  (Node's built-in test runner with TypeScript type stripping)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeQuests, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
+import { activeQuests, addStepsQuest, syncSteps, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
 
 const at = (s: string) => new Date(s);
 const rnd = () => 0.5;
@@ -103,7 +103,7 @@ test('rank change produces an awakening message and old saves migrate', () => {
   const old: any = { ...fresh(), v: 1 };
   delete old.look; delete old.shadows;
   const mg = migrate(old)!;
-  assert.equal(mg.v, 3);
+  assert.equal(mg.v, 4);
   assert.equal(mg.onboarded, true);
   assert.deepEqual(mg.shadows, []);
 });
@@ -141,4 +141,26 @@ test('onboarding replaces starter quests with the picked presets', () => {
   assert.equal(g.quests.length, 3);
   assert.equal(g.quests[1].name, PRESETS[6].name);
   assert.ok(g.onboarded);
+});
+
+test('steps from the phone fill the auto quest and the gate trial', () => {
+  const now = at('2026-12-01T10:00'), g = fresh(now), m: Msg[] = [];
+  tick(g, now, m, rnd);
+  addStepsQuest(g, 8000);
+  const q = g.quests.find(x => x.auto === 'steps')!;
+  syncSteps(g, g.day, 3000, m, rnd);
+  assert.equal(q.c, 3000);
+  const xp = g.xp + g.lv * 1000;
+  syncSteps(g, g.day, 2000, m, rnd);
+  assert.equal(q.c, 3000, 'a lower reading never takes progress back');
+  syncSteps(g, g.day, 9000, m, rnd);
+  assert.equal(q.c, 8000);
+  assert.ok(g.xp + g.lv * 1000 > xp);
+  syncSteps(g, '2026-11-28', 12000, m, rnd);
+  assert.equal(g.steps['2026-11-28'], 12000);
+  tick(g, now, m, rnd);
+  assert.ok(g.ach.includes('walk10k'));
+  g.gate = { wk: 'x', rank: 'E', until: now.getTime() + 1e6, state: 'open', tasks: [{ name: 'a', stat: 'STR', done: true }, { name: 'b', stat: 'STR', done: true }, { name: '10 000 кроків за день', stat: 'AGI', done: false, steps: 10000 }] };
+  syncSteps(g, g.day, 10500, m, rnd);
+  assert.equal(g.gate.state, 'cleared');
 });

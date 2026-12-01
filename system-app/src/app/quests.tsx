@@ -7,7 +7,7 @@ import { C, F } from '../theme';
 import { activeQuests, addQuest, completeEq, daysLeftInWeek, removeQuest, reward, SHADOW_DAYS, STATS, step, ymd, type Game, type Quest } from '../game/logic';
 
 export default function QuestsScreen() {
-  const { g, apply, now } = useGame();
+  const { g, apply, now, steps } = useGame();
   const [adding, setAdding] = useState(false);
   if (!g) return null;
   const quests = activeQuests(g), left = quests.filter(q => q.c < q.n).length;
@@ -18,7 +18,7 @@ export default function QuestsScreen() {
 
       <Win title="ЩОДЕННЕ ЗАВДАННЯ">
         {quests.length ? quests.map(q => (
-          <QuestRow key={q.id} g={g} q={q} onStep={d => apply((x, m) => step(x, q.id, d, m))} onDelete={() => apply(x => removeQuest(x, q.id))} />
+          <QuestRow key={q.id} g={g} q={q} autoOn={q.auto === 'steps' && steps === 'ok'} onStep={d => apply((x, m) => step(x, q.id, d, m))} onDelete={() => apply(x => removeQuest(x, q.id))} />
         )) : <Text style={s.sub}>Немає завдань. Система чекає.</Text>}
         <Text style={[s.small, { marginTop: 10 }]}>
           Серія: {g.streak} дн. (+{Math.min(g.streak, 10) * 10}%) · {left ? <Text style={{ color: C.red }}>Невиконано: {left}. Опівночі — штрафна зона.</Text> : 'Усе виконано. Гравець у безпеці.'}
@@ -33,7 +33,7 @@ export default function QuestsScreen() {
   );
 }
 
-function QuestRow({ g, q, onStep, onDelete }: { g: Game; q: Quest; onStep: (d: number | 'all') => void; onDelete: () => void }) {
+function QuestRow({ g, q, autoOn, onStep, onDelete }: { g: Game; q: Quest; autoOn: boolean; onStep: (d: number | 'all') => void; onDelete: () => void }) {
   const [x, gold] = reward(g, q), done = q.c >= q.n, one = q.n === 1, inc = Math.max(1, Math.round(q.n / 10));
   const isShadow = g.shadows.some(sh => sh.from === q.id);
   return (
@@ -42,7 +42,7 @@ function QuestRow({ g, q, onStep, onDelete }: { g: Game; q: Quest; onStep: (d: n
         <View style={{ flex: 1, paddingRight: 8 }}>
           <Text style={[s.qt, q.pen && { color: '#ffb3c0' }]}>{q.name}{done && <Text style={{ color: C.cy, fontSize: 12 }}>  [ВИКОНАНО]</Text>}</Text>
           <Text style={s.small}>
-            {STATS[q.stat]} · +{x} EXP · +{gold} ◆
+            {STATS[q.stat]} · +{x} EXP · +{gold} ◆{autoOn && <Text style={{ color: '#7dff9a' }}> · авто з телефона</Text>}
             {!q.pen && (isShadow ? <Text style={{ color: C.vio }}> · тінь ✦</Text> : (q.sk || 0) > 0 ? <Text style={{ color: C.vio }}> · тінь {q.sk}/{SHADOW_DAYS}</Text> : null)}
           </Text>
         </View>
@@ -51,7 +51,7 @@ function QuestRow({ g, q, onStep, onDelete }: { g: Game; q: Quest; onStep: (d: n
       <View style={[s.row, { marginTop: 8, gap: 6 }]}>
         <Text style={[st.cnt, done && { color: C.cy }]}>{q.c}/{q.n}{q.u ? ' ' + q.u : ''}</Text>
         <View style={{ flexDirection: 'row', gap: 6 }}>
-          {one ? <Btn label={done ? '↺' : '✓'} onPress={() => onStep(done ? -1 : 1)} /> : <>
+          {autoOn ? null : one ? <Btn label={done ? '↺' : '✓'} onPress={() => onStep(done ? -1 : 1)} /> : <>
             <Btn label="−" onPress={() => onStep(-1)} disabled={!q.c} />
             <Btn label={'+' + inc} onPress={() => onStep(inc)} disabled={done} />
             <Btn label="✓" onPress={() => onStep('all')} disabled={done} />

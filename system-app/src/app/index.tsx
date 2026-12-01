@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Avatar from '../components/Avatar';
 import { LookModal } from '../components/modals';
+import StepsCard from '../components/StepsCard';
 import { Bar, Btn, KV, s, Screen, Win } from '../components/ui';
 import { useGame } from '../state/GameContext';
 import { C, F, tierOf } from '../theme';
@@ -44,6 +45,8 @@ export default function StatusScreen() {
         {!!g.pts && <Text style={[s.txt, { color: C.gold, marginTop: 8 }]}>Доступно очок: {g.pts}. Розподіли їх кнопками «+».</Text>}
         {g.penalty && <View style={st.pen}><Text style={[s.txt, { color: '#ffd0d8' }]}><Text style={{ fontFamily: F.d, color: C.red }}>ШТРАФНА ЗОНА</Text> · EXP ×0.5, доки не виконаєш штрафне завдання.</Text></View>}
       </Win>
+
+      <StepsCard />
 
       <Win title="ТІНІ" tone={C.vio} icon="✦">
         {g.shadows.length ? <>

@@ -5,6 +5,7 @@ import { fresh, tick, type Game, type Msg } from '../game/logic';
 import { loadGame, saveGame } from '../storage';
 import { setupNotifications, syncNotifications } from '../notifications';
 import { SystemModal } from '../components/modals';
+import { askStepsPermission, refreshSteps, startSteps, type StepsStatus } from './steps';
 
 type Ctx = {
   g: Game | null;
@@ -13,6 +14,8 @@ type Ctx = {
   apply: (fn: (d: Game, msgs: Msg[]) => void, feel?: 'tap' | 'none') => void;
   reset: () => void;
   enableNotifications: () => Promise<boolean>;
+  steps: StepsStatus;
+  linkSteps: () => Promise<StepsStatus>;
 };
 
 const GameCtx = createContext<Ctx | null>(null);
@@ -78,10 +81,27 @@ export function GameProvider({ children }: { children: ReactNode }) {
     return () => { clearInterval(iv); sub.remove(); };
   }, [commit, runTick, enableNotifications]);
 
+  const [steps, setSteps] = useState<StepsStatus>('unknown');
+  const linked = !!g?.onboarded && !!g?.stepsLinked;
+  useEffect(() => {
+    if (!linked) return;
+    askStepsPermission().then(setSteps);
+    const stop = startSteps(apply, () => ref.current);
+    const sub = AppState.addEventListener('change', st => st === 'active' && refreshSteps(apply));
+    return () => { stop(); sub.remove(); };
+  }, [linked, apply]);
+
+  const linkSteps = useCallback(async () => {
+    const st = await askStepsPermission();
+    setSteps(st);
+    if (st === 'ok') apply(d => { d.stepsLinked = true; }, 'none');
+    return st;
+  }, [apply]);
+
   const reset = useCallback(() => commit(fresh(), []), [commit]);
 
   return (
-    <GameCtx.Provider value={{ g, now, apply, reset, enableNotifications }}>
+    <GameCtx.Provider value={{ g, now, apply, reset, enableNotifications, steps, linkSteps }}>
       {children}
       <SystemModal msg={queue[0]} g={g} onOk={() => setQueue(q => q.slice(1))} />
     </GameCtx.Provider>

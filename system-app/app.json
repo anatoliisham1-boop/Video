@@ -43,6 +43,12 @@
           "resizeMode": "contain",
           "backgroundColor": "#04060c"
         }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Система рахує твої кроки, щоб автоматично зараховувати завдання на ходьбу."
+        }
       ]
     ],
     "backgroundColor": "#04060c",

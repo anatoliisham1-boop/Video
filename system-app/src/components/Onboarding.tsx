@@ -13,7 +13,7 @@ export default function Onboarding({ g, apply, enableNotifications }: Props) {
   const [refused, setRefused] = useState(false);
   const [name, setName] = useState('');
   const [look, setLook] = useState<Look>(g.look);
-  const [picks, setPicks] = useState<number[]>([0, 4, 6, 8]);
+  const [picks, setPicks] = useState<number[]>(Platform.OS === 'ios' ? [0, 1, 5, 7, 9] : [1, 5, 7, 9]);
   const steps = 5;
 
   const finish = async (notify: boolean) => {
@@ -82,7 +82,7 @@ export default function Onboarding({ g, apply, enableNotifications }: Props) {
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text style={s.qt}>{p.name}</Text>
-                        <Text style={s.small}>{STATS[p.stat]}{p.n > 1 ? ` · ${p.n} ${p.u}` : ''}</Text>
+                        <Text style={s.small}>{STATS[p.stat]}{p.n > 1 ? ` · ${p.n} ${p.u}` : ''}{p.auto ? ' · рахується автоматично' : ''}</Text>
                       </View>
                     </Pressable>
                   );

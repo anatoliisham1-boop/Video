@@ -2,7 +2,7 @@
 // mutates the state it is given and pushes pop-up messages into `msgs`.
 
 export type StatKey = 'STR' | 'AGI' | 'VIT' | 'INT' | 'PER';
-export type Quest = { id: string; name: string; n: number; u: string; stat: StatKey; c: number; pen?: boolean; sk?: number };
+export type Quest = { id: string; name: string; n: number; u: string; stat: StatKey; c: number; pen?: boolean; sk?: number; auto?: 'steps' };
 export type Look = { skin: number; hair: number; hairColor: number; eyes: number };
 export type Shadow = { id: string; from: string; name: string; stat: StatKey; born: string };
 export type Boss = { wk: string; name: string; hp: number; max: number; dead: boolean };
@@ -10,12 +10,13 @@ export type EqPlan = { at: number; until: number; name: string; stat: StatKey };
 export type Eq = EqPlan & { day: string; state: 'wait' | 'on' | 'done' | 'fail' };
 export type Slot = 'weapon' | 'head' | 'back';
 export type Item = { id: string; name: string; slot: Slot; rare: 'rare' | 'epic' | 'legend'; desc: string };
-export type Gate = { wk: string; rank: string; tasks: { name: string; stat: StatKey; done: boolean }[]; until: number; state: 'open' | 'cleared' | 'failed'; drop?: string };
+export type Gate = { wk: string; rank: string; tasks: { name: string; stat: StatKey; done: boolean; steps?: number }[]; until: number; state: 'open' | 'cleared' | 'failed'; drop?: string };
 export type LogLine = { t: string; c: '' | 'p' | 'n' | 'g' };
 export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean; item?: string };
 
 export type Game = {
-  v: 3;
+  v: 4;
+  steps: Record<string, number>; stepsLinked: boolean;
   name: string; onboarded: boolean;
   gate: Gate | null; gates: number; inv: string[]; gear: Partial<Record<Slot, string>>;
   look: Look; shadows: Shadow[]; kills: number; eqDone: number; ach: string[];
@@ -53,7 +54,7 @@ export const daysLeftInWeek = (now: Date) => 7 - ((now.getDay() + 6) % 7);
 export function fresh(now = new Date()): Game {
   const qs: [string, number, string, StatKey][] = [['Віджимання', 50, 'разів', 'STR'], ['Присідання', 50, 'разів', 'STR'], ['Біг', 3, 'км', 'AGI'], ['Читання', 20, 'сторінок', 'INT'], ['Без телефону перед сном', 1, '', 'PER'], ['Сон до 23:30', 1, '', 'VIT']];
   return {
-    v: 3, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
+    v: 4, steps: {}, stepsLinked: false, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
     look: { skin: 1, hair: 0, hairColor: 0, eyes: 0 }, shadows: [], kills: 0, eqDone: 0, ach: [],
     lv: 1, xp: 0, hp: 100, gold: 0, streak: 0, pts: 0,
     st: { STR: 10, AGI: 10, VIT: 10, INT: 10, PER: 10 },
@@ -73,7 +74,8 @@ export function migrate(raw: any): Game | null {
   if ((g.v as number) === 2) {
     (g as any).v = 3; g.name = ''; g.onboarded = true; g.gate = null; g.gates = 0; g.inv = []; g.gear = {};
   }
-  return (g.v as number) === 3 ? g : null;
+  if ((g.v as number) === 3) { (g as any).v = 4; g.steps = {}; g.stepsLinked = false; }
+  return (g.v as number) === 4 ? g : null;
 }
 
 export const SHADOW_BONUS = 0.05, SHADOW_DAYS = 7;
@@ -295,6 +297,7 @@ export const ACHIEVEMENTS: Ach[] = [
   { id: 'gate', name: 'Зачищувач брам', desc: 'Пройти браму підземелля', ok: g => g.gates >= 1 },
   { id: 'gate5', name: 'Володар підземель', desc: 'Пройти 5 брам', ok: g => g.gates >= 5 },
   { id: 'gear', name: 'Екіпірований', desc: 'Вдягнути предмет з брами', ok: g => Object.values(g.gear).some(Boolean) },
+  { id: 'walk10k', name: 'Десять тисяч', desc: '10 000 кроків за день', ok: g => Object.values(g.steps).some(v => v >= 10000) },
   { id: 'rD', name: 'Ранг D', desc: 'Досягти 10 рівня', ok: g => g.lv >= 10 },
   { id: 'rC', name: 'Ранг C', desc: 'Досягти 20 рівня', ok: g => g.lv >= 20 },
   { id: 'rS', name: 'Ранг S', desc: 'Досягти 60 рівня', ok: g => g.lv >= 60 },
@@ -317,8 +320,8 @@ export function setLook(g: Game, look: Partial<Look>) { g.look = { ...g.look, ..
 
 // ---------- Dungeon gates & gear ----------
 export const GATE_MS = 48 * 3600e3;
-export const GATE_POOL: [string, StatKey][] = [
-  ['100 віджимань за день', 'STR'], ['Тренування 45 хвилин', 'STR'], ['Пробігти або пройти 5 км', 'AGI'], ['10 000 кроків за день', 'AGI'],
+export const GATE_POOL: [string, StatKey, number?][] = [
+  ['100 віджимань за день', 'STR'], ['Тренування 45 хвилин', 'STR'], ['Пробігти або пройти 5 км', 'AGI'], ['10 000 кроків за день', 'AGI', 10000],
   ['Встати о 6:00 і не лягати знову', 'VIT'], ['Цілий день без солодкого', 'VIT'], ['Холодний душ 3 хвилини', 'VIT'],
   ['Прочитати 50 сторінок', 'INT'], ['2 години глибокої роботи без телефону', 'INT'], ['Вивчити 30 нових слів', 'INT'],
   ['Цілий день без соцмереж', 'PER'], ['Медитація 20 хвилин', 'PER'], ['Зробити справу, яку відкладав тиждень', 'PER'], ['Прибрати всю кімнату до блиску', 'VIT'],
@@ -345,7 +348,7 @@ export const canOpenGate = (g: Game, now: Date) => !g.gate || (g.gate.wk !== wee
 export function openGate(g: Game, now: Date, msgs: Msg[], rnd: () => number = Math.random) {
   if (!canOpenGate(g, now)) return;
   const pool = [...GATE_POOL], tasks: Gate['tasks'] = [];
-  while (tasks.length < 3) { const [name, stat] = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; tasks.push({ name, stat, done: false }); }
+  while (tasks.length < 3) { const [name, stat, steps] = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; tasks.push(steps ? { name, stat, done: false, steps } : { name, stat, done: false }); }
   const rank = rankOf(g.lv)[1];
   g.gate = { wk: weekKey(now), rank, tasks, until: now.getTime() + GATE_MS, state: 'open' };
   log(g, `Відкрито браму рангу ${rank}`, 'n');
@@ -389,7 +392,8 @@ export function equip(g: Game, id: string) {
 }
 
 // ---------- Onboarding ----------
-export const PRESETS: { name: string; n: number; u: string; stat: StatKey }[] = [
+export const PRESETS: { name: string; n: number; u: string; stat: StatKey; auto?: 'steps' }[] = [
+  { name: 'Кроки', n: 8000, u: 'кроків', stat: 'AGI', auto: 'steps' },
   { name: 'Віджимання', n: 30, u: 'разів', stat: 'STR' }, { name: 'Присідання', n: 40, u: 'разів', stat: 'STR' },
   { name: 'Прогулянка або біг', n: 30, u: 'хв', stat: 'AGI' }, { name: 'Розтяжка', n: 10, u: 'хв', stat: 'AGI' },
   { name: 'Випити воду', n: 8, u: 'склянок', stat: 'VIT' }, { name: 'Сон до 23:30', n: 1, u: '', stat: 'VIT' },
@@ -402,7 +406,34 @@ export function finishOnboarding(g: Game, name: string, look: Look, picks: numbe
   g.name = name.trim().slice(0, 20);
   g.look = look;
   const chosen = picks.map(i => PRESETS[i]).filter(Boolean);
-  if (chosen.length) g.quests = chosen.map((p, i) => ({ id: 'q' + i, name: p.name, n: p.n, u: p.u, stat: p.stat, c: 0 }));
+  if (chosen.length) g.quests = chosen.map((p, i) => ({ id: 'q' + i, name: p.name, n: p.n, u: p.u, stat: p.stat, c: 0, ...(p.auto ? { auto: p.auto } : {}) }));
+  if (chosen.some(p => p.auto === 'steps')) g.stepsLinked = true;
   g.onboarded = true;
   log(g, `Гравця зареєстровано: ${g.name || 'Безіменний'}`, 'p');
+}
+
+// ---------- Steps (phone pedometer) ----------
+export const STEP_GOAL = 10000;
+
+/** Record a day's step count; for today also advance auto quests and gate trials. */
+export function syncSteps(g: Game, day: string, count: number, msgs: Msg[], rnd: () => number = Math.random) {
+  const v = Math.max(0, Math.round(count));
+  g.steps[day] = Math.max(g.steps[day] || 0, v);
+  const keep = Object.keys(g.steps).sort().slice(-8);
+  for (const k of Object.keys(g.steps)) if (!keep.includes(k)) delete g.steps[k];
+  if (day !== g.day) return;
+  const today = g.steps[day];
+  for (const q of g.quests) {
+    if (q.auto !== 'steps') continue;
+    const diff = Math.min(q.n, today) - q.c;
+    if (diff > 0) step(g, q.id, diff, msgs);
+  }
+  const gate = g.gate;
+  if (gate && gate.state === 'open') gate.tasks.forEach((t, i) => { if (t.steps && !t.done && today >= t.steps) toggleGateTask(g, i, msgs, rnd); });
+}
+
+export function addStepsQuest(g: Game, goal: number) {
+  if (g.quests.some(q => q.auto === 'steps')) return;
+  g.quests.push({ id: 'q' + Date.now(), name: 'Кроки', n: Math.max(1000, Math.min(50000, Math.round(goal))), u: 'кроків', stat: 'AGI', c: 0, auto: 'steps' });
+  g.stepsLinked = true;
 }
