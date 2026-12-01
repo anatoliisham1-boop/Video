@@ -1,7 +1,7 @@
 // Run: npm test  (Node's built-in test runner with TypeScript type stripping)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeQuests, addStepsQuest, syncSteps, rerollGeo, devTools, parseOverpass, pickPlace, distanceM, bearing, canOpenGeo, startGeo, checkGeo, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
+import { activeQuests, startTimer, pauseTimer, undoQuests, isTimer, addQuest, addStepsQuest, syncSteps, rerollGeo, devTools, parseOverpass, pickPlace, distanceM, bearing, canOpenGeo, startGeo, checkGeo, canOpenGate, completeEq, equip, finishOnboarding, fresh, GATE_MS, migrate, need, openGate, PRESETS, reward, step, tick, toggleGateTask, type Msg } from './logic.ts';
 
 const at = (s: string) => new Date(s);
 const rnd = () => 0.5;
@@ -39,7 +39,8 @@ test('a perfect day grows the streak, a missed day starts the penalty zone', () 
   assert.ok(g.hp < 100);
   assert.equal(activeQuests(g).length, g.quests.length + 1);
   const xpBefore = g.xp, lvBefore = g.lv;
-  step(g, 'pen', 'all', m);
+  startTimer(g, 'pen', at('2026-12-03T09:00').getTime());
+  tick(g, at('2026-12-03T09:31'), m, rnd);
   assert.equal(g.penalty, false);
   assert.ok(g.xp > xpBefore || g.lv > lvBefore);
 });
@@ -103,7 +104,7 @@ test('rank change produces an awakening message and old saves migrate', () => {
   const old: any = { ...fresh(), v: 1 };
   delete old.look; delete old.shadows;
   const mg = migrate(old)!;
-  assert.equal(mg.v, 5);
+  assert.equal(mg.v, 6);
   assert.equal(mg.onboarded, true);
   assert.deepEqual(mg.shadows, []);
 });
@@ -217,4 +218,57 @@ test('map gate reroll swaps the target at most twice; dev tools reset gates', ()
   devTools.emergencyNow(g, now);
   tick(g, now, m, rnd);
   assert.equal(g.eq!.state, 'on');
+});
+
+test('minute quests complete only by timer and pay ×1.25; steps quests pay ×1.5', () => {
+  const now = at('2026-12-01T10:00'), g = fresh(now), m: Msg[] = [];
+  tick(g, now, m, rnd);
+  addQuest(g, 'Медитація', 10, 'хв', 'PER');
+  const q = g.quests[g.quests.length - 1];
+  assert.ok(isTimer(q));
+  step(g, q.id, 'all', m);
+  assert.equal(q.c, 0, 'manual completion is ignored');
+  const t0 = now.getTime();
+  startTimer(g, q.id, t0);
+  pauseTimer(g, q.id, t0 + 4.5 * 60e3, m);
+  assert.equal(q.c, 4);
+  startTimer(g, q.id, t0 + 5 * 60e3);
+  tick(g, new Date(t0 + 11 * 60e3), m, rnd);
+  assert.equal(q.c, 10);
+  const plain = { id: 'x', name: 'x', n: 10, u: 'разів', stat: 'PER' as const, c: 0 };
+  g.penalty = false;
+  assert.ok(reward(g, q)[0] > reward(g, plain)[0]);
+  addStepsQuest(g, 10000);
+  const sq = g.quests.find(z => z.auto)!;
+  assert.ok(reward(g, sq)[0] > reward(g, { ...sq, auto: undefined })[0]);
+});
+
+test('impossible completions are questioned and can be honestly undone', () => {
+  const now = at('2026-12-01T10:00'), g = fresh(now), m: Msg[] = [];
+  tick(g, now, m, rnd);
+  g.stepsLinked = true; g.steps[g.day] = 500;
+  const t = now.getTime();
+  step(g, 'q2', 'all', m, 'manual', t); // "Біг 3 км"
+  const flag = m.find(x => x.confirm);
+  assert.ok(flag && flag.confirm!.includes('q2'), 'run without steps is suspicious');
+  const gold = g.gold;
+  undoQuests(g, flag!.confirm!, m);
+  assert.equal(g.quests.find(q => q.id === 'q2')!.c, 0);
+  assert.ok(g.gold < gold);
+
+  const g2 = fresh(now), m2: Msg[] = [];
+  tick(g2, now, m2, rnd);
+  ['q0', 'q1', 'q3', 'q4'].forEach((id, i) => step(g2, id, 'all', m2, 'manual', t + i * 5000));
+  assert.ok(m2.some(x => x.confirm && x.confirm.length === 4), 'four quests in 15 s');
+  const m3: Msg[] = [];
+  step(g2, 'q5', 'all', m3, 'manual', t + 30000);
+  assert.ok(!m3.some(x => x.confirm), 'no second question right away');
+});
+
+test('the steps quest cannot be ticked by hand', () => {
+  const g = fresh(), m: Msg[] = [];
+  addStepsQuest(g, 8000);
+  const q = g.quests.find(z => z.auto)!;
+  step(g, q.id, 'all', m);
+  assert.equal(q.c, 0);
 });

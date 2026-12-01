@@ -2,7 +2,7 @@
 // mutates the state it is given and pushes pop-up messages into `msgs`.
 
 export type StatKey = 'STR' | 'AGI' | 'VIT' | 'INT' | 'PER';
-export type Quest = { id: string; name: string; n: number; u: string; stat: StatKey; c: number; pen?: boolean; sk?: number; auto?: 'steps' };
+export type Quest = { id: string; name: string; n: number; u: string; stat: StatKey; c: number; pen?: boolean; sk?: number; auto?: 'steps'; ms?: number; ts?: number };
 export type Look = { skin: number; hair: number; hairColor: number; eyes: number };
 export type Shadow = { id: string; from: string; name: string; stat: StatKey; born: string };
 export type Boss = { wk: string; name: string; hp: number; max: number; dead: boolean };
@@ -14,10 +14,11 @@ export type Gate = { wk: string; rank: string; tasks: { name: string; stat: Stat
 export type Place = { id: string; name: string; kind: string; lat: number; lon: number };
 export type GeoGate = Place & { day: string; until: number; km: number; state: 'active' | 'done' | 'expired' | 'cancelled'; rerolls?: number };
 export type LogLine = { t: string; c: '' | 'p' | 'n' | 'g' };
-export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean; item?: string };
+export type Msg = { title: string; body: string; red?: boolean; rank?: string; shadow?: boolean; item?: string; confirm?: string[] };
 
 export type Game = {
-  v: 5;
+  v: 6;
+  recent: number[]; flagAt: number;
   geo: GeoGate | null; geoDone: number;
   steps: Record<string, number>; stepsLinked: boolean;
   name: string; onboarded: boolean;
@@ -57,7 +58,7 @@ export const daysLeftInWeek = (now: Date) => 7 - ((now.getDay() + 6) % 7);
 export function fresh(now = new Date()): Game {
   const qs: [string, number, string, StatKey][] = [['Віджимання', 50, 'разів', 'STR'], ['Присідання', 50, 'разів', 'STR'], ['Біг', 3, 'км', 'AGI'], ['Читання', 20, 'сторінок', 'INT'], ['Без телефону перед сном', 1, '', 'PER'], ['Сон до 23:30', 1, '', 'VIT']];
   return {
-    v: 5, geo: null, geoDone: 0, steps: {}, stepsLinked: false, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
+    v: 6, recent: [], flagAt: 0, geo: null, geoDone: 0, steps: {}, stepsLinked: false, name: '', onboarded: false, gate: null, gates: 0, inv: [], gear: {},
     look: { skin: 1, hair: 0, hairColor: 0, eyes: 0 }, shadows: [], kills: 0, eqDone: 0, ach: [],
     lv: 1, xp: 0, hp: 100, gold: 0, streak: 0, pts: 0,
     st: { STR: 10, AGI: 10, VIT: 10, INT: 10, PER: 10 },
@@ -79,7 +80,8 @@ export function migrate(raw: any): Game | null {
   }
   if ((g.v as number) === 3) { (g as any).v = 4; g.steps = {}; g.stepsLinked = false; }
   if ((g.v as number) === 4) { (g as any).v = 5; g.geo = null; g.geoDone = 0; }
-  return (g.v as number) === 5 ? g : null;
+  if ((g.v as number) === 5) { (g as any).v = 6; g.recent = []; g.flagAt = 0; }
+  return (g.v as number) === 6 ? g : null;
 }
 
 export const SHADOW_BONUS = 0.05, SHADOW_DAYS = 7;
@@ -87,9 +89,15 @@ export const shadowMult = (g: Game) => 1 + Math.min(g.shadows.length, 10) * SHAD
 
 export const activeQuests = (g: Game): Quest[] => (g.penalty && g.pq ? [...g.quests, g.pq] : g.quests);
 
+// ---------- Verification ----------
+/** Quests measured in minutes can only be completed with the in-app timer. */
+export const isTimer = (q: Quest) => !q.auto && /^(хв|хвилин|хвилини|хвилина|min)\.?$/i.test(q.u.trim());
+export const VERIFY = { steps: 1.5, timer: 1.25 };
+export const verifyMult = (q: Quest) => (q.auto === 'steps' ? VERIFY.steps : isTimer(q) ? VERIFY.timer : 1);
+
 export function reward(g: Game, q: Quest): [number, number] {
   const base = Math.min(40, 8 + Math.round(Math.sqrt(q.n) * 3));
-  const m = (1 + Math.min(g.streak, 10) / 10) * (g.penalty && !q.pen ? 0.5 : 1) * shadowMult(g);
+  const m = (1 + Math.min(g.streak, 10) / 10) * (g.penalty && !q.pen ? 0.5 : 1) * shadowMult(g) * verifyMult(q);
   return [Math.round(base * m), Math.round((base / 2) * m)];
 }
 
@@ -155,7 +163,7 @@ function rollover(g: Game, now: Date, msgs: Msg[]) {
       msgs.push({ title: 'ТІНЬ ПРОБУДЖЕНА', body: `«${q.name}» ${SHADOW_DAYS} днів поспіль.\nЗвичка стала твоєю тінню і тепер іде поруч.\n+${SHADOW_BONUS * 100}% до всього EXP і золота.`, shadow: true });
     }
   }
-  g.quests.forEach(q => (q.c = 0));
+  g.quests.forEach(q => { q.c = 0; q.ms = 0; delete q.ts; });
   g.bonus = false; g.day = t;
 }
 
@@ -222,12 +230,14 @@ export function tick(g: Game, now: Date, msgs: Msg[], rnd: () => number = Math.r
   tickEq(g, now, msgs);
   tickGate(g, now, msgs);
   tickGeo(g, now, msgs);
+  tickTimers(g, now.getTime(), msgs);
   checkAch(g, msgs);
 }
 
-export function step(g: Game, id: string, d: number | 'all', msgs: Msg[]) {
+export function step(g: Game, id: string, d: number | 'all', msgs: Msg[], src: 'manual' | 'auto' = 'manual', t: number = Date.now()) {
   const q = activeQuests(g).find(x => x.id === id);
   if (!q) return;
+  if (src === 'manual' && (isTimer(q) || q.auto)) return; // minute quests: timer only; steps quests: phone only
   const was = q.c >= q.n;
   const inc = d === 'all' ? q.n - q.c : d;
   q.c = Math.max(0, Math.min(q.n, q.c + inc));
@@ -250,6 +260,7 @@ export function step(g: Game, id: string, d: number | 'all', msgs: Msg[]) {
       gainXP(g, 50, msgs);
       hitBoss(g, 100, msgs);
     }
+    if (src === 'manual' && !q.pen) suspicionCheck(g, q, t, msgs);
     checkAch(g, msgs);
   } else if (was && !now) {
     g.gold = Math.max(0, g.gold - gold);
@@ -433,7 +444,7 @@ export function syncSteps(g: Game, day: string, count: number, msgs: Msg[], rnd:
   for (const q of g.quests) {
     if (q.auto !== 'steps') continue;
     const diff = Math.min(q.n, today) - q.c;
-    if (diff > 0) step(g, q.id, diff, msgs);
+    if (diff > 0) step(g, q.id, diff, msgs, 'auto');
   }
   const gate = g.gate;
   if (gate && gate.state === 'open') gate.tasks.forEach((t, i) => { if (t.steps && !t.done && today >= t.steps) toggleGateTask(g, i, msgs, rnd); });
@@ -572,4 +583,68 @@ export function parseOverpass(json: any): Place[] {
     out.push({ id, name: String(name).slice(0, 60), kind: k[2], lat, lon });
   }
   return out;
+}
+
+// ---------- Timers ----------
+const MIN = 60e3;
+export const timerElapsed = (q: Quest, t: number) => (q.ms || 0) + (q.ts ? t - q.ts : 0);
+
+export function startTimer(g: Game, id: string, t: number) {
+  const q = activeQuests(g).find(x => x.id === id);
+  if (!q || !isTimer(q) || q.c >= q.n || q.ts) return;
+  q.ts = t;
+}
+
+/** Bank the elapsed time; whole minutes count towards the quest. */
+export function pauseTimer(g: Game, id: string, t: number, msgs: Msg[]) {
+  const q = activeQuests(g).find(x => x.id === id);
+  if (!q || !q.ts) return;
+  q.ms = Math.min(q.n * MIN, timerElapsed(q, t));
+  delete q.ts;
+  const c = Math.min(q.n, Math.floor(q.ms / MIN));
+  if (c > q.c) step(g, q.id, c - q.c, msgs, 'auto', t);
+}
+
+function tickTimers(g: Game, t: number, msgs: Msg[]) {
+  for (const q of activeQuests(g)) {
+    if (!q.ts) continue;
+    if (timerElapsed(q, t) >= q.n * MIN) {
+      q.ms = q.n * MIN; delete q.ts;
+      step(g, q.id, q.n - q.c, msgs, 'auto', t);
+    }
+  }
+}
+
+// ---------- Plausibility ----------
+const DISTANCE_RE = /(біг|бiг|пробіж|прогулян|ходьб|пройти|пройди|крок)/i;
+const BURST_WINDOW = 60e3, BURST_COUNT = 4, FLAG_COOLDOWN = 10 * 60e3;
+const STEPS_PER_KM = 1000; // conservative: running is ~1000 steps/km, walking ~1300
+
+/** After a manual completion: ask the player if it looks impossible. Rewards stay unless they cancel. */
+function suspicionCheck(g: Game, q: Quest, t: number, msgs: Msg[]) {
+  g.recent = [...(g.recent || []).filter(x => t - x < BURST_WINDOW), t];
+  if (t - (g.flagAt || 0) < FLAG_COOLDOWN) return;
+  const today = g.steps?.[g.day];
+  if (g.stepsLinked && today !== undefined && /^км\.?$/i.test(q.u.trim()) && DISTANCE_RE.test(q.name) && today < q.n * STEPS_PER_KM * 0.8) {
+    g.flagAt = t;
+    msgs.push({ title: 'ПІДОЗРІЛА АКТИВНІСТЬ', body: `«${q.name}: ${q.n} ${q.u}».\nАле телефон бачив сьогодні лише ${today} кроків.\n\nТи справді це зробив?`, red: true, confirm: [q.id] });
+    return;
+  }
+  if (g.recent.length >= BURST_COUNT) {
+    g.flagAt = t;
+    const ids = g.quests.filter(z => !isTimer(z) && !z.auto && z.c >= z.n).map(z => z.id);
+    msgs.push({ title: 'ПІДОЗРІЛА АКТИВНІСТЬ', body: `${g.recent.length} завдань закрито менш ніж за хвилину.\n\nСистема не бачить, що ти робиш. Але ти бачиш.\nТи справді все це зробив?`, red: true, confirm: ids });
+  }
+}
+
+/** The player admits a completion was not real: take the quests (and their rewards) back. */
+export function undoQuests(g: Game, ids: string[], msgs: Msg[]) {
+  for (const id of ids) {
+    const q = g.quests.find(x => x.id === id);
+    if (q && q.c > 0) step(g, id, -q.c, msgs, 'auto');
+  }
+  if (g.bonus && !g.quests.every(z => z.c >= z.n)) {
+    g.bonus = false; g.gold = Math.max(0, g.gold - 20); g.xp = Math.max(0, g.xp - 50);
+  }
+  log(g, 'Чесно скасовано: ' + ids.length, '');
 }

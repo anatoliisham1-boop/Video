@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Platform } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { fresh, tick, type Game, type Msg } from '../game/logic';
+import { fresh, tick, undoQuests, type Game, type Msg } from '../game/logic';
 import { loadGame, saveGame } from '../storage';
 import { setupNotifications, syncNotifications } from '../notifications';
 import { SystemModal } from '../components/modals';
@@ -103,7 +103,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   return (
     <GameCtx.Provider value={{ g, now, apply, reset, enableNotifications, steps, linkSteps }}>
       {children}
-      <SystemModal msg={queue[0]} g={g} onOk={() => setQueue(q => q.slice(1))} />
+      <SystemModal msg={queue[0]} g={g} onOk={() => setQueue(q => q.slice(1))}
+        onCancel={() => { const ids = queue[0]?.confirm || []; setQueue(q => q.slice(1)); apply((d, m) => undoQuests(d, ids, m), 'none'); }} />
     </GameCtx.Provider>
   );
 }

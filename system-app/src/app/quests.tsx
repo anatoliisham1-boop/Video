@@ -4,7 +4,7 @@ import { AddQuest } from '../components/modals';
 import { Bar, Btn, s, Screen, Win } from '../components/ui';
 import { useGame } from '../state/GameContext';
 import { C, F } from '../theme';
-import { activeQuests, addQuest, completeEq, daysLeftInWeek, removeQuest, reward, SHADOW_DAYS, STATS, step, ymd, type Game, type Quest } from '../game/logic';
+import { activeQuests, isTimer, pauseTimer, startTimer, timerElapsed, VERIFY, addQuest, completeEq, daysLeftInWeek, removeQuest, reward, SHADOW_DAYS, STATS, step, ymd, type Game, type Quest } from '../game/logic';
 
 export default function QuestsScreen() {
   const { g, apply, now, steps } = useGame();
@@ -18,7 +18,7 @@ export default function QuestsScreen() {
 
       <Win title="ЩОДЕННЕ ЗАВДАННЯ">
         {quests.length ? quests.map(q => (
-          <QuestRow key={q.id} g={g} q={q} autoOn={q.auto === 'steps' && steps === 'ok'} onStep={d => apply((x, m) => step(x, q.id, d, m))} onDelete={() => apply(x => removeQuest(x, q.id))} />
+          <QuestRow key={q.id} g={g} q={q} now={now} onTimer={run => apply((x, m) => (run ? startTimer(x, q.id, Date.now()) : pauseTimer(x, q.id, Date.now(), m)))} autoOn={q.auto === 'steps' && steps === 'ok'} onStep={d => apply((x, m) => step(x, q.id, d, m))} onDelete={() => apply(x => removeQuest(x, q.id))} />
         )) : <Text style={s.sub}>Немає завдань. Система чекає.</Text>}
         <Text style={[s.small, { marginTop: 10 }]}>
           Серія: {g.streak} дн. (+{Math.min(g.streak, 10) * 10}%) · {left ? <Text style={{ color: C.red }}>Невиконано: {left}. Опівночі — штрафна зона.</Text> : 'Усе виконано. Гравець у безпеці.'}
@@ -33,32 +33,45 @@ export default function QuestsScreen() {
   );
 }
 
-function QuestRow({ g, q, autoOn, onStep, onDelete }: { g: Game; q: Quest; autoOn: boolean; onStep: (d: number | 'all') => void; onDelete: () => void }) {
+function QuestRow({ g, q, now, autoOn, onStep, onTimer, onDelete }: { g: Game; q: Quest; now: number; autoOn: boolean; onStep: (d: number | 'all') => void; onTimer: (run: boolean) => void; onDelete: () => void }) {
   const [x, gold] = reward(g, q), done = q.c >= q.n, one = q.n === 1, inc = Math.max(1, Math.round(q.n / 10));
   const isShadow = g.shadows.some(sh => sh.from === q.id);
+  const timer = isTimer(q), running = !!q.ts;
+  const el = timer ? Math.min(q.n * 60e3, timerElapsed(q, now)) : 0;
+  const mmss = (ms: number) => `${Math.floor(ms / 60e3)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+  const pct = timer ? el / (q.n * 60e3) : q.c / q.n;
+  const badge = q.auto === 'steps' && autoOn ? { t: `✓ Підтверджено телефоном ×${VERIFY.steps}`, c: '#7dff9a' }
+    : q.auto === 'steps' ? { t: 'Рахує телефон: дозволь доступ до кроків на вкладці «Статус»', c: C.red }
+    : timer ? { t: `⏱ Таймер ×${VERIFY.timer}`, c: C.gold }
+    : { t: 'на чесному слові', c: C.mut };
   return (
     <View style={st.q}>
       <View style={s.row}>
         <View style={{ flex: 1, paddingRight: 8 }}>
           <Text style={[s.qt, q.pen && { color: '#ffb3c0' }]}>{q.name}{done && <Text style={{ color: C.cy, fontSize: 12 }}>  [ВИКОНАНО]</Text>}</Text>
           <Text style={s.small}>
-            {STATS[q.stat]} · +{x} EXP · +{gold} ◆{autoOn && <Text style={{ color: '#7dff9a' }}> · авто з телефона</Text>}
+            {STATS[q.stat]} · +{x} EXP · +{gold} ◆
             {!q.pen && (isShadow ? <Text style={{ color: C.vio }}> · тінь ✦</Text> : (q.sk || 0) > 0 ? <Text style={{ color: C.vio }}> · тінь {q.sk}/{SHADOW_DAYS}</Text> : null)}
           </Text>
+          <Text style={[s.small, { fontSize: 12, color: badge.c }]}>{badge.t}</Text>
         </View>
         {!q.pen && <Pressable onPress={onDelete} hitSlop={8} style={st.del} accessibilityLabel={`Видалити ${q.name}`}><Text style={{ color: C.mut, fontSize: 18 }}>×</Text></Pressable>}
       </View>
       <View style={[s.row, { marginTop: 8, gap: 6 }]}>
-        <Text style={[st.cnt, done && { color: C.cy }]}>{q.c}/{q.n}{q.u ? ' ' + q.u : ''}</Text>
+        <Text style={[st.cnt, done && { color: C.cy }, running && { color: C.gold }]}>
+          {timer ? `${mmss(el)} / ${q.n} хв` : `${q.c}/${q.n}${q.u ? ' ' + q.u : ''}`}
+        </Text>
         <View style={{ flexDirection: 'row', gap: 6 }}>
-          {autoOn ? null : one ? <Btn label={done ? '↺' : '✓'} onPress={() => onStep(done ? -1 : 1)} /> : <>
+          {timer ? (done ? null : <Btn label={running ? 'Пауза' : el > 0 ? '▶ Далі' : '▶ Старт'} tone={C.gold} onPress={() => onTimer(!running)} />)
+            : q.auto ? null : one ? <Btn label={done ? '↺' : '✓'} onPress={() => onStep(done ? -1 : 1)} /> : <>
             <Btn label="−" onPress={() => onStep(-1)} disabled={!q.c} />
             <Btn label={'+' + inc} onPress={() => onStep(inc)} disabled={done} />
             <Btn label="✓" onPress={() => onStep('all')} disabled={done} />
           </>}
         </View>
       </View>
-      <View style={st.qbar}><View style={[st.qfill, { width: `${(q.c / q.n) * 100}%` }]} /></View>
+      <View style={st.qbar}><View style={[st.qfill, { width: `${pct * 100}%` }, running && { backgroundColor: C.gold }]} /></View>
+      {running && <Text style={[s.small, { fontSize: 12, marginTop: 4 }]}>Таймер іде, навіть якщо закрити гру. Система повідомить, коли час вийде.</Text>}
     </View>
   );
 }

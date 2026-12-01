@@ -5,7 +5,7 @@ import { Btn, s, Win } from './ui';
 import { C, F, RANK_COLOR, TIERS, tierOf } from '../theme';
 import { EYE_COLORS, HAIR_COLORS, HAIR_STYLES, itemById, RARE_COLOR, RARE_NAME, rankOf, SKINS, STAT_KEYS, STATS, type Game, type Look, type Msg, type StatKey } from '../game/logic';
 
-export function SystemModal({ msg, g, onOk }: { msg?: Msg; g: Game | null; onOk: () => void }) {
+export function SystemModal({ msg, g, onOk, onCancel }: { msg?: Msg; g: Game | null; onOk: () => void; onCancel: () => void }) {
   const item = itemById(msg?.item);
   const tone = msg ? (msg.red ? C.red : msg.shadow ? C.vio : msg.rank ? RANK_COLOR[msg.rank] : item ? RARE_COLOR[item.rare] : C.cy) : C.cy;
   return (
@@ -19,7 +19,12 @@ export function SystemModal({ msg, g, onOk }: { msg?: Msg; g: Game | null; onOk:
               <Avatar lv={g.lv} st={g.st} hp={g.hp} look={g.look} shadows={0} streak={g.streak} rankColor={tone} tier={tierOf(g.lv)} size={150} gear={{ [item.slot]: item.id }} />
             </View>}
             <Text style={[s.txt, { textAlign: 'center', marginBottom: 16 }]}>{msg.body}</Text>
-            <Btn label={msg.rank ? 'ПРИЙНЯТИ' : 'OK'} tone={tone} onPress={onOk} />
+            {msg.confirm ? (
+              <View style={{ gap: 8 }}>
+                <Btn label="Так, чесно" tone={C.cy} wide onPress={onOk} />
+                <Btn label="Ні, скасувати й повернути нагороду" tone={C.red} wide onPress={onCancel} />
+              </View>
+            ) : <Btn label={msg.rank ? 'ПРИЙНЯТИ' : 'OK'} tone={tone} onPress={onOk} />}
           </Win>
         </View>}
       </View>

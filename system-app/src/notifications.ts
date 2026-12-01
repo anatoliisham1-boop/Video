@@ -65,6 +65,10 @@ export function planNotifications(g: Game, now: Date): Plan[] {
   const geo = g.geo;
   if (geo && geo.state === 'active') out.push({ at: geo.until - 3600e3, title: '[СИСТЕМА] Брама на мапі зникає', body: `Залишилась година, щоб дійти до «${geo.name}».` });
 
+  for (const q of activeQuests(g)) {
+    if (q.ts) out.push({ at: q.ts + q.n * 60e3 - (q.ms || 0), title: '[СИСТЕМА] Таймер завершено', body: `«${q.name}» — ${q.n} хв виконано. Нагорода зарахована.` });
+  }
+
   const b = g.boss;
   if (b && !b.dead) {
     const sun = new Date(now); sun.setDate(sun.getDate() + daysLeftInWeek(now) - 1);
