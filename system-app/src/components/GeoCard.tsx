@@ -3,7 +3,7 @@ import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-nati
 import * as Location from 'expo-location';
 import { Btn, s, Win } from './ui';
 import { useGame } from '../state/GameContext';
-import { fetchPlaces } from '../geo/places';
+import { fetchPlaces, PlacesError } from '../geo/places';
 import { C, F } from '../theme';
 import { bearing, cancelGeo, canOpenGeo, checkGeo, distanceM, GEO_HOURS, GEO_KM, GEO_RADIUS_M, geoReward, hhmm, pickPlace, startGeo, ymd } from '../game/logic';
 
@@ -52,17 +52,27 @@ export default function GeoCard() {
 
   const search = async () => {
     setErr(''); setBusy(true);
+    let stage = 'геолокація';
     try {
       const perm = await Location.requestForegroundPermissionsAsync();
-      if (!perm.granted) { setErr('Без доступу до геолокації Система не бачить, де ти. Увімкни його в Параметрах → Приватність → Служби геолокації.'); return; }
-      const l = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      if (!perm.granted) { setErr('Без доступу до геолокації Система не бачить, де ти. Увімкни: Параметри → Приватність і безпека → Служби геолокації → Expo Go → «При використанні».'); return; }
+      if (!(await Location.hasServicesEnabledAsync())) { setErr('Служби геолокації вимкнені на телефоні. Увімкни їх у Параметрах → Приватність і безпека.'); return; }
+      const last = await Location.getLastKnownPositionAsync({ maxAge: 5 * 60e3, requiredAccuracy: 300 }).catch(() => null);
+      const l = last ?? await Promise.race([
+        Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+        new Promise<never>((_, rej) => setTimeout(() => rej(new Error('GPS не відповів за 20 с')), 20000)),
+      ]);
       const pos = { lat: l.coords.latitude, lon: l.coords.longitude };
+      stage = 'пошук місць';
       const places = await fetchPlaces(pos, km);
       const place = pickPlace(places, pos, km);
-      if (!place) { setErr(`На відстані близько ${km} км не знайшлося цікавих публічних місць. Спробуй іншу відстань.`); return; }
+      if (!place) { setErr(`Знайдено місць поруч: ${places.length}, але жодне не на відстані близько ${km} км. Спробуй іншу відстань.`); return; }
       apply((d, m) => startGeo(d, place, pos, new Date(), m));
-    } catch {
-      setErr('Не вдалося знайти місця. Перевір інтернет і спробуй ще раз за хвилину.');
+    } catch (e: any) {
+      const why = e instanceof PlacesError ? e.details.join('\n') : (e?.message || String(e));
+      setErr(stage === 'геолокація'
+        ? `Не вдалося визначити, де ти.\n${why}\nВийди ближче до вікна або на вулицю і спробуй ще раз.`
+        : `Сервери карт не відповіли. Спробуй ще раз за хвилину.\nДеталі: ${why}`);
     } finally {
       setBusy(false);
     }
