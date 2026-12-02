@@ -1,0 +1,209 @@
+<title>Why It Breaks — бренд</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a channel brand book for one creator
+   IDEA an engineering drawing sheet — blueprint grid, truss line, one red failure point
+   PICTURE the channel page itself as it will look on YouTube: banner, avatar, name, a row of videos
+   COLOUR navy ground #0b1220, ink #f3f5f8, red #e5484d for the break, amber #f5a524 for numbers
+   TYPE Inter 900 display + Inter text
+   LAYOUT mock channel page full width on top; below, bands of name, colours, about text, playlists, rules; phone stacks */
+:root{color-scheme:dark;--bg:#0b1220;--grid:#141f35;--panel:#111b2e;--line:#22304b;--ink:#f3f5f8;--mut:#a3b0c4;--red:#e5484d;--amb:#f5a524}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.grid-bg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:900;margin:0 0 10px}
+h1 b{color:var(--red);font-weight:900}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--mut);font-size:18px}
+.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0f0f0f;margin-top:22px}
+.mock .bn{aspect-ratio:2560/423;background:url(banner.png) center/cover}
+.mock .hd{display:flex;gap:20px;align-items:center;padding:20px clamp(14px,3vw,28px);flex-wrap:wrap}
+.mock .av{width:clamp(72px,10vw,120px);aspect-ratio:1;border-radius:50%;background:url(avatar.png) center/cover;flex:none}
+.mock .nm{font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.1}
+.mock .meta{color:#aaa;font-size:14px;margin-top:4px}
+.mock .sub{margin-left:auto;background:#f1f1f1;color:#0f0f0f;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 clamp(14px,3vw,28px) 24px}
+.vid .th{aspect-ratio:16/9;border-radius:10px;position:relative;overflow:hidden;background:#1b2437}
+.vid .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .t{font-size:14px;font-weight:600;margin-top:8px;line-height:1.3}
+.vid .s{font-size:12.5px;color:#aaa}
+.ph{display:flex;flex-direction:column;justify-content:center;padding:12px;background:linear-gradient(135deg,#1c2a44,#0b1220)}
+.ph span{font-weight:900;font-size:clamp(14px,1.8vw,22px);line-height:1;letter-spacing:-.02em}
+.ph em{font-style:normal;color:var(--red)}
+.ph i{font-style:normal;color:var(--mut);font-size:12px;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.names{display:grid;gap:10px}
+.names div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;flex-wrap:wrap}
+.names div:last-child{border:0;padding:0}
+.names b{font-weight:800}
+.tag{font-size:13px;color:var(--amb);font-weight:700;white-space:nowrap}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.sw div{border-radius:10px;padding:56px 12px 10px;font-size:13px;font-weight:600;border:1px solid var(--line)}
+.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:14px}
+.assets figure{margin:0}
+.assets img{border-radius:10px;border:1px solid var(--line);display:block;width:100%;height:110px;object-fit:contain;background:#070c16}
+.assets figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+pre{background:#070c16;border:1px solid var(--line);border-radius:12px;padding:16px 18px;white-space:pre-wrap;font:14px/1.6 Inter,sans-serif;color:#dfe5ee;margin:0}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.pl .card h3{margin:0 0 6px;font-size:18px}
+.pl ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px}
+.rules h3{margin:0 0 8px;font-size:18px}
+.rules ul{margin:0;padding-left:18px;font-size:15px;color:#d5dbe5}
+.rules li{margin-bottom:4px}
+.do{color:#46c37b;font-weight:700}.dont{color:var(--red);font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}
+.week div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:13px;min-height:84px}
+.week b{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.week .L{border-color:var(--red)}.week .S{border-color:var(--amb)}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.two{grid-template-columns:1fr}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.mock .sub{margin-left:0}}
+</style>
+
+<section class="band grid-bg">
+ <div class="wrap">
+  <h1>Why It <b>Breaks</b></h1>
+  <p class="lead">Канал про те, як працює Америка і чому вона ламається. Рекомендована назва коротка і читається на мініатюрі; повна фраза стає слоганом. Нижче — як виглядатиме сторінка каналу з першим відео і наступними в черзі.</p>
+  <div class="mock">
+   <div class="bn" role="img" aria-label="Банер каналу"></div>
+   <div class="hd">
+    <div class="av" role="img" aria-label="Аватар каналу"></div>
+    <div><div class="nm">Why It Breaks</div><div class="meta">@WhyItBreaks · How America works — and why it breaks</div></div>
+    <div class="sub">Subscribe</div>
+   </div>
+   <div class="vids">
+    <div class="vid"><div class="th"><img src="thumb_keybridge.png" alt=""></div><div class="t">The Loose Wire That Took Down a Bridge</div><div class="s">Відео №1 · 10:20</div></div>
+    <div class="vid"><div class="th ph"><span>ONE <em>FROZEN</em><br>STATE</span><i>Texas grid, 2021</i></div><div class="t">The Week Texas Almost Lost Its Power Grid</div><div class="s">Ідея для №2</div></div>
+    <div class="vid"><div class="th ph"><span>THE <em>BOLTS</em><br>WERE MISSING</span><i>Door plug, 2024</i></div><div class="t">How a Door Fell Off a Boeing at 16,000 Feet</div><div class="s">Ідея для №3</div></div>
+    <div class="vid"><div class="th ph"><span>LEAD IN<br>THE <em>PIPES</em></span><i>Flint, 2014</i></div><div class="t">How Flint's Water Turned Toxic</div><div class="s">Ідея для №4</div></div>
+   </div>
+  </div>
+  <p class="small" style="margin-top:10px">Ідеї наступних відео тут для прикладу оформлення; теми ще обговоримо.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Назва і handle</h2>
+   <div class="card names">
+    <div><span><b>Why It Breaks</b> · @WhyItBreaks</span><span class="tag">Рекомендую</span></div>
+    <div><span><b>How America Breaks</b> · @HowAmericaBreaks</span><span class="tag">Запасний</span></div>
+    <div><span><b>Load Path</b> · @LoadPathTV</span><span class="tag">Інженерний</span></div>
+   </div>
+   <p class="small" style="margin-top:10px">Вільність handle перевіряється тільки при реєстрації в YouTube Studio. Якщо @WhyItBreaks зайнятий: @WhyItBreaksUSA або @WhyItBreaksHQ.</p>
+  </div>
+  <div>
+   <h2>Кольори і шрифт</h2>
+   <p>Ті самі, що в графіці першого відео, щоб канал і ролики виглядали як одне ціле. Шрифт усюди Inter, заголовки Black 900.</p>
+   <div class="sw">
+    <div style="background:#0b1220">Navy<br>#0b1220</div>
+    <div style="background:#f3f5f8;color:#0b1220">White<br>#f3f5f8</div>
+    <div style="background:#e5484d">Red · злам<br>#e5484d</div>
+    <div style="background:#f5a524;color:#0b1220">Amber · цифри<br>#f5a524</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band grid-bg">
+ <div class="wrap">
+  <h2>Файли для завантаження в YouTube</h2>
+  <p>Логотип — ферма мосту з однією червоною секцією, що випала: один знак, який пояснює всю тему каналу. На аватарі він читається навіть у кружечку 48 px.</p>
+  <div class="assets">
+   <figure><img src="avatar.png" alt="Аватар"><figcaption>avatar.png · 800×800 · фото профілю</figcaption></figure>
+   <figure><img src="banner.png" alt="Банер"><figcaption>banner.png · 2560×1440 · текст у безпечній зоні 1546×423</figcaption></figure>
+   <figure><img src="mark.png" alt="Водяний знак"><figcaption>mark.png · 300×300 · водяний знак «Subscribe»</figcaption></figure>
+   <figure><img src="logo.png" alt="Логотип"><figcaption>logo.png · 1600×400 · для заставок і соцмереж</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Опис каналу (About)</h2>
+   <pre>Why It Breaks explains how America actually works — the bridges, power grids, water systems, ships, rails and planes we depend on every day — and what happens when they fail.
+
+Every video takes one real disaster, walks through what went wrong minute by minute, and digs into the engineering, the rules and the decisions behind it. Then we ask the question that matters most: could it happen again?
+
+Real footage. Real reports. No hype.
+New breakdown every week.
+
+Sources for every video are listed in its description.</pre>
+  </div>
+  <div>
+   <h2>Ключові слова каналу</h2>
+   <pre>engineering disasters, infrastructure, how America works, bridge collapse, NTSB, power grid, failure analysis, documentary, explained, US infrastructure</pre>
+   <h2 style="margin-top:22px">Трейлер каналу</h2>
+   <p>60 секунд, змонтуємо з Key Bridge: холодний відкритий початок до «a single loose wire», далі швидка нарізка тем наступних відео й банер наприкінці. Показується новим відвідувачам.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band grid-bg">
+ <div class="wrap">
+  <h2>Плейлисти</h2>
+  <p>Шість рубрик закривають усю нішу: тем вистачить на роки, а глядач одразу бачить, що ще подивитися.</p>
+  <div class="pl">
+   <div class="card"><h3>Bridges &amp; Roads</h3><ul><li>Key Bridge, 2024</li><li>I-35W Minneapolis, 2007</li><li>Tacoma Narrows, 1940</li></ul></div>
+   <div class="card"><h3>Power &amp; Energy</h3><ul><li>Texas grid freeze, 2021</li><li>Northeast blackout, 2003</li><li>Camp Fire і PG&amp;E, 2018</li></ul></div>
+   <div class="card"><h3>Water &amp; Dams</h3><ul><li>Flint, 2014</li><li>Oroville spillway, 2017</li><li>Johnstown Flood, 1889</li></ul></div>
+   <div class="card"><h3>Ships &amp; Ports</h3><ul><li>El Faro, 2015</li><li>Exxon Valdez, 1989</li><li>Як працює порт</li></ul></div>
+   <div class="card"><h3>Planes &amp; Rails</h3><ul><li>Alaska 1282 door plug, 2024</li><li>East Palestine, 2023</li><li>Amtrak 188, 2015</li></ul></div>
+   <div class="card"><h3>How America Works</h3><ul><li>Як влаштована енергомережа</li><li>Хто перевіряє мости</li><li>Звідки береться вода з крана</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Правила оформлення</h2>
+  <div class="rules">
+   <div class="card"><h3>Обкладинка</h3><ul>
+    <li><span class="do">Так:</span> справжнє фото катастрофи, затемнене і контрастне</li>
+    <li>2–3 слова великими літерами, одне з них червоне</li>
+    <li>Червоне коло на місці злому</li>
+    <li><span class="dont">Ні:</span> облич, стрілок-кліпарту, жовтих рамок</li></ul></div>
+   <div class="card"><h3>Назва відео</h3><ul>
+    <li>Формула: дрібна причина → велика катастрофа</li>
+    <li>«The Loose Wire That Took Down a Bridge»</li>
+    <li>«How a Missing Bolt Ripped a Door Off a Boeing»</li>
+    <li>До 60 символів, без капслоку</li></ul></div>
+   <div class="card"><h3>Структура ролика</h3><ul>
+    <li>0:00 гачок 30–45 с, без вступу</li>
+    <li>Титр каналу (той самий, що в №1)</li>
+    <li>Як працює система → ніч катастрофи → чому → розслідування → що змінилося</li>
+    <li>«Could it happen again?» і питання в коментарі</li></ul></div>
+   <div class="card"><h3>Графіка всередині</h3><ul>
+    <li>Темно-синій фон, сітка креслення</li>
+    <li>Час і дати бурштиновим, злам і ризик червоним</li>
+    <li>Джерело цифри дрібно під графіком</li>
+    <li>Імена загиблих наприкінці, без музики</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band grid-bg">
+ <div class="wrap">
+  <h2>Ритм публікацій</h2>
+  <p>Одне велике відео щотижня і три Shorts з нього. Shorts по 40–55 с приводять нових людей на основний ролик.</p>
+  <div class="week">
+   <div class="L"><b>Пн</b>Скрипт наступного відео</div>
+   <div><b>Вт</b>Озвучка і матеріали</div>
+   <div><b>Ср</b>Монтаж</div>
+   <div class="L"><b>Чт</b>Публікація відео, 17:00 ET</div>
+   <div class="S"><b>Пт</b>Short №1</div>
+   <div class="S"><b>Нд</b>Short №2</div>
+   <div class="S"><b>Вт</b>Short №3</div>
+  </div>
+  <p class="small" style="margin-top:12px">Червона рамка — основне відео, бурштинова — Shorts. Час обрано під вечір у США на Східному узбережжі.</p>
+ </div>
+</section>
