@@ -1,0 +1,186 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  :root{--bg:#0b1220;--fg:#f3f5f8;--mut:#93a1b8;--red:#e5484d;--amber:#f5a524;--steel:#7d8ea8;--line:#26324a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;background:var(--bg);color:var(--fg);font-family:Inter,sans-serif;overflow:hidden}
+  .g{display:none;width:1920px;height:1080px;position:relative}
+  .g.on{display:flex}
+  .center{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .kicker{font-size:30px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .big{font-size:132px;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+  .mid{font-size:64px;font-weight:700;line-height:1.15}
+  .sub{font-size:40px;color:var(--mut);font-weight:500;margin-top:28px}
+  .red{color:var(--red)} .amber{color:var(--amber)}
+  .rule{width:120px;height:6px;background:var(--red);margin:40px 0}
+  svg text{font-family:Inter,sans-serif}
+  .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.55))}
+</style></head><body>
+
+<!-- 01 title -->
+<div class="g center" id="title">
+  <div class="kicker">How America Works — and Why It Breaks</div>
+  <div class="rule"></div>
+  <div class="big">THE LOOSE WIRE<br>THAT TOOK DOWN<br><span class="red">A BRIDGE</span></div>
+</div>
+
+<!-- 02 time stamps -->
+<div class="g center" id="t0125"><div class="kicker">March 26, 2024 · Baltimore</div><div class="big" style="font-size:220px">1:25 <span class="amber">AM</span></div><div class="sub">The ship loses power</div></div>
+<div class="g center" id="t0129"><div class="kicker">Four minutes later</div><div class="big" style="font-size:220px">1:29 <span class="red">AM</span></div><div class="sub">Impact</div></div>
+
+<!-- 03 truss diagram intact / failed -->
+<div class="g center" id="truss1"><svg width="1700" height="760" viewBox="0 0 1700 760" id="trussA"></svg></div>
+<div class="g center" id="truss2"><svg width="1700" height="760" viewBox="0 0 1700 760" id="trussB"></svg></div>
+
+<!-- 04 size comparison -->
+<div class="g center" id="size">
+  <svg width="1700" height="900" viewBox="0 0 1700 900">
+    <text x="850" y="70" text-anchor="middle" fill="#93a1b8" font-size="30" letter-spacing="8" font-weight="600">SIZE COMPARISON</text>
+    <!-- eiffel tower 1083 ft -> 650px ; scale 0.6 px/ft -->
+    <g transform="translate(250,760)">
+      <path d="M-120,0 L-40,-260 L-22,-430 L-8,-600 L0,-650 L8,-600 L22,-430 L40,-260 L120,0 L80,0 Q0,-120 -80,0 Z" fill="#7d8ea8"/>
+      <rect x="-60" y="-262" width="120" height="14" fill="#7d8ea8"/><rect x="-32" y="-432" width="64" height="12" fill="#7d8ea8"/>
+      <text x="0" y="60" text-anchor="middle" fill="#f3f5f8" font-size="34" font-weight="700">Eiffel Tower</text>
+      <text x="0" y="100" text-anchor="middle" fill="#93a1b8" font-size="28">1,083 ft tall</text>
+    </g>
+    <!-- Dali 984 ft -> 590px long -->
+    <g transform="translate(620,760)">
+      <path d="M0,0 L560,0 L590,-60 L20,-60 Z" fill="#e5484d"/>
+      <rect x="40" y="-150" width="430" height="90" fill="#c23b3f"/>
+      <g fill="#a33236">
+        <rect x="50" y="-140" width="60" height="78"/><rect x="120" y="-140" width="60" height="78"/><rect x="190" y="-140" width="60" height="78"/>
+        <rect x="260" y="-140" width="60" height="78"/><rect x="330" y="-140" width="60" height="78"/><rect x="400" y="-140" width="60" height="78"/>
+      </g>
+      <rect x="480" y="-220" width="50" height="160" fill="#f3f5f8"/>
+      <line x1="0" y1="30" x2="590" y2="30" stroke="#93a1b8" stroke-width="3"/>
+      <text x="295" y="80" text-anchor="middle" fill="#f3f5f8" font-size="34" font-weight="700">Container ship Dali</text>
+      <text x="295" y="120" text-anchor="middle" fill="#93a1b8" font-size="28">984 ft long</text>
+    </g>
+  </svg>
+</div>
+
+<!-- 05 neopanamax timeline -->
+<div class="g center" id="timeline1">
+  <svg width="1700" height="600" viewBox="0 0 1700 600">
+    <line x1="120" y1="300" x2="1580" y2="300" stroke="#26324a" stroke-width="6"/>
+    <g font-weight="700">
+      <circle cx="220" cy="300" r="18" fill="#7d8ea8"/><text x="220" y="230" text-anchor="middle" fill="#f3f5f8" font-size="56">1977</text><text x="220" y="380" text-anchor="middle" fill="#93a1b8" font-size="30" font-weight="500">Key Bridge opens</text>
+      <circle cx="560" cy="300" r="18" fill="#f5a524"/><text x="560" y="230" text-anchor="middle" fill="#f3f5f8" font-size="56">1980</text><text x="560" y="380" text-anchor="middle" fill="#93a1b8" font-size="30" font-weight="500">Sunshine Skyway</text><text x="560" y="420" text-anchor="middle" fill="#93a1b8" font-size="30" font-weight="500">disaster</text>
+      <circle cx="840" cy="300" r="18" fill="#f5a524"/><text x="840" y="230" text-anchor="middle" fill="#f3f5f8" font-size="56">1991</text><text x="840" y="380" text-anchor="middle" fill="#93a1b8" font-size="30" font-weight="500">Ship-impact rules</text><text x="840" y="420" text-anchor="middle" fill="#93a1b8" font-size="30" font-weight="500">for NEW bridges</text>
+      <circle cx="1180" cy="300" r="18" fill="#7d8ea8"/><text x="1180" y="230" text-anchor="middle" fill="#f3f5f8" font-size="56">2016</text><text x="1180" y="380" text-anchor="middle" fill="#93a1b8" font-size="30" font-weight="500">Neopanamax era</text>
+      <circle cx="1480" cy="300" r="22" fill="#e5484d"/><text x="1480" y="230" text-anchor="middle" fill="#e5484d" font-size="56">2024</text><text x="1480" y="380" text-anchor="middle" fill="#93a1b8" font-size="30" font-weight="500">Key Bridge</text><text x="1480" y="420" text-anchor="middle" fill="#93a1b8" font-size="30" font-weight="500">collapses</text>
+    </g>
+  </svg>
+</div>
+
+<!-- 06 risk chart -->
+<div class="g center" id="risk">
+  <svg width="1500" height="860" viewBox="0 0 1500 860">
+    <text x="750" y="70" text-anchor="middle" fill="#93a1b8" font-size="30" letter-spacing="6" font-weight="600">RISK OF COLLAPSE FROM A SHIP STRIKE</text>
+    <line x1="200" y1="740" x2="1300" y2="740" stroke="#26324a" stroke-width="4"/>
+    <rect x="330" y="718" width="260" height="22" fill="#7d8ea8"/>
+    <text x="460" y="695" text-anchor="middle" fill="#f3f5f8" font-size="44" font-weight="800">1×</text>
+    <text x="460" y="800" text-anchor="middle" fill="#93a1b8" font-size="30">Acceptable threshold</text>
+    <rect x="910" y="220" width="260" height="520" fill="#e5484d"/>
+    <text x="1040" y="195" text-anchor="middle" fill="#e5484d" font-size="64" font-weight="800">≈30×</text>
+    <text x="1040" y="800" text-anchor="middle" fill="#f3f5f8" font-size="30" font-weight="700">Key Bridge</text>
+    <text x="750" y="850" text-anchor="middle" fill="#5d6b82" font-size="22">Source: NTSB, March 2025 (critical/essential bridge threshold)</text>
+  </svg>
+</div>
+
+<!-- 07 terminal block -->
+<div class="g center" id="wire">
+  <svg width="1700" height="860" viewBox="0 0 1700 860">
+    <text x="850" y="70" text-anchor="middle" fill="#93a1b8" font-size="30" letter-spacing="6" font-weight="600">INSIDE THE TERMINAL BLOCK</text>
+    <g transform="translate(150,200)">
+      <text x="300" y="0" text-anchor="middle" fill="#f3f5f8" font-size="40" font-weight="700">Correct</text>
+      <rect x="380" y="60" width="200" height="300" rx="10" fill="#26324a" stroke="#7d8ea8" stroke-width="4"/>
+      <rect x="420" y="170" width="140" height="80" fill="#3a4866"/>
+      <rect x="0" y="195" width="560" height="30" rx="6" fill="#b87333"/>
+      <rect x="0" y="185" width="380" height="50" rx="8" fill="#e5e7eb"/>
+      <rect x="220" y="178" width="90" height="64" rx="6" fill="#f5a524"/>
+      <text x="265" y="300" text-anchor="middle" fill="#93a1b8" font-size="26">label band</text>
+      <text x="300" y="430" text-anchor="middle" fill="#46a758" font-size="34" font-weight="700">Fully seated ✓</text>
+    </g>
+    <g transform="translate(900,200)">
+      <text x="300" y="0" text-anchor="middle" fill="#f3f5f8" font-size="40" font-weight="700">On the Dali</text>
+      <rect x="380" y="60" width="200" height="300" rx="10" fill="#26324a" stroke="#7d8ea8" stroke-width="4"/>
+      <rect x="420" y="170" width="140" height="80" fill="#3a4866"/>
+      <rect x="0" y="195" width="440" height="30" rx="6" fill="#b87333"/>
+      <rect x="0" y="185" width="330" height="50" rx="8" fill="#e5e7eb"/>
+      <rect x="330" y="178" width="90" height="64" rx="6" fill="#f5a524"/>
+      <text x="300" y="300" text-anchor="middle" fill="#93a1b8" font-size="26">label band in the way</text>
+      <line x1="440" y1="150" x2="440" y2="270" stroke="#e5484d" stroke-width="4" stroke-dasharray="10 8"/>
+      <text x="300" y="430" text-anchor="middle" fill="#e5484d" font-size="34" font-weight="700">Not fully inserted ✗</text>
+    </g>
+  </svg>
+</div>
+
+<!-- 08 aftermath numbers -->
+<div class="g center" id="salvage">
+  <div class="kicker">The recovery</div><div class="rule"></div>
+  <div style="display:flex;gap:140px">
+    <div><div class="big">50,000</div><div class="sub">tons of wreckage removed</div></div>
+    <div><div class="big">11</div><div class="sub">weeks to reopen the channel</div></div>
+  </div>
+</div>
+<div class="g center" id="newbridge">
+  <div class="kicker">The new Key Bridge</div><div class="rule"></div>
+  <div style="display:flex;gap:120px">
+    <div><div class="big" style="font-size:104px">1,665 ft</div><div class="sub">main span</div></div>
+    <div><div class="big amber" style="font-size:104px">$4.3–5.2B</div><div class="sub">estimated cost</div></div>
+    <div><div class="big" style="font-size:104px">2030</div><div class="sub">expected opening</div></div>
+  </div>
+  <div class="sub" style="font-size:24px;margin-top:70px;color:#5d6b82">Source: Maryland Transportation Authority, Nov 2025</div>
+</div>
+
+<!-- 09 68 bridges -->
+<div class="g center" id="bridges68">
+  <div class="kicker">NTSB · March 2025</div><div class="rule"></div>
+  <div class="big"><span class="red">68</span> bridges</div>
+  <div class="mid" style="margin-top:20px">in 19 states</div>
+  <div class="sub">built before modern standards — never assessed for a ship strike</div>
+</div>
+
+<!-- 10 memorial -->
+<div class="g center" id="mem0"><div class="mid" style="font-weight:500;color:#c9d1dd">In memory of the six men<br>who lost their lives on the Key Bridge</div></div>
+<div class="g center" id="mem1"><div class="mid" style="font-weight:500">Alejandro Hernández Fuentes</div></div>
+<div class="g center" id="mem2"><div class="mid" style="font-weight:500">Dorlian Ronial Castillo Cabrera</div></div>
+<div class="g center" id="mem3"><div class="mid" style="font-weight:500">Maynor Yasir Suazo Sandoval</div></div>
+<div class="g center" id="mem4"><div class="mid" style="font-weight:500">Miguel Luna</div></div>
+<div class="g center" id="mem5"><div class="mid" style="font-weight:500">Carlos Hernández</div></div>
+<div class="g center" id="mem6"><div class="mid" style="font-weight:500">José Mynor López</div></div>
+
+<!-- 11 end card -->
+<div class="g center" id="end">
+  <div class="kicker">How America Works — and Why It Breaks</div><div class="rule"></div>
+  <div class="mid">Subscribe for the next breakdown</div>
+</div>
+
+<!-- 12 question card -->
+<div class="g center" id="question"><div class="mid">Why could <span class="red">one ship</span><br>bring down an entire bridge?</div></div>
+<div class="g center" id="skyway"><div class="kicker">Tampa Bay, Florida</div><div class="big" style="font-size:150px">May 9, 1980</div><div class="sub">Sunshine Skyway Bridge</div></div>
+<div class="g center" id="nov2025"><div class="kicker">NTSB final findings</div><div class="big" style="font-size:150px">Nov 18, 2025</div><div class="sub">20 months of investigation</div></div>
+
+<script>
+function truss(svg, broken){
+  const NS='http://www.w3.org/2000/svg', el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  el('rect',{x:0,y:600,width:1700,height:160,fill:'#10203a'});
+  el('text',{x:850,y:60,'text-anchor':'middle',fill:'#93a1b8','font-size':30,'letter-spacing':6,'font-weight':600}).textContent= broken?'ONE PIER FAILS — THE WHOLE TRUSS FOLLOWS':'A CONTINUOUS TRUSS: ONE CONNECTED STRUCTURE';
+  const piers=[150,600,1100,1550]; const deckY=330, top=[0,600,1100,1700];
+  const sag=x=> broken ? Math.max(0, 260*Math.sin(Math.PI*Math.min(1,Math.max(0,(x-150)/(1550-150))))) : 0;
+  // truss chords
+  const N=34, pts=[]; for(let i=0;i<=N;i++){const x=50+i*1600/N; const hTop= 70+ 90*Math.exp(-Math.pow((x-600)/220,2))+90*Math.exp(-Math.pow((x-1100)/220,2)); pts.push({x,yb:deckY+sag(x),yt:deckY-hTop+sag(x)});}
+  const col= broken?'#e5484d':'#7d8ea8';
+  el('polyline',{points:pts.map(p=>p.x+','+p.yb).join(' '),fill:'none',stroke:col,'stroke-width':8});
+  el('polyline',{points:pts.map(p=>p.x+','+p.yt).join(' '),fill:'none',stroke:col,'stroke-width':6});
+  for(let i=0;i<N;i++){const a=pts[i],b=pts[i+1]; el('line',{x1:a.x,y1:a.yb,x2:a.x,y2:a.yt,stroke:col,'stroke-width':3}); el('line',{x1:a.x,y1:(i%2?a.yb:a.yt),x2:b.x,y2:(i%2?b.yt:b.yb),stroke:col,'stroke-width':3});}
+  piers.forEach((x,i)=>{ const fail= broken && i===1; el('rect',{x:x-28,y:deckY+(i==0||i==3?0:sag(x)),width:56,height:600-deckY-(i==0||i==3?0:sag(x)),fill: fail?'none':'#3a4866',stroke:fail?'#e5484d':'none','stroke-width':4,'stroke-dasharray':fail?'14 10':''}); });
+  el('text',{x:850,y:720,'text-anchor':'middle',fill:'#5d6b82','font-size':26}).textContent='Simplified diagram — not to scale';
+  if(broken){ el('text',{x:600,y:560,'text-anchor':'middle',fill:'#e5484d','font-size':40,'font-weight':800}).textContent='✕'; }
+}
+truss(document.getElementById('trussA'),false); truss(document.getElementById('trussB'),true);
+const id=location.search.slice(1); document.getElementById(id).classList.add('on');
+</script>
+<div class="vignette"></div>
+</body></html>
