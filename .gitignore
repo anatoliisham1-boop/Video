@@ -1,3 +1,11 @@
 out/
 node_modules/
 leads/raw*.json
+# heavy media (re-download with scripts; credits.json kept)
+videos/*/footage/**/*.webm
+videos/*/footage/**/*.mp4
+videos/*/footage/**/*.jpg
+videos/*/footage/**/*.jpeg
+videos/*/footage/**/*.png
+videos/*/output/
+videos/*/edit/clips/

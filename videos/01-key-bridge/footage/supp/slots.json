@@ -1,0 +1,232 @@
+{
+ "prebridge1": {
+  "kind": "img",
+  "src": "footage/supp/Francis_Scott_Key_Bridge.jpg",
+  "zoom": [
+   1.0,
+   1.12
+  ],
+  "pan": [
+   0.5,
+   0.5,
+   0.6,
+   0.55
+  ]
+ },
+ "port1": {
+  "kind": "img",
+  "src": "footage/supp/TUGBOATS_HELP_MOVE_A_CARGO_SHIP_OUT_OF_THE_BALTIMORE_HARBOR_THROUGH_THE_NORTHWEST_BRANCH._MAIN_DOWNTOWN_AREA_I.jpg"
+ },
+ "prebridge2": {
+  "kind": "img",
+  "src": "footage/supp/The_Francis_Scott_Key_Bridge_Baltimore_.jpg",
+  "zoom": [
+   1.0,
+   1.1
+  ],
+  "pan": [
+   0.4,
+   0.5,
+   0.6,
+   0.5
+  ]
+ },
+ "prebridge3": {
+  "kind": "img",
+  "src": "footage/supp/20190202_Francis_Scott_Key_Bridge_Baltimore_at_sunset.jpg",
+  "zoom": [
+   1.12,
+   1.0
+  ]
+ },
+ "prebridge4": {
+  "kind": "img",
+  "src": "footage/supp/The_Francis_Scott_Key_Bridge_Baltimore_.jpg",
+  "zoom": [
+   1.3,
+   1.15
+  ],
+  "pan": [
+   0.75,
+   0.5,
+   0.7,
+   0.5
+  ]
+ },
+ "prebridge5": {
+  "kind": "img",
+  "src": "footage/supp/20190202_Francis_Scott_Key_Bridge_Baltimore_at_sunset.jpg",
+  "zoom": [
+   1.0,
+   1.1
+  ]
+ },
+ "port2": {
+  "kind": "img",
+  "src": "footage/supp/The_Zhen_Hua_24_delivers_four_new_Neo-Panamax_cranes_to_Baltimore_-_210909-G-XD768-004.jpg"
+ },
+ "port3": {
+  "kind": "vid",
+  "src": "footage/supp/timelapse_port_night.mp4",
+  "ss": 13.5,
+  "crop": "crop=1440:1080:240:0"
+ },
+ "ships1": {
+  "kind": "img",
+  "src": "footage/supp/Evergreen_container_ships_5369620658_.jpg"
+ },
+ "pilot": {
+  "kind": "img",
+  "src": "footage/supp/Pilot_boat_in_Oslo.jpg"
+ },
+ "tug1": {
+  "kind": "img",
+  "src": "footage/supp/3_Tugboats.jpg"
+ },
+ "ships2": {
+  "kind": "vid",
+  "src": "footage/supp/timelapse_sea.mp4",
+  "ss": 12.5,
+  "crop": "crop=1440:1080:240:0"
+ },
+ "engine": {
+  "kind": "img",
+  "src": "footage/supp/Engine_Control_Room_3331126962_.jpg"
+ },
+ "ships3": {
+  "kind": "img",
+  "src": "footage/supp/The_First_Post-Panamax_Ship_At_Liverpool_2.jpg"
+ },
+ "tug2": {
+  "kind": "img",
+  "src": "footage/supp/TUGBOAT_PUSHES_A_BARGE_IN_BALTIMORE_HARBOR_-_NARA_-_546938.jpg"
+ },
+ "skyway1": {
+  "kind": "img",
+  "src": "footage/supp/Sunshine_Skyway_Bridge_Disaster_Aerial_View.jpg",
+  "zoom": [
+   1.0,
+   1.1
+  ]
+ },
+ "skyway2": {
+  "kind": "img",
+  "src": "footage/supp/Sunshine_Skyway_Bridge_Disaster_Aerial_View.jpg",
+  "zoom": [
+   1.35,
+   1.6
+  ],
+  "pan": [
+   0.62,
+   0.6,
+   0.6,
+   0.62
+  ]
+ },
+ "skyway3": {
+  "kind": "img",
+  "src": "footage/supp/Sunshine_Skyway_Bridge_Disaster_Aerial_View.jpg",
+  "zoom": [
+   1.4,
+   1.2
+  ],
+  "pan": [
+   0.25,
+   0.35,
+   0.35,
+   0.4
+  ]
+ },
+ "skyway4": {
+  "kind": "img",
+  "src": "footage/supp/I-275_rest_area_70360-16.jpg"
+ },
+ "skyway5": {
+  "kind": "img",
+  "src": "footage/supp/Sunshine_Skyway_Bridge_Disaster_Aerial_View.jpg",
+  "zoom": [
+   1.15,
+   1.0
+  ]
+ },
+ "bridges1": {
+  "kind": "img",
+  "src": "footage/supp/The_Zhen_Hua_24_delivers_four_new_Neo-Panamax_cranes_to_Baltimore_-_210909-G-XD768-002.jpg"
+ },
+ "skyway6": {
+  "kind": "img",
+  "src": "footage/supp/Skyway_West_North_Fishing_Pier_SP-12.jpg",
+  "zoom": [
+   1.0,
+   1.1
+  ]
+ },
+ "skyway7": {
+  "kind": "img",
+  "src": "footage/supp/Skyway_West_North_Fishing_Pier_SP-12.jpg",
+  "zoom": [
+   1.3,
+   1.5
+  ],
+  "pan": [
+   0.55,
+   0.45,
+   0.6,
+   0.45
+  ]
+ },
+ "bridges2": {
+  "kind": "img",
+  "src": "footage/supp/USS_Bataan_passes_under_the_Verrazano_Narrows_Bridge_and_into_New_York_City_harbor_during_the_Fleet_Week_Ship_.jpg"
+ },
+ "bridges3": {
+  "kind": "img",
+  "src": "footage/supp/Francis_Scott_Key_Bridge.jpg",
+  "zoom": [
+   1.2,
+   1.05
+  ]
+ },
+ "bridges4": {
+  "kind": "img",
+  "src": "footage/supp/Aerial_view_of_Golden_Gate_Bridge_from_southwest_dllu.jpg",
+  "zoom": [
+   1.0,
+   1.12
+  ]
+ },
+ "bridges5": {
+  "kind": "img",
+  "src": "footage/supp/USS_Bataan_passes_under_the_Verrazano_Narrows_Bridge_and_into_New_York_City_harbor_during_the_Fleet_Week_Ship_.jpg",
+  "zoom": [
+   1.2,
+   1.0
+  ]
+ },
+ "bridges6": {
+  "kind": "img",
+  "src": "footage/supp/Above_Golden_Gate_Bridge_Unsplash_.jpg"
+ },
+ "bridges4b": {
+  "kind": "img",
+  "src": "footage/supp/Aerial_view_of_Golden_Gate_Bridge_from_southwest_dllu.jpg",
+  "zoom": [
+   1.3,
+   1.1
+  ],
+  "pan": [
+   0.6,
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "skyway8": {
+  "kind": "img",
+  "src": "footage/supp/I-275_rest_area_70360-11.jpg",
+  "zoom": [
+   1.0,
+   1.1
+  ]
+ }
+}

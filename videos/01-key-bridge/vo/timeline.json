@@ -1,836 +1,836 @@
 [
  {
   "sec": 0,
-  "start": 0.0,
-  "end": 7.67,
+  "start": 0.08,
+  "end": 8.14,
   "text": "At 1:25 in the morning, on March 26th, 2024, the lights went out on a ship almost as long as the Eiffel Tower is tall."
  },
  {
   "sec": 0,
-  "start": 7.67,
-  "end": 9.29,
+  "start": 8.14,
+  "end": 9.48,
   "text": "The engines stopped."
  },
  {
   "sec": 0,
-  "start": 9.29,
-  "end": 10.92,
+  "start": 9.48,
+  "end": 11.42,
   "text": "The steering stopped."
  },
  {
   "sec": 0,
-  "start": 10.92,
-  "end": 16.55,
+  "start": 11.42,
+  "end": 17.08,
   "text": "But the ship kept moving \u2014 straight toward one of the most important bridges on the East Coast."
  },
  {
   "sec": 0,
-  "start": 16.55,
-  "end": 26.54,
+  "start": 17.08,
+  "end": 27.2,
   "text": "About four minutes later, the Francis Scott Key Bridge \u2014 a steel giant that had stood over Baltimore's harbor for forty-seven years \u2014 was in the river."
  },
  {
   "sec": 0,
-  "start": 26.54,
-  "end": 27.11,
+  "start": 27.2,
+  "end": 28.92,
   "text": "Six men died."
  },
  {
   "sec": 0,
-  "start": 27.11,
-  "end": 32.58,
+  "start": 28.92,
+  "end": 33.04,
   "text": "Federal investigators would spend the next twenty months finding out why."
  },
  {
   "sec": 0,
-  "start": 32.58,
-  "end": 35.52,
+  "start": 33.04,
+  "end": 37.86,
   "text": "And the answer they found was almost unbelievable: a single loose wire."
  },
  {
   "sec": 0,
-  "start": 35.52,
-  "end": 40.15,
+  "start": 37.86,
+  "end": 40.52,
   "text": "But that wire is only half the story."
  },
  {
   "sec": 0,
-  "start": 40.15,
-  "end": 44.45,
+  "start": 40.52,
+  "end": 44.88,
   "text": "Because this bridge was built for a world where ships like this didn't exist."
  },
  {
   "sec": 0,
-  "start": 44.45,
-  "end": 48.07,
+  "start": 44.88,
+  "end": 48.1,
   "text": "And according to those same investigators, it's not the only one."
  },
  {
   "sec": 1,
-  "start": 48.07,
-  "end": 50.33,
+  "start": 48.1,
+  "end": 50.54,
   "text": "The Key Bridge opened in 1977."
  },
  {
   "sec": 1,
-  "start": 50.33,
-  "end": 60.01,
+  "start": 50.54,
+  "end": 60.38,
   "text": "It carried Interstate 695 across the mouth of the Patapsco River, the gateway to the Port of Baltimore \u2014 tens of thousands of cars and trucks every single day."
  },
  {
   "sec": 1,
-  "start": 60.01,
-  "end": 63.33,
+  "start": 60.38,
+  "end": 63.66,
   "text": "From a distance it looked like one long ribbon of steel."
  },
  {
   "sec": 1,
-  "start": 63.33,
-  "end": 65.89,
+  "start": 63.66,
+  "end": 66.18,
   "text": "And in a way, that's exactly what it was."
  },
  {
   "sec": 1,
-  "start": 65.89,
-  "end": 68.71,
+  "start": 66.18,
+  "end": 69.0,
   "text": "The center of the bridge was a continuous truss."
  },
  {
   "sec": 1,
-  "start": 68.71,
-  "end": 78.9,
+  "start": 69.0,
+  "end": 77.26,
   "text": "Instead of building separate spans that each sit on their own supports, engineers connected the steel into one structure running across several piers."
  },
  {
   "sec": 1,
-  "start": 78.9,
-  "end": 81.69,
+  "start": 77.26,
+  "end": 79.28,
   "text": "It's an elegant design."
  },
  {
   "sec": 1,
-  "start": 81.69,
-  "end": 88.47,
+  "start": 79.28,
+  "end": 86.28,
   "text": "The load is shared, so you need less steel, and you can stretch the main span \u2014 twelve hundred feet over the shipping channel."
  },
  {
   "sec": 1,
-  "start": 88.47,
-  "end": 92.63,
+  "start": 86.28,
+  "end": 88.84,
   "text": "But a continuous truss has a trade-off."
  },
  {
   "sec": 1,
-  "start": 92.63,
-  "end": 96.94,
+  "start": 88.84,
+  "end": 93.04,
   "text": "Because everything is connected, everything depends on everything else."
  },
  {
   "sec": 1,
-  "start": 96.94,
-  "end": 100.41,
+  "start": 93.04,
+  "end": 97.46,
   "text": "Lose one of the main supports, and the load has nowhere to go."
  },
  {
   "sec": 1,
-  "start": 100.41,
-  "end": 102.22,
+  "start": 97.46,
+  "end": 100.86,
   "text": "Engineers call this a lack of redundancy."
  },
  {
   "sec": 1,
-  "start": 102.22,
-  "end": 105.82,
+  "start": 100.86,
+  "end": 106.3,
   "text": "Two massive piers held up that center span, one on each side of the channel."
  },
  {
   "sec": 1,
-  "start": 105.82,
-  "end": 110.0,
+  "start": 106.3,
+  "end": 110.5,
   "text": "Every ship heading to or from Baltimore passed between them."
  },
  {
   "sec": 1,
-  "start": 110.0,
-  "end": 112.93,
+  "start": 110.5,
+  "end": 112.94,
   "text": "For forty-seven years, that was fine."
  },
  {
   "sec": 2,
-  "start": 112.93,
-  "end": 123.19,
+  "start": 112.94,
+  "end": 120.48,
   "text": "The Port of Baltimore is one of the busiest on the East Coast \u2014 and one of the top ports in America for cars and light trucks."
  },
  {
   "sec": 2,
-  "start": 123.19,
-  "end": 128.97,
+  "start": 120.48,
+  "end": 126.02,
   "text": "Ships carrying everything from SUVs to sugar move through that channel day and night."
  },
  {
   "sec": 2,
-  "start": 128.97,
-  "end": 131.75,
+  "start": 126.02,
+  "end": 129.259,
   "text": "Getting a giant ship out of port is a team sport."
  },
  {
   "sec": 2,
-  "start": 131.75,
-  "end": 142.24,
+  "start": 129.259,
+  "end": 138.6,
   "text": "By law, foreign vessels in the Chesapeake Bay take on local harbor pilots \u2014 experts who know every turn, every shallow, every current."
  },
  {
   "sec": 2,
-  "start": 142.24,
-  "end": 145.83,
+  "start": 138.6,
+  "end": 142.58,
   "text": "Tugboats push the ship away from the dock and guide it into the channel."
  },
  {
   "sec": 2,
-  "start": 145.83,
-  "end": 152.1,
+  "start": 142.58,
+  "end": 147.9,
   "text": "Then, once the ship is lined up and moving under its own power, the tugs let go."
  },
  {
   "sec": 2,
-  "start": 152.1,
-  "end": 152.5,
+  "start": 147.9,
+  "end": 149.38,
   "text": "That's normal."
  },
  {
   "sec": 2,
-  "start": 152.5,
-  "end": 155.92,
+  "start": 149.38,
+  "end": 152.62,
   "text": "It happens thousands of times a year."
  },
  {
   "sec": 2,
-  "start": 155.92,
-  "end": 160.45,
+  "start": 152.62,
+  "end": 157.98,
   "text": "From that point on, the ship depends on one thing: electricity."
  },
  {
   "sec": 2,
-  "start": 160.45,
-  "end": 164.93,
+  "start": 157.98,
+  "end": 165.34,
   "text": "Electricity runs the engine controls, the steering pumps, the navigation systems, the lights."
  },
  {
   "sec": 2,
-  "start": 164.93,
-  "end": 169.66,
+  "start": 165.34,
+  "end": 170.04,
   "text": "A modern cargo ship is basically a floating power plant."
  },
  {
   "sec": 2,
-  "start": 169.66,
-  "end": 173.7,
+  "start": 170.04,
+  "end": 174.22,
   "text": "If the power goes, almost everything goes with it."
  },
  {
   "sec": 2,
-  "start": 173.7,
-  "end": 178.61,
+  "start": 174.22,
+  "end": 180.1,
   "text": "The ship that left the Seagirt Marine Terminal that night was the Dali."
  },
  {
   "sec": 2,
-  "start": 178.61,
-  "end": 187.36,
+  "start": 180.1,
+  "end": 187.78,
   "text": "Nine hundred eighty-four feet long, flying the flag of Singapore, loaded with thousands of containers and bound for Sri Lanka."
  },
  {
   "sec": 2,
-  "start": 187.36,
-  "end": 189.74,
+  "start": 187.78,
+  "end": 190.0,
   "text": "Two Maryland pilots were on the bridge."
  },
  {
   "sec": 2,
-  "start": 189.74,
-  "end": 192.02,
+  "start": 190.0,
+  "end": 192.48,
   "text": "And here's the detail that matters."
  },
  {
   "sec": 2,
-  "start": 192.02,
-  "end": 201.22,
+  "start": 192.48,
+  "end": 201.66,
   "text": "The Dali belongs to a class of ships called Neopanamax \u2014 named after the expanded Panama Canal locks that opened in 2016."
  },
  {
   "sec": 2,
-  "start": 201.22,
-  "end": 205.97,
+  "start": 201.66,
+  "end": 206.3,
   "text": "When the Key Bridge was designed, ships like the Dali weren't just rare."
  },
  {
   "sec": 2,
-  "start": 205.97,
-  "end": 207.7,
+  "start": 206.3,
+  "end": 207.66,
   "text": "They didn't exist."
  },
  {
   "sec": 3,
-  "start": 207.7,
-  "end": 212.11,
+  "start": 207.66,
+  "end": 212.34,
   "text": "At 1:25 a.m., the Dali was a little over half a mile from the bridge."
  },
  {
   "sec": 3,
-  "start": 212.11,
-  "end": 216.36,
+  "start": 212.34,
+  "end": 216.66,
   "text": "Then, without warning, two of its main electrical breakers tripped open."
  },
  {
   "sec": 3,
-  "start": 216.36,
-  "end": 217.95,
+  "start": 216.66,
+  "end": 218.22,
   "text": "The ship went dark."
  },
  {
   "sec": 3,
-  "start": 217.95,
-  "end": 220.09,
+  "start": 218.22,
+  "end": 220.3,
   "text": "The crew managed to bring the power back."
  },
  {
   "sec": 3,
-  "start": 220.09,
-  "end": 228.59,
+  "start": 220.3,
+  "end": 226.7,
   "text": "But the main engine had shut down \u2014 and the ship was still gliding forward with the momentum of a fully loaded giant."
  },
  {
   "sec": 3,
-  "start": 228.59,
-  "end": 229.53,
+  "start": 226.7,
+  "end": 229.04,
   "text": "Then, a second blackout hit."
  },
  {
   "sec": 3,
-  "start": 229.53,
-  "end": 233.77,
+  "start": 229.04,
+  "end": 231.74,
   "text": "On the bridge, the pilots did everything they could."
  },
  {
   "sec": 3,
-  "start": 233.77,
-  "end": 235.48,
+  "start": 231.74,
+  "end": 233.98,
   "text": "They ordered the rudder hard to port."
  },
  {
   "sec": 3,
-  "start": 235.48,
-  "end": 237.68,
+  "start": 233.98,
+  "end": 235.72,
   "text": "They called for tugboats."
  },
  {
   "sec": 3,
-  "start": 237.68,
-  "end": 238.75,
+  "start": 235.72,
+  "end": 238.1,
   "text": "They ordered the anchor dropped."
  },
  {
   "sec": 3,
-  "start": 238.75,
-  "end": 243.36,
+  "start": 238.1,
+  "end": 241.72,
   "text": "None of it could stop that much mass in that little distance."
  },
  {
   "sec": 3,
-  "start": 243.36,
-  "end": 246.81,
+  "start": 241.72,
+  "end": 245.94,
   "text": "The pilots radioed for help, and the warning was passed to the police."
  },
  {
   "sec": 3,
-  "start": 246.81,
-  "end": 252.82,
+  "start": 245.94,
+  "end": 249.98,
   "text": "And that call set off the most important ninety seconds of the night."
  },
  {
   "sec": 3,
-  "start": 252.82,
-  "end": 257.79,
+  "start": 249.98,
+  "end": 255.9,
   "text": "Police officers with the Maryland Transportation Authority were already stationed at both ends of the bridge."
  },
  {
   "sec": 3,
-  "start": 257.79,
-  "end": 262.04,
+  "start": 255.9,
+  "end": 260.54,
   "text": "When the dispatcher relayed the warning, they stopped traffic \u2014 immediately."
  },
  {
   "sec": 3,
-  "start": 262.04,
-  "end": 266.1,
+  "start": 260.54,
+  "end": 262.46,
   "text": "No more cars got on."
  },
  {
   "sec": 3,
-  "start": 266.1,
-  "end": 267.71,
+  "start": 262.46,
+  "end": 266.4,
   "text": "State officials later credited that quick action with saving lives."
  },
  {
   "sec": 3,
-  "start": 267.71,
-  "end": 273.31,
+  "start": 266.4,
+  "end": 271.52,
   "text": "But on the center span, a road crew was working through the night, filling potholes."
  },
  {
   "sec": 3,
-  "start": 273.31,
-  "end": 275.41,
+  "start": 271.52,
+  "end": 273.68,
   "text": "There wasn't time to get them off."
  },
  {
   "sec": 3,
-  "start": 275.41,
-  "end": 279.67,
+  "start": 273.68,
+  "end": 278.44,
   "text": "At about 1:29 a.m., the Dali struck one of the bridge's main piers."
  },
  {
   "sec": 3,
-  "start": 279.67,
-  "end": 282.62,
+  "start": 278.44,
+  "end": 279.88,
   "text": "The pier gave way."
  },
  {
   "sec": 3,
-  "start": 282.62,
-  "end": 288.8,
+  "start": 279.88,
+  "end": 287.12,
   "text": "And because the truss was one connected structure, the main spans followed it into the river in a matter of seconds."
  },
  {
   "sec": 3,
-  "start": 288.8,
-  "end": 290.23,
+  "start": 287.12,
+  "end": 289.02,
   "text": "Eight people were on the bridge."
  },
  {
   "sec": 3,
-  "start": 290.23,
-  "end": 292.04,
+  "start": 289.02,
+  "end": 290.62,
   "text": "Two survived."
  },
  {
   "sec": 3,
-  "start": 292.04,
-  "end": 292.26,
+  "start": 290.62,
+  "end": 292.2,
   "text": "Six did not."
  },
  {
   "sec": 4,
-  "start": 292.26,
-  "end": 293.94,
+  "start": 292.2,
+  "end": 294.28,
   "text": "Ships lose power."
  },
  {
   "sec": 4,
-  "start": 293.94,
-  "end": 295.06,
+  "start": 294.28,
+  "end": 296.66,
   "text": "It's rare, but it happens."
  },
  {
   "sec": 4,
-  "start": 295.06,
-  "end": 301.94,
+  "start": 296.66,
+  "end": 302.2,
   "text": "So the real engineering question is this: why could one ship bring down an entire bridge?"
  },
  {
   "sec": 4,
-  "start": 301.94,
-  "end": 306.15,
+  "start": 302.2,
+  "end": 307.78,
   "text": "To answer that, we have to go back to Florida, to May 9th, 1980."
  },
  {
   "sec": 4,
-  "start": 306.15,
-  "end": 316.34,
+  "start": 307.78,
+  "end": 316.7,
   "text": "In a sudden storm with near-zero visibility, a freighter called the Summit Venture slammed into the Sunshine Skyway Bridge over Tampa Bay."
  },
  {
   "sec": 4,
-  "start": 316.34,
-  "end": 321.78,
+  "start": 316.7,
+  "end": 319.92,
   "text": "More than twelve hundred feet of the bridge fell into the water."
  },
  {
   "sec": 4,
-  "start": 321.78,
-  "end": 328.55,
+  "start": 319.92,
+  "end": 325.56,
   "text": "Thirty-five people died \u2014 many of them on a Greyhound bus that drove off the edge."
  },
  {
   "sec": 4,
-  "start": 328.55,
-  "end": 332.32,
+  "start": 325.56,
+  "end": 328.86,
   "text": "That disaster shocked American engineers."
  },
  {
   "sec": 4,
-  "start": 332.32,
-  "end": 342.35,
+  "start": 328.86,
+  "end": 342.68,
   "text": "Federal agencies studied ship collisions for years, and in 1991, the national bridge standards body, AASHTO, published the first guide for designing bridges to survive vessel impacts."
  },
  {
   "sec": 4,
-  "start": 342.35,
-  "end": 350.35,
+  "start": 342.68,
+  "end": 348.2,
   "text": "New bridges would have to calculate the risk of being hit \u2014 and be protected against it."
  },
  {
   "sec": 4,
-  "start": 350.35,
-  "end": 357.92,
+  "start": 348.2,
+  "end": 356.46,
   "text": "The new Sunshine Skyway, rebuilt with massive protective barriers around its piers, became the model."
  },
  {
   "sec": 4,
-  "start": 357.92,
-  "end": 359.29,
+  "start": 356.46,
+  "end": 358.2,
   "text": "But there was a gap."
  },
  {
   "sec": 4,
-  "start": 359.29,
-  "end": 362.92,
+  "start": 358.2,
+  "end": 361.1,
   "text": "The new rules applied to new bridges."
  },
  {
   "sec": 4,
-  "start": 362.92,
-  "end": 371.42,
+  "start": 361.1,
+  "end": 369.74,
   "text": "Thousands of older bridges \u2014 like the Key Bridge, finished in 1977 \u2014 were never required to go back and run the numbers."
  },
  {
   "sec": 4,
-  "start": 371.42,
-  "end": 371.84,
+  "start": 369.74,
+  "end": 371.88,
   "text": "So nobody did."
  },
  {
   "sec": 4,
-  "start": 371.84,
-  "end": 377.13,
+  "start": 371.88,
+  "end": 377.44,
   "text": "After the collapse, the NTSB ran those numbers for the Key Bridge."
  },
  {
   "sec": 4,
-  "start": 377.13,
-  "end": 377.5,
+  "start": 377.44,
+  "end": 378.92,
   "text": "The result?"
  },
  {
   "sec": 4,
-  "start": 377.5,
-  "end": 386.51,
+  "start": 378.92,
+  "end": 386.82,
   "text": "Its risk of collapse from a ship strike was almost thirty times higher than the acceptable threshold for a critical bridge."
  },
  {
   "sec": 4,
-  "start": 386.51,
-  "end": 391.77,
+  "start": 386.82,
+  "end": 392.02,
   "text": "The protection around its piers had been designed for the ships of the 1970s."
  },
  {
   "sec": 4,
-  "start": 391.77,
-  "end": 393.43,
+  "start": 392.02,
+  "end": 393.3,
   "text": "Not for the Dali."
  },
  {
   "sec": 5,
-  "start": 393.43,
-  "end": 396.94,
+  "start": 393.3,
+  "end": 397.3,
   "text": "Meanwhile, investigators were digging into the ship itself."
  },
  {
   "sec": 5,
-  "start": 396.94,
-  "end": 400.4,
+  "start": 397.3,
+  "end": 400.7,
   "text": "Why did a nine-year-old vessel suddenly go dark?"
  },
  {
   "sec": 5,
-  "start": 400.4,
-  "end": 405.4,
+  "start": 400.7,
+  "end": 405.72,
   "text": "It took the National Transportation Safety Board twenty months to answer that question."
  },
  {
   "sec": 5,
-  "start": 405.4,
-  "end": 409.16,
+  "start": 405.72,
+  "end": 409.5,
   "text": "On November 18th, 2025, they did."
  },
  {
   "sec": 5,
-  "start": 409.16,
-  "end": 418.77,
+  "start": 409.5,
+  "end": 419.08,
   "text": "Deep inside the Dali's electrical system, thousands of wires connect to terminal blocks \u2014 rows of small clamps that hold each wire in place."
  },
  {
   "sec": 5,
-  "start": 418.77,
-  "end": 423.78,
+  "start": 419.08,
+  "end": 426.52,
   "text": "Every wire carries a label band, a little sleeve with a printed ID, so technicians know what's what."
  },
  {
   "sec": 5,
-  "start": 423.78,
-  "end": 433.84,
+  "start": 426.52,
+  "end": 434.12,
   "text": "On one critical signal wire, that label band had been installed in a way that stopped the wire from going all the way into its terminal."
  },
  {
   "sec": 5,
-  "start": 433.84,
-  "end": 435.63,
+  "start": 434.12,
+  "end": 435.9,
   "text": "It looked connected."
  },
  {
   "sec": 5,
-  "start": 435.63,
-  "end": 437.03,
+  "start": 435.9,
+  "end": 438.8,
   "text": "It was connected \u2014 just barely."
  },
  {
   "sec": 5,
-  "start": 437.03,
-  "end": 442.18,
+  "start": 438.8,
+  "end": 444.38,
   "text": "Over time, with the constant vibration of a working ship, the wire worked loose."
  },
  {
   "sec": 5,
-  "start": 442.18,
-  "end": 446.12,
+  "start": 444.38,
+  "end": 447.74,
   "text": "On the night of March 26th, the connection failed."
  },
  {
   "sec": 5,
-  "start": 446.12,
-  "end": 447.53,
+  "start": 447.74,
+  "end": 449.52,
   "text": "The breakers opened."
  },
  {
   "sec": 5,
-  "start": 447.53,
-  "end": 449.18,
+  "start": 449.52,
+  "end": 452.9,
   "text": "And the ship lost power at the worst possible moment."
  },
  {
   "sec": 5,
-  "start": 449.18,
-  "end": 461.63,
+  "start": 452.9,
+  "end": 462.02,
   "text": "The NTSB also noted that this kind of loose connection can often be spotted with thermal imaging \u2014 cameras that show hot spots in electrical equipment."
  },
  {
   "sec": 5,
-  "start": 461.63,
-  "end": 465.82,
+  "start": 462.02,
+  "end": 466.1,
   "text": "But that kind of scan wasn't part of the Dali's routine maintenance."
  },
  {
   "sec": 5,
-  "start": 465.82,
-  "end": 466.33,
+  "start": 466.1,
+  "end": 467.58,
   "text": "A wire label."
  },
  {
   "sec": 5,
-  "start": 466.33,
-  "end": 470.09,
+  "start": 467.58,
+  "end": 470.22,
   "text": "A connection that was a few millimeters short."
  },
  {
   "sec": 5,
-  "start": 470.09,
-  "end": 473.63,
+  "start": 470.22,
+  "end": 473.46,
   "text": "And a bridge that had no margin left when something went wrong."
  },
  {
   "sec": 6,
-  "start": 473.63,
-  "end": 477.74,
+  "start": 473.46,
+  "end": 477.9,
   "text": "The collapse closed the main shipping channel into one of America's busiest ports."
  },
  {
   "sec": 6,
-  "start": 477.74,
-  "end": 484.25,
+  "start": 477.9,
+  "end": 480.56,
   "text": "What followed was one of the largest salvage operations in U.S."
  },
  {
   "sec": 6,
-  "start": 484.25,
-  "end": 483.37,
+  "start": 480.56,
+  "end": 481.54,
   "text": "history."
  },
  {
   "sec": 6,
-  "start": 483.37,
-  "end": 491.82,
+  "start": 481.54,
+  "end": 489.32,
   "text": "Led by the Coast Guard and the Army Corps of Engineers, crews cut apart and lifted out about fifty thousand tons of steel and concrete from the river."
  },
  {
   "sec": 6,
-  "start": 491.82,
-  "end": 498.31,
+  "start": 489.32,
+  "end": 494.5,
   "text": "The Dali, pinned under part of the bridge, was finally refloated on May 20th."
  },
  {
   "sec": 6,
-  "start": 498.31,
-  "end": 506.13,
+  "start": 494.5,
+  "end": 504.1,
   "text": "On June 10th, 2024 \u2014 eleven weeks after the collapse \u2014 the Fort McHenry channel was fully restored: seven hundred feet wide, fifty feet deep."
  },
  {
   "sec": 6,
-  "start": 506.13,
-  "end": 508.16,
+  "start": 504.1,
+  "end": 506.28,
   "text": "The new bridge will be very different."
  },
  {
   "sec": 6,
-  "start": 508.16,
-  "end": 515.22,
+  "start": 506.28,
+  "end": 513.56,
   "text": "The main span will be longer \u2014 about sixteen hundred sixty-five feet \u2014 so the piers sit farther from the channel."
  },
  {
   "sec": 6,
-  "start": 515.22,
-  "end": 518.02,
+  "start": 513.56,
+  "end": 515.32,
   "text": "The piers will be taller."
  },
  {
   "sec": 6,
-  "start": 518.02,
-  "end": 525.93,
+  "start": 515.32,
+  "end": 521.78,
   "text": "And they'll be surrounded by protective barriers that, according to the state, are larger than a football field."
  },
  {
   "sec": 6,
-  "start": 525.93,
-  "end": 526.69,
+  "start": 521.78,
+  "end": 524.06,
   "text": "All of that has a price."
  },
  {
   "sec": 6,
-  "start": 526.69,
-  "end": 535.02,
+  "start": 524.06,
+  "end": 535.36,
   "text": "In November 2025, Maryland raised its estimate to between 4.3 and 5.2 billion dollars, with the opening pushed back to late 2030."
  },
  {
   "sec": 6,
-  "start": 535.02,
-  "end": 538.41,
+  "start": 535.36,
+  "end": 538.24,
   "text": "Congress has committed federal money to cover the cost."
  },
  {
   "sec": 7,
-  "start": 538.41,
-  "end": 544.22,
+  "start": 538.24,
+  "end": 544.4,
   "text": "So here's the question every American should be asking: could this happen to a bridge near me?"
  },
  {
   "sec": 7,
-  "start": 544.22,
-  "end": 556.26,
+  "start": 544.4,
+  "end": 556.46,
   "text": "In March 2025, the NTSB identified sixty-eight bridges in nineteen states that were built before the modern standards existed and had never been assessed for the risk of a ship strike."
  },
  {
   "sec": 7,
-  "start": 556.26,
-  "end": 559.56,
+  "start": 556.46,
+  "end": 559.78,
   "text": "The list includes some of the most famous bridges in the country."
  },
  {
   "sec": 7,
-  "start": 559.56,
-  "end": 566.77,
+  "start": 559.78,
+  "end": 564.84,
   "text": "The NTSB was careful to say that this does not mean those bridges are going to collapse."
  },
  {
   "sec": 7,
-  "start": 566.77,
-  "end": 569.01,
+  "start": 564.84,
+  "end": 569.18,
   "text": "It means nobody knows the risk \u2014 because nobody has calculated it."
  },
  {
   "sec": 7,
-  "start": 569.01,
-  "end": 572.08,
+  "start": 569.18,
+  "end": 572.2,
   "text": "The Key Bridge didn't fall because of one mistake."
  },
  {
   "sec": 7,
-  "start": 572.08,
-  "end": 583.93,
+  "start": 572.2,
+  "end": 581.46,
   "text": "It fell because of two problems that waited decades to meet: a loose wire on a ship, and a bridge that was never updated for the ships that came after it."
  },
  {
   "sec": 7,
-  "start": 583.93,
-  "end": 586.11,
+  "start": 581.46,
+  "end": 584.22,
   "text": "Is there a bridge on that list near you?"
  },
  {
   "sec": 7,
-  "start": 586.11,
-  "end": 587.24,
+  "start": 584.22,
+  "end": 586.32,
   "text": "Tell me in the comments."
  },
  {
   "sec": 7,
-  "start": 587.24,
-  "end": 595.67,
+  "start": 586.32,
+  "end": 595.48,
   "text": "And if you want to understand how the systems that keep America running actually work \u2014 and what happens when they fail \u2014 subscribe."
  },
  {
   "sec": 8,
-  "start": 595.67,
-  "end": 602.79,
+  "start": 595.48,
+  "end": 599.36,
   "text": "This video is dedicated to the six men who lost their lives on the Key Bridge."
  },
  {
   "sec": 8,
-  "start": 602.79,
-  "end": 608.32,
+  "start": 599.36,
+  "end": 602.88,
   "text": "They were working overnight to keep the road safe for everyone else."
  },
  {
   "sec": 8,
-  "start": 608.32,
-  "end": 609.11,
+  "start": 602.88,
+  "end": 605.48,
   "text": "Alejandro Hern\u00e1ndez Fuentes."
  },
  {
   "sec": 8,
-  "start": 609.11,
-  "end": 611.72,
+  "start": 605.48,
+  "end": 608.5,
   "text": "Dorlian Ronial Castillo Cabrera."
  },
  {
   "sec": 8,
-  "start": 611.72,
-  "end": 613.35,
+  "start": 608.5,
+  "end": 611.9,
   "text": "Maynor Yasir Suazo Sandoval."
  },
  {
   "sec": 8,
-  "start": 613.35,
-  "end": 615.27,
+  "start": 611.9,
+  "end": 613.52,
   "text": "Miguel Luna."
  },
  {
   "sec": 8,
-  "start": 615.27,
-  "end": 615.99,
+  "start": 613.52,
+  "end": 615.78,
   "text": "Carlos Hern\u00e1ndez."
  },
  {
   "sec": 8,
-  "start": 615.99,
-  "end": 617.3,
+  "start": 615.78,
+  "end": 617.0,
   "text": "Jos\u00e9 Mynor L\u00f3pez."
  }
 ]

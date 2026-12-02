@@ -1,0 +1,1005 @@
+{
+ "audio": "vo/full_voiceover.mp3",
+ "end": 620.0,
+ "output": "output/key_bridge_v1.mp4",
+ "shots": [
+  {
+   "t": 0.0,
+   "kind": "img",
+   "src": "footage/keybridge/Skyline_of_Key_Bridge_collapse_240327-A-SE916-2004_.jpg",
+   "zoom": [
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "t": 3.9,
+   "kind": "gfx",
+   "src": "graphics/t0125.png"
+  },
+  {
+   "t": 8.14,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 0.3
+  },
+  {
+   "t": 9.48,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 15.5
+  },
+  {
+   "t": 11.42,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 9.3
+  },
+  {
+   "t": 14.52,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 6.2
+  },
+  {
+   "t": 17.08,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 25
+  },
+  {
+   "t": 21.48,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 135
+  },
+  {
+   "t": 27.2,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 46.5
+  },
+  {
+   "t": 28.92,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Investigators_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 24
+  },
+  {
+   "t": 31.02,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore4_53615765136_.jpg"
+  },
+  {
+   "t": 33.04,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore1_53616215530_.jpg",
+   "zoom": [
+    1.05,
+    1.18
+   ]
+  },
+  {
+   "t": 35.64,
+   "kind": "gfx",
+   "src": "graphics/wire.png"
+  },
+  {
+   "t": 37.86,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 160
+  },
+  {
+   "t": 40.52,
+   "kind": "img",
+   "src": "footage/keybridge/Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali_NTSB_view.jpg",
+   "zoom": [
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "t": 44.88,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 34
+  },
+  {
+   "t": 47.58,
+   "kind": "gfx",
+   "src": "graphics/title.png"
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Francis_Scott_Key_Bridge.jpg",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "pan": [
+    0.5,
+    0.5,
+    0.6,
+    0.55
+   ],
+   "t": 50.54
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/TUGBOATS_HELP_MOVE_A_CARGO_SHIP_OUT_OF_THE_BALTIMORE_HARBOR_THROUGH_THE_NORTHWEST_BRANCH._MAIN_DOWNTOWN_AREA_I.jpg",
+   "t": 55.54
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/The_Francis_Scott_Key_Bridge_Baltimore_.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "pan": [
+    0.4,
+    0.5,
+    0.6,
+    0.5
+   ],
+   "t": 60.38
+  },
+  {
+   "t": 66.18,
+   "kind": "gfx",
+   "src": "graphics/truss1.png",
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/20190202_Francis_Scott_Key_Bridge_Baltimore_at_sunset.jpg",
+   "zoom": [
+    1.12,
+    1.0
+   ],
+   "t": 77.26
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/The_Francis_Scott_Key_Bridge_Baltimore_.jpg",
+   "zoom": [
+    1.3,
+    1.15
+   ],
+   "pan": [
+    0.75,
+    0.5,
+    0.7,
+    0.5
+   ],
+   "t": 81.98
+  },
+  {
+   "t": 86.28,
+   "kind": "vid",
+   "src": "footage/keybridge/Various_agencies_assist_in_operations_assessing_damage_at_the_Francis_Scott_Key_Bridge_240327-A-SE916-2426_.webm",
+   "ss": 136
+  },
+  {
+   "t": 88.84,
+   "kind": "img",
+   "src": "footage/keybridge/Wreckage_from_Key_Bridge_Collapse_240326-A-SE916-9434_.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ]
+  },
+  {
+   "t": 93.04,
+   "kind": "gfx",
+   "src": "graphics/truss2.png",
+   "zoom": [
+    1.0,
+    1.05
+   ]
+  },
+  {
+   "t": 100.86,
+   "kind": "vid",
+   "src": "footage/keybridge/First_vessel_passes_through_temporary_alternate_channel_240401-G-LB555-1002_.webm",
+   "ss": 3
+  },
+  {
+   "t": 106.3,
+   "kind": "vid",
+   "src": "footage/keybridge/First_vessel_passes_through_temporary_alternate_channel_240401-G-LB555-1002_.webm",
+   "ss": 18
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/20190202_Francis_Scott_Key_Bridge_Baltimore_at_sunset.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "t": 110.5
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/The_Zhen_Hua_24_delivers_four_new_Neo-Panamax_cranes_to_Baltimore_-_210909-G-XD768-004.jpg",
+   "t": 112.94
+  },
+  {
+   "kind": "vid",
+   "src": "footage/supp/timelapse_port_night.mp4",
+   "ss": 13.5,
+   "crop": "crop=1440:1080:240:0",
+   "t": 116.94
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Evergreen_container_ships_5369620658_.jpg",
+   "t": 120.48
+  },
+  {
+   "t": 126.02,
+   "kind": "vid",
+   "src": "footage/keybridge/First_vessel_passes_through_temporary_alternate_channel_240401-G-LB555-1002_.webm",
+   "ss": 70
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Pilot_boat_in_Oslo.jpg",
+   "t": 129.26
+  },
+  {
+   "t": 133.96,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 400
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/3_Tugboats.jpg",
+   "t": 138.6
+  },
+  {
+   "kind": "vid",
+   "src": "footage/supp/timelapse_sea.mp4",
+   "ss": 12.5,
+   "crop": "crop=1440:1080:240:0",
+   "t": 142.58
+  },
+  {
+   "t": 147.9,
+   "kind": "vid",
+   "src": "footage/keybridge/First_vessel_passes_through_temporary_alternate_channel_240401-G-LB555-1002_.webm",
+   "ss": 30
+  },
+  {
+   "t": 152.62,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore1_53616215530_.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "pan": [
+    0.4,
+    0.5,
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "t": 157.98,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 410
+  },
+  {
+   "t": 161.78,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 395
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Engine_Control_Room_3331126962_.jpg",
+   "t": 165.34
+  },
+  {
+   "t": 170.04,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 290
+  },
+  {
+   "t": 174.22,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 335
+  },
+  {
+   "t": 180.1,
+   "kind": "gfx",
+   "src": "graphics/size.png"
+  },
+  {
+   "t": 187.78,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore2_53614893922_.jpg"
+  },
+  {
+   "t": 190.0,
+   "kind": "img",
+   "src": "footage/keybridge/Key_Bridge_Response_Photos_240401-G-TL908-2711_.jpg"
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/The_First_Post-Panamax_Ship_At_Liverpool_2.jpg",
+   "t": 192.48
+  },
+  {
+   "t": 196.98,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 360
+  },
+  {
+   "t": 201.66,
+   "kind": "gfx",
+   "src": "graphics/timeline1.png"
+  },
+  {
+   "t": 207.66,
+   "kind": "gfx",
+   "src": "graphics/t0125.png"
+  },
+  {
+   "t": 212.34,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 280
+  },
+  {
+   "t": 216.66,
+   "kind": "black"
+  },
+  {
+   "t": 218.22,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 250
+  },
+  {
+   "t": 220.3,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 9.5
+  },
+  {
+   "t": 223.5,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 12.5
+  },
+  {
+   "t": 226.7,
+   "kind": "black"
+  },
+  {
+   "t": 229.04,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore3_53615765391_.jpg"
+  },
+  {
+   "t": 231.74,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 415
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/TUGBOAT_PUSHES_A_BARGE_IN_BALTIMORE_HARBOR_-_NARA_-_546938.jpg",
+   "t": 233.98
+  },
+  {
+   "t": 235.72,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 385
+  },
+  {
+   "t": 238.1,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 140
+  },
+  {
+   "t": 241.72,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 40.5
+  },
+  {
+   "t": 245.94,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 43.5
+  },
+  {
+   "t": 249.98,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 22
+  },
+  {
+   "t": 255.9,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 40
+  },
+  {
+   "t": 260.54,
+   "kind": "img",
+   "src": "footage/keybridge/Key_Bridge_Response_Photos_240401-G-TL908-2716_.jpg"
+  },
+  {
+   "t": 262.46,
+   "kind": "img",
+   "src": "footage/keybridge/Key_Bridge_Response_Photos_240401-G-TL908-2707_.jpg",
+   "zoom": [
+    1.1,
+    1.0
+   ]
+  },
+  {
+   "t": 266.4,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 45
+  },
+  {
+   "t": 271.52,
+   "kind": "img",
+   "src": "footage/keybridge/Wreckage_from_Key_Bridge_Collapse_240327-A-SE916-2012_.jpg"
+  },
+  {
+   "t": 273.68,
+   "kind": "gfx",
+   "src": "graphics/t0129.png"
+  },
+  {
+   "t": 278.44,
+   "kind": "img",
+   "src": "footage/keybridge/Various_agencies_assist_in_operations_assessing_damage_at_the_Francis_Scott_Key_Bridge_240327-A-SE916-2008_.jpg",
+   "zoom": [
+    1.15,
+    1.0
+   ]
+  },
+  {
+   "t": 279.88,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 100
+  },
+  {
+   "t": 283.98,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 290
+  },
+  {
+   "t": 287.12,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 52.5
+  },
+  {
+   "t": 289.02,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 24.7
+  },
+  {
+   "t": 290.62,
+   "kind": "black"
+  },
+  {
+   "t": 292.2,
+   "kind": "img",
+   "src": "footage/keybridge/Unified_Command_prioritizes_crew_safety_in_the_face_of_inclement_weather_240327-G-TL908-1002_.jpg"
+  },
+  {
+   "t": 296.66,
+   "kind": "gfx",
+   "src": "graphics/question.png"
+  },
+  {
+   "t": 302.2,
+   "kind": "gfx",
+   "src": "graphics/skyway.png"
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Sunshine_Skyway_Bridge_Disaster_Aerial_View.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "t": 307.78
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Sunshine_Skyway_Bridge_Disaster_Aerial_View.jpg",
+   "zoom": [
+    1.35,
+    1.6
+   ],
+   "pan": [
+    0.62,
+    0.6,
+    0.6,
+    0.62
+   ],
+   "t": 312.18
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Sunshine_Skyway_Bridge_Disaster_Aerial_View.jpg",
+   "zoom": [
+    1.4,
+    1.2
+   ],
+   "pan": [
+    0.25,
+    0.35,
+    0.35,
+    0.4
+   ],
+   "t": 316.7
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/I-275_rest_area_70360-16.jpg",
+   "t": 319.92
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Sunshine_Skyway_Bridge_Disaster_Aerial_View.jpg",
+   "zoom": [
+    1.15,
+    1.0
+   ],
+   "t": 325.56
+  },
+  {
+   "t": 328.86,
+   "kind": "gfx",
+   "src": "graphics/timeline1.png",
+   "zoom": [
+    1.0,
+    1.04
+   ]
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/The_Zhen_Hua_24_delivers_four_new_Neo-Panamax_cranes_to_Baltimore_-_210909-G-XD768-002.jpg",
+   "t": 335.86
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Skyway_West_North_Fishing_Pier_SP-12.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "t": 342.68
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Skyway_West_North_Fishing_Pier_SP-12.jpg",
+   "zoom": [
+    1.3,
+    1.5
+   ],
+   "pan": [
+    0.55,
+    0.45,
+    0.6,
+    0.45
+   ],
+   "t": 348.2
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/I-275_rest_area_70360-11.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "t": 352.5
+  },
+  {
+   "t": 356.46,
+   "kind": "vid",
+   "src": "footage/keybridge/First_vessel_passes_through_temporary_alternate_channel_240401-G-LB555-1002_.webm",
+   "ss": 10
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/USS_Bataan_passes_under_the_Verrazano_Narrows_Bridge_and_into_New_York_City_harbor_during_the_Fleet_Week_Ship_.jpg",
+   "t": 361.1
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Francis_Scott_Key_Bridge.jpg",
+   "zoom": [
+    1.2,
+    1.05
+   ],
+   "t": 365.5
+  },
+  {
+   "t": 369.74,
+   "kind": "img",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_Operations_Continue_in_Baltimore_Maryland_240408-G-MV622-1062_.jpg",
+   "zoom": [
+    1.1,
+    1.0
+   ]
+  },
+  {
+   "t": 371.88,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore6_53616105179_.jpg"
+  },
+  {
+   "t": 377.44,
+   "kind": "gfx",
+   "src": "graphics/risk.png"
+  },
+  {
+   "t": 386.82,
+   "kind": "img",
+   "src": "footage/keybridge/Key_Bridge_debris_removal_continues_240402-A-PA223-1014_.jpg"
+  },
+  {
+   "t": 392.02,
+   "kind": "vid",
+   "src": "footage/keybridge/Unified_Command_continues_Key_Bridge_debris_removal_240330-A-PA223-1001_.webm",
+   "ss": 25
+  },
+  {
+   "t": 393.3,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 23
+  },
+  {
+   "t": 397.3,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 270
+  },
+  {
+   "t": 400.7,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore5_53614893642_.jpg"
+  },
+  {
+   "t": 405.72,
+   "kind": "gfx",
+   "src": "graphics/nov2025.png"
+  },
+  {
+   "t": 409.5,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 330
+  },
+  {
+   "t": 414.1,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 435
+  },
+  {
+   "t": 419.08,
+   "kind": "gfx",
+   "src": "graphics/wire.png",
+   "zoom": [
+    1.0,
+    1.05
+   ]
+  },
+  {
+   "t": 426.52,
+   "kind": "gfx",
+   "src": "graphics/wire.png",
+   "zoom": [
+    1.25,
+    1.5
+   ],
+   "pan": [
+    0.7,
+    0.45,
+    0.72,
+    0.45
+   ]
+  },
+  {
+   "t": 434.12,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 300
+  },
+  {
+   "t": 438.8,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 215
+  },
+  {
+   "t": 444.38,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 285
+  },
+  {
+   "t": 447.74,
+   "kind": "black"
+  },
+  {
+   "t": 449.52,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 6.5
+  },
+  {
+   "t": 452.9,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore2_53614893922_.jpg",
+   "zoom": [
+    1.15,
+    1.25
+   ]
+  },
+  {
+   "t": 457.5,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Hazardous_Material_Investigators_and_Engineers_Aboard_the_Cargo_Ship_Dali.webm",
+   "ss": 360
+  },
+  {
+   "t": 462.02,
+   "kind": "img",
+   "src": "footage/keybridge/NTSB_onboard_Dali_Baltimore1_53616215530_.jpg",
+   "zoom": [
+    1.2,
+    1.05
+   ]
+  },
+  {
+   "t": 466.1,
+   "kind": "gfx",
+   "src": "graphics/wire.png",
+   "zoom": [
+    1.3,
+    1.6
+   ],
+   "pan": [
+    0.7,
+    0.45,
+    0.72,
+    0.45
+   ]
+  },
+  {
+   "t": 470.22,
+   "kind": "img",
+   "src": "footage/keybridge/Key_Bridge_Response_Photos_240401-G-TL908-2713_.jpg",
+   "zoom": [
+    1.12,
+    1.0
+   ]
+  },
+  {
+   "t": 473.46,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_Photos_240401-G-TL908-2303_.webm",
+   "ss": 140
+  },
+  {
+   "t": 477.9,
+   "kind": "vid",
+   "src": "footage/keybridge/Salvage_Operations_commence_for_the_Key_Bridge_response_240330-G-LB555-1001_.webm",
+   "ss": 30
+  },
+  {
+   "t": 481.54,
+   "kind": "gfx",
+   "src": "graphics/salvage.png"
+  },
+  {
+   "t": 486.04,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_debris_removal_continues_240407-A-PA223-1005_.webm",
+   "ss": 6
+  },
+  {
+   "t": 489.32,
+   "kind": "img",
+   "src": "footage/keybridge/Key_Bridge_Response_Photos_240401-G-TL908-2707_.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ]
+  },
+  {
+   "t": 494.5,
+   "kind": "vid",
+   "src": "footage/keybridge/First_vessel_passes_through_temporary_alternate_channel_240401-G-LB555-1002_.webm",
+   "ss": 64
+  },
+  {
+   "t": 499.0,
+   "kind": "vid",
+   "src": "footage/keybridge/Crew_continue_to_remove_debris_and_wreckage_in_wake_of_Francis_Scott_Key_Bridge_collapse_241004-G-SF967-1002_.webm",
+   "ss": 85
+  },
+  {
+   "t": 504.1,
+   "kind": "vid",
+   "src": "footage/keybridge/Salvage_Operations_commence_for_the_Key_Bridge_response_240330-G-LB555-1001_.webm",
+   "ss": 100
+  },
+  {
+   "t": 506.28,
+   "kind": "gfx",
+   "src": "graphics/newbridge.png"
+  },
+  {
+   "t": 515.32,
+   "kind": "img",
+   "src": "footage/keybridge/Salvage_crews_move_a_section_of_Francis_Scott_Key_Bridge_to_Sparrows_Point_240407-G-SF967-7728_.jpg"
+  },
+  {
+   "t": 521.78,
+   "kind": "vid",
+   "src": "footage/keybridge/Crews_remove_containers_on_MV_Dali_240407-A-PA223-1003_.webm",
+   "ss": 6
+  },
+  {
+   "t": 524.06,
+   "kind": "gfx",
+   "src": "graphics/newbridge.png",
+   "zoom": [
+    1.03,
+    1.0
+   ]
+  },
+  {
+   "t": 530.06,
+   "kind": "vid",
+   "src": "footage/keybridge/Crew_continue_to_remove_debris_and_wreckage_in_wake_of_Francis_Scott_Key_Bridge_collpapse_241004-G-SF967-1001_.webm",
+   "ss": 30
+  },
+  {
+   "t": 535.36,
+   "kind": "img",
+   "src": "footage/keybridge/Portions_of_Key_Bridge_removed_by_salvage_operations_personnel_240330-A-PA223-1011_.jpg"
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Aerial_view_of_Golden_Gate_Bridge_from_southwest_dllu.jpg",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "t": 538.24
+  },
+  {
+   "t": 544.4,
+   "kind": "gfx",
+   "src": "graphics/bridges68.png"
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/USS_Bataan_passes_under_the_Verrazano_Narrows_Bridge_and_into_New_York_City_harbor_during_the_Fleet_Week_Ship_.jpg",
+   "zoom": [
+    1.2,
+    1.0
+   ],
+   "t": 556.46
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Above_Golden_Gate_Bridge_Unsplash_.jpg",
+   "t": 559.78
+  },
+  {
+   "t": 564.84,
+   "kind": "gfx",
+   "src": "graphics/bridges68.png",
+   "zoom": [
+    1.04,
+    1.0
+   ]
+  },
+  {
+   "t": 569.18,
+   "kind": "vid",
+   "src": "footage/keybridge/NTSB_B-Roll_-_Aerial_Imagery_of_Francis_Scott_Key_Bridge_and_Cargo_Ship_Dali.webm",
+   "ss": 410
+  },
+  {
+   "t": 572.2,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_2024_240326-G-KH296-2189_.webm",
+   "ss": 21.6
+  },
+  {
+   "t": 577.0,
+   "kind": "vid",
+   "src": "footage/keybridge/Key_Bridge_Response_Photos_240401-G-TL908-2303_.webm",
+   "ss": 120
+  },
+  {
+   "kind": "img",
+   "src": "footage/supp/Aerial_view_of_Golden_Gate_Bridge_from_southwest_dllu.jpg",
+   "zoom": [
+    1.3,
+    1.1
+   ],
+   "pan": [
+    0.6,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "t": 581.46
+  },
+  {
+   "t": 586.32,
+   "kind": "gfx",
+   "src": "graphics/end.png"
+  },
+  {
+   "t": 595.48,
+   "kind": "gfx",
+   "src": "graphics/mem0.png"
+  },
+  {
+   "t": 602.88,
+   "kind": "gfx",
+   "src": "graphics/mem1.png"
+  },
+  {
+   "t": 605.48,
+   "kind": "gfx",
+   "src": "graphics/mem2.png"
+  },
+  {
+   "t": 608.5,
+   "kind": "gfx",
+   "src": "graphics/mem3.png"
+  },
+  {
+   "t": 611.9,
+   "kind": "gfx",
+   "src": "graphics/mem4.png"
+  },
+  {
+   "t": 613.52,
+   "kind": "gfx",
+   "src": "graphics/mem5.png"
+  },
+  {
+   "t": 615.78,
+   "kind": "gfx",
+   "src": "graphics/mem6.png"
+  }
+ ]
+}
