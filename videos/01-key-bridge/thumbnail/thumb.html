@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:Inter,sans-serif}
+.bg{position:absolute;inset:0;background:url(bg.jpg) center/cover;filter:contrast(1.25) saturate(1.1) brightness(.85)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.85) 100%),linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 40%)}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 180px rgba(0,0,0,.8)}
+.ring{position:absolute;border:12px solid #ff2d2d;border-radius:50%;box-shadow:0 0 30px rgba(255,45,45,.8),inset 0 0 20px rgba(255,45,45,.5)}
+.txt{position:absolute;right:42px;top:120px;text-align:right;line-height:.92;font-weight:900;letter-spacing:-3px;text-transform:uppercase}
+.l1{font-size:118px;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.9)}
+.l2{font-size:190px;color:#ff2d2d;text-shadow:0 6px 30px rgba(0,0,0,.95)}
+.sub{margin-top:18px;font-size:44px;font-weight:800;letter-spacing:0;color:#ffd23f;text-shadow:0 4px 16px #000}
+.arrow{position:absolute}
+</style></head><body>
+<div class="bg"></div><div class="shade"></div><div class="vig"></div>
+<div class="ring" id="ring"></div>
+<div class="txt"><div class="l1">ONE LOOSE</div><div class="l2">WIRE.</div><div class="sub" id="sub"></div></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'a';
+const r=document.getElementById('ring');
+// bow of Dali ~ (1100,700) in 1920x1012 source -> cover scale 720/1012=0.7115, x offset (1366-1280)/2=43
+const s=720/1012, ox=43, cx=1080*s-ox, cy=690*s;
+const R=v==='a'?120:105; Object.assign(r.style,{left:(cx-R)+'px',top:(cy-R)+'px',width:2*R+'px',height:2*R+'px'});
+document.getElementById('sub').textContent = v==='a' ? '' : 'TOOK DOWN THIS BRIDGE';
+</script></body></html>

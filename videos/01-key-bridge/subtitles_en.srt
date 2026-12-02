@@ -1,0 +1,893 @@
+1
+00:00:00,080 --> 00:00:03,610
+At 1:25 in the morning,
+on March 26th, 2024,
+
+2
+00:00:04,059 --> 00:00:07,370
+the lights went out on a ship almost
+as long as the Eiffel Tower is tall.
+
+3
+00:00:08,140 --> 00:00:09,250
+The engines stopped.
+
+4
+00:00:09,480 --> 00:00:10,710
+The steering stopped.
+
+5
+00:00:11,420 --> 00:00:15,460
+But the ship kept moving — straight toward
+one of the most important bridges on the
+
+6
+00:00:15,480 --> 00:00:16,480
+East Coast.
+
+7
+00:00:17,080 --> 00:00:20,480
+About four minutes later, the
+Francis Scott Key Bridge —
+
+8
+00:00:20,500 --> 00:00:25,260
+a steel giant that had stood over
+Baltimore's harbor for forty-seven years —
+
+9
+00:00:25,280 --> 00:00:26,280
+was in the river.
+
+10
+00:00:27,200 --> 00:00:28,200
+Six men died.
+
+11
+00:00:28,920 --> 00:00:32,330
+Federal investigators would spend the
+next twenty months finding out why.
+
+12
+00:00:33,040 --> 00:00:35,370
+And the answer they found
+was almost unbelievable:
+
+13
+00:00:35,920 --> 00:00:37,270
+a single loose wire.
+
+14
+00:00:37,860 --> 00:00:40,030
+But that wire is only half the story.
+
+15
+00:00:40,520 --> 00:00:44,170
+Because this bridge was built for a
+world where ships like this didn't exist.
+
+16
+00:00:44,880 --> 00:00:46,700
+And according to those same investigators,
+
+17
+00:00:46,720 --> 00:00:47,850
+it's not the only one.
+
+18
+00:00:48,100 --> 00:00:50,250
+The Key Bridge opened in 1977.
+
+19
+00:00:50,540 --> 00:00:54,550
+It carried Interstate 695 across
+the mouth of the Patapsco River,
+
+20
+00:00:54,860 --> 00:00:59,020
+the gateway to the Port of Baltimore —
+tens of thousands of cars and trucks every
+
+21
+00:00:59,040 --> 00:01:00,040
+single day.
+
+22
+00:01:00,380 --> 00:01:03,090
+From a distance it looked
+like one long ribbon of steel.
+
+23
+00:01:03,660 --> 00:01:05,690
+And in a way, that's exactly what it was.
+
+24
+00:01:06,180 --> 00:01:08,470
+The center of the bridge
+was a continuous truss.
+
+25
+00:01:09,000 --> 00:01:12,170
+Instead of building separate spans
+that each sit on their own supports,
+
+26
+00:01:12,640 --> 00:01:16,950
+engineers connected the steel into one
+structure running across several piers.
+
+27
+00:01:17,260 --> 00:01:18,630
+It's an elegant design.
+
+28
+00:01:19,280 --> 00:01:21,490
+The load is shared, so
+you need less steel,
+
+29
+00:01:21,960 --> 00:01:25,590
+and you can stretch the main span — twelve
+hundred feet over the shipping channel.
+
+30
+00:01:26,280 --> 00:01:28,290
+But a continuous truss has a trade-off.
+
+31
+00:01:28,840 --> 00:01:32,350
+Because everything is connected,
+everything depends on everything else.
+
+32
+00:01:33,040 --> 00:01:36,570
+Lose one of the main supports,
+and the load has nowhere to go.
+
+33
+00:01:37,460 --> 00:01:40,130
+Engineers call this a lack of redundancy.
+
+34
+00:01:40,860 --> 00:01:43,710
+Two massive piers held
+up that center span,
+
+35
+00:01:44,100 --> 00:01:45,530
+one on each side of the channel.
+
+36
+00:01:46,300 --> 00:01:49,630
+Every ship heading to or from
+Baltimore passed between them.
+
+37
+00:01:50,500 --> 00:01:52,670
+For forty-seven years, that was fine.
+
+38
+00:01:52,940 --> 00:01:56,060
+The Port of Baltimore is one of
+the busiest on the East Coast —
+
+39
+00:01:56,080 --> 00:01:59,790
+and one of the top ports in
+America for cars and light trucks.
+
+40
+00:02:00,480 --> 00:02:04,780
+Ships carrying everything from SUVs to
+sugar move through that channel day and
+
+41
+00:02:04,800 --> 00:02:05,800
+night.
+
+42
+00:02:06,020 --> 00:02:08,710
+Getting a giant ship out
+of port is a team sport.
+
+43
+00:02:09,259 --> 00:02:13,880
+By law, foreign vessels in the Chesapeake
+Bay take on local harbor pilots —
+
+44
+00:02:13,900 --> 00:02:16,830
+experts who know every
+turn, every shallow,
+
+45
+00:02:17,100 --> 00:02:18,100
+every current.
+
+46
+00:02:18,600 --> 00:02:21,970
+Tugboats push the ship away from the
+dock and guide it into the channel.
+
+47
+00:02:22,580 --> 00:02:25,590
+Then, once the ship is lined up
+and moving under its own power,
+
+48
+00:02:26,020 --> 00:02:27,150
+the tugs let go.
+
+49
+00:02:27,900 --> 00:02:28,900
+That's normal.
+
+50
+00:02:29,380 --> 00:02:31,650
+It happens thousands of times a year.
+
+51
+00:02:32,620 --> 00:02:35,670
+From that point on, the
+ship depends on one thing:
+
+52
+00:02:36,340 --> 00:02:37,340
+electricity.
+
+53
+00:02:37,980 --> 00:02:41,630
+Electricity runs the engine
+controls, the steering pumps,
+
+54
+00:02:41,960 --> 00:02:44,550
+the navigation systems, the lights.
+
+55
+00:02:45,340 --> 00:02:49,350
+A modern cargo ship is basically
+a floating power plant.
+
+56
+00:02:50,040 --> 00:02:53,310
+If the power goes, almost
+everything goes with it.
+
+57
+00:02:54,220 --> 00:02:58,100
+The ship that left the Seagirt Marine
+Terminal that night was the Dali.
+
+58
+00:02:58,120 --> 00:03:02,850
+Nine hundred eighty-four feet
+long, flying the flag of Singapore,
+
+59
+00:03:03,300 --> 00:03:07,050
+loaded with thousands of
+containers and bound for Sri Lanka.
+
+60
+00:03:07,780 --> 00:03:09,470
+Two Maryland pilots were on the bridge.
+
+61
+00:03:10,000 --> 00:03:11,570
+And here's the detail that matters.
+
+62
+00:03:12,480 --> 00:03:16,400
+The Dali belongs to a class
+of ships called Neopanamax —
+
+63
+00:03:16,420 --> 00:03:20,890
+named after the expanded Panama
+Canal locks that opened in 2016.
+
+64
+00:03:21,660 --> 00:03:25,710
+When the Key Bridge was designed,
+ships like the Dali weren't just rare.
+
+65
+00:03:26,300 --> 00:03:27,430
+They didn't exist.
+
+66
+00:03:27,660 --> 00:03:31,850
+At 1:25 a.m., the Dali was a little
+over half a mile from the bridge.
+
+67
+00:03:32,340 --> 00:03:36,110
+Then, without warning, two of its
+main electrical breakers tripped open.
+
+68
+00:03:36,660 --> 00:03:37,670
+The ship went dark.
+
+69
+00:03:38,220 --> 00:03:39,910
+The crew managed to bring the power back.
+
+70
+00:03:40,300 --> 00:03:44,120
+But the main engine had shut down — and
+the ship was still gliding forward with the
+
+71
+00:03:44,140 --> 00:03:46,070
+momentum of a fully loaded giant.
+
+72
+00:03:46,700 --> 00:03:48,150
+Then, a second blackout hit.
+
+73
+00:03:49,040 --> 00:03:51,030
+On the bridge, the pilots
+did everything they could.
+
+74
+00:03:51,740 --> 00:03:53,530
+They ordered the rudder hard to port.
+
+75
+00:03:53,980 --> 00:03:55,170
+They called for tugboats.
+
+76
+00:03:55,720 --> 00:03:57,330
+They ordered the anchor dropped.
+
+77
+00:03:58,100 --> 00:04:01,050
+None of it could stop that much
+mass in that little distance.
+
+78
+00:04:01,720 --> 00:04:05,330
+The pilots radioed for help, and the
+warning was passed to the police.
+
+79
+00:04:05,940 --> 00:04:09,430
+And that call set off the most
+important ninety seconds of the night.
+
+80
+00:04:09,980 --> 00:04:14,020
+Police officers with the Maryland Transportation
+Authority were already stationed at
+
+81
+00:04:14,040 --> 00:04:15,230
+both ends of the bridge.
+
+82
+00:04:15,900 --> 00:04:18,860
+When the dispatcher relayed the
+warning, they stopped traffic —
+
+83
+00:04:18,880 --> 00:04:19,910
+immediately.
+
+84
+00:04:20,540 --> 00:04:21,729
+No more cars got on.
+
+85
+00:04:22,460 --> 00:04:25,730
+State officials later credited that
+quick action with saving lives.
+
+86
+00:04:26,400 --> 00:04:29,610
+But on the center span, a road
+crew was working through the night,
+
+87
+00:04:29,920 --> 00:04:30,920
+filling potholes.
+
+88
+00:04:31,520 --> 00:04:32,990
+There wasn't time to get them off.
+
+89
+00:04:33,680 --> 00:04:38,070
+At about 1:29 a.m., the Dali struck
+one of the bridge's main piers.
+
+90
+00:04:38,440 --> 00:04:39,440
+The pier gave way.
+
+91
+00:04:39,880 --> 00:04:42,430
+And because the truss was
+one connected structure,
+
+92
+00:04:42,760 --> 00:04:46,450
+the main spans followed it into
+the river in a matter of seconds.
+
+93
+00:04:47,120 --> 00:04:48,550
+Eight people were on the bridge.
+
+94
+00:04:49,020 --> 00:04:50,020
+Two survived.
+
+95
+00:04:50,620 --> 00:04:51,930
+Six did not.
+
+96
+00:04:52,200 --> 00:04:53,510
+Ships lose power.
+
+97
+00:04:54,280 --> 00:04:55,890
+It's rare, but it happens.
+
+98
+00:04:56,660 --> 00:04:58,450
+So the real engineering question is this:
+
+99
+00:04:59,120 --> 00:05:01,550
+why could one ship bring
+down an entire bridge?
+
+100
+00:05:02,200 --> 00:05:04,650
+To answer that, we have
+to go back to Florida,
+
+101
+00:05:05,160 --> 00:05:07,050
+to May 9th, 1980.
+
+102
+00:05:07,780 --> 00:05:10,030
+In a sudden storm with
+near-zero visibility,
+
+103
+00:05:10,480 --> 00:05:15,160
+a freighter called the Summit Venture
+slammed into the Sunshine Skyway Bridge over
+
+104
+00:05:15,180 --> 00:05:16,180
+Tampa Bay.
+
+105
+00:05:16,700 --> 00:05:19,230
+More than twelve hundred feet of
+the bridge fell into the water.
+
+106
+00:05:19,920 --> 00:05:24,770
+Thirty-five people died — many of them on
+a Greyhound bus that drove off the edge.
+
+107
+00:05:25,560 --> 00:05:28,110
+That disaster shocked American engineers.
+
+108
+00:05:28,860 --> 00:05:31,890
+Federal agencies studied
+ship collisions for years,
+
+109
+00:05:32,560 --> 00:05:36,290
+and in 1991, the national
+bridge standards body,
+
+110
+00:05:36,520 --> 00:05:41,910
+AASHTO, published the first guide for
+designing bridges to survive vessel impacts.
+
+111
+00:05:42,680 --> 00:05:45,980
+New bridges would have to
+calculate the risk of being hit —
+
+112
+00:05:46,000 --> 00:05:47,550
+and be protected against it.
+
+113
+00:05:48,200 --> 00:05:54,590
+The new Sunshine Skyway, rebuilt with
+massive protective barriers around its piers,
+
+114
+00:05:54,980 --> 00:05:55,980
+became the model.
+
+115
+00:05:56,460 --> 00:05:57,630
+But there was a gap.
+
+116
+00:05:58,200 --> 00:06:00,330
+The new rules applied to new bridges.
+
+117
+00:06:01,100 --> 00:06:03,940
+Thousands of older bridges
+— like the Key Bridge,
+
+118
+00:06:03,960 --> 00:06:08,930
+finished in 1977 — were never required
+to go back and run the numbers.
+
+119
+00:06:09,740 --> 00:06:11,010
+So nobody did.
+
+120
+00:06:11,880 --> 00:06:16,670
+After the collapse, the NTSB ran
+those numbers for the Key Bridge.
+
+121
+00:06:17,440 --> 00:06:18,440
+The result?
+
+122
+00:06:18,920 --> 00:06:23,620
+Its risk of collapse from a ship strike
+was almost thirty times higher than the
+
+123
+00:06:23,640 --> 00:06:26,050
+acceptable threshold
+for a critical bridge.
+
+124
+00:06:26,820 --> 00:06:31,430
+The protection around its piers had been
+designed for the ships of the 1970s.
+
+125
+00:06:32,020 --> 00:06:33,280
+Not for the Dali.
+
+126
+00:06:33,300 --> 00:06:36,530
+Meanwhile, investigators were
+digging into the ship itself.
+
+127
+00:06:37,300 --> 00:06:39,950
+Why did a nine-year-old
+vessel suddenly go dark?
+
+128
+00:06:40,700 --> 00:06:44,420
+It took the National Transportation
+Safety Board twenty months to answer that
+
+129
+00:06:44,440 --> 00:06:45,440
+question.
+
+130
+00:06:45,720 --> 00:06:48,750
+On November 18th, 2025, they did.
+
+131
+00:06:49,500 --> 00:06:51,650
+Deep inside the Dali's electrical system,
+
+132
+00:06:52,240 --> 00:06:55,440
+thousands of wires connect
+to terminal blocks —
+
+133
+00:06:55,460 --> 00:06:58,310
+rows of small clamps that
+hold each wire in place.
+
+134
+00:06:59,080 --> 00:07:03,290
+Every wire carries a label band,
+a little sleeve with a printed ID,
+
+135
+00:07:04,100 --> 00:07:05,630
+so technicians know what's what.
+
+136
+00:07:06,520 --> 00:07:10,760
+On one critical signal wire, that label
+band had been installed in a way that
+
+137
+00:07:10,780 --> 00:07:13,450
+stopped the wire from going
+all the way into its terminal.
+
+138
+00:07:14,120 --> 00:07:15,230
+It looked connected.
+
+139
+00:07:15,900 --> 00:07:17,930
+It was connected — just barely.
+
+140
+00:07:18,800 --> 00:07:21,870
+Over time, with the constant
+vibration of a working ship,
+
+141
+00:07:22,380 --> 00:07:23,670
+the wire worked loose.
+
+142
+00:07:24,380 --> 00:07:27,250
+On the night of March 26th,
+the connection failed.
+
+143
+00:07:27,740 --> 00:07:28,750
+The breakers opened.
+
+144
+00:07:29,520 --> 00:07:32,150
+And the ship lost power at
+the worst possible moment.
+
+145
+00:07:32,900 --> 00:07:37,340
+The NTSB also noted that this kind of
+loose connection can often be spotted with
+
+146
+00:07:37,360 --> 00:07:41,170
+thermal imaging — cameras that show
+hot spots in electrical equipment.
+
+147
+00:07:42,020 --> 00:07:45,410
+But that kind of scan wasn't part
+of the Dali's routine maintenance.
+
+148
+00:07:46,100 --> 00:07:47,100
+A wire label.
+
+149
+00:07:47,580 --> 00:07:49,750
+A connection that was a
+few millimeters short.
+
+150
+00:07:50,220 --> 00:07:53,230
+And a bridge that had no margin
+left when something went wrong.
+
+151
+00:07:53,460 --> 00:07:57,290
+The collapse closed the main shipping
+channel into one of America's busiest ports.
+
+152
+00:07:57,900 --> 00:08:00,540
+What followed was one of the
+largest salvage operations in U.S.
+
+153
+00:08:00,560 --> 00:08:01,520
+history.
+
+154
+00:08:01,540 --> 00:08:03,910
+Led by the Coast Guard and
+the Army Corps of Engineers,
+
+155
+00:08:04,320 --> 00:08:08,080
+crews cut apart and lifted out about fifty
+thousand tons of steel and concrete from
+
+156
+00:08:08,100 --> 00:08:09,100
+the river.
+
+157
+00:08:09,320 --> 00:08:11,509
+The Dali, pinned under part of the bridge,
+
+158
+00:08:11,840 --> 00:08:13,770
+was finally refloated on May 20th.
+
+159
+00:08:14,500 --> 00:08:18,360
+On June 10th, 2024 — eleven
+weeks after the collapse —
+
+160
+00:08:18,380 --> 00:08:20,360
+the Fort McHenry channel
+was fully restored:
+
+161
+00:08:20,380 --> 00:08:23,370
+seven hundred feet wide, fifty feet deep.
+
+162
+00:08:24,100 --> 00:08:25,730
+The new bridge will be very different.
+
+163
+00:08:26,280 --> 00:08:30,720
+The main span will be longer — about
+sixteen hundred sixty-five feet —
+
+164
+00:08:30,740 --> 00:08:32,790
+so the piers sit farther from the channel.
+
+165
+00:08:33,560 --> 00:08:34,890
+The piers will be taller.
+
+166
+00:08:35,320 --> 00:08:37,730
+And they'll be surrounded
+by protective barriers that,
+
+167
+00:08:38,060 --> 00:08:41,030
+according to the state, are
+larger than a football field.
+
+168
+00:08:41,780 --> 00:08:43,010
+All of that has a price.
+
+169
+00:08:44,060 --> 00:08:50,630
+In November 2025, Maryland raised
+its estimate to between 4.3 and 5.2
+
+170
+00:08:50,720 --> 00:08:54,510
+billion dollars, with the
+opening pushed back to late 2030.
+
+171
+00:08:55,360 --> 00:08:57,970
+Congress has committed federal
+money to cover the cost.
+
+172
+00:08:58,240 --> 00:09:01,070
+So here's the question every
+American should be asking:
+
+173
+00:09:01,920 --> 00:09:03,630
+could this happen to a bridge near me?
+
+174
+00:09:04,400 --> 00:09:10,900
+In March 2025, the NTSB identified sixty-eight
+bridges in nineteen states that were
+
+175
+00:09:10,920 --> 00:09:14,840
+built before the modern standards existed
+and had never been assessed for the risk
+
+176
+00:09:14,860 --> 00:09:15,860
+of a ship strike.
+
+177
+00:09:16,460 --> 00:09:19,030
+The list includes some of the most
+famous bridges in the country.
+
+178
+00:09:19,780 --> 00:09:23,400
+The NTSB was careful to say that this
+does not mean those bridges are going to
+
+179
+00:09:23,420 --> 00:09:24,420
+collapse.
+
+180
+00:09:24,840 --> 00:09:28,570
+It means nobody knows the risk —
+because nobody has calculated it.
+
+181
+00:09:29,180 --> 00:09:31,630
+The Key Bridge didn't fall
+because of one mistake.
+
+182
+00:09:32,200 --> 00:09:35,230
+It fell because of two problems
+that waited decades to meet:
+
+183
+00:09:35,740 --> 00:09:40,120
+a loose wire on a ship, and a bridge that
+was never updated for the ships that came
+
+184
+00:09:40,140 --> 00:09:41,140
+after it.
+
+185
+00:09:41,460 --> 00:09:43,290
+Is there a bridge on that list near you?
+
+186
+00:09:44,220 --> 00:09:45,510
+Tell me in the comments.
+
+187
+00:09:46,320 --> 00:09:50,800
+And if you want to understand how the
+systems that keep America running actually
+
+188
+00:09:50,820 --> 00:09:55,190
+work — and what happens
+when they fail — subscribe.
+
+189
+00:09:55,480 --> 00:09:58,890
+This video is dedicated to the six men
+who lost their lives on the Key Bridge.
+
+190
+00:09:59,360 --> 00:10:02,270
+They were working overnight to keep
+the road safe for everyone else.
+
+191
+00:10:02,880 --> 00:10:04,790
+Alejandro Hernández Fuentes.
+
+192
+00:10:05,480 --> 00:10:07,750
+Dorlian Ronial Castillo Cabrera.
+
+193
+00:10:08,500 --> 00:10:11,170
+Maynor Yasir Suazo Sandoval.
+
+194
+00:10:11,900 --> 00:10:12,900
+Miguel Luna.
+
+195
+00:10:13,520 --> 00:10:15,760
+Carlos Hernández.
+
+196
+00:10:15,780 --> 00:10:16,780
+José Mynor López.
