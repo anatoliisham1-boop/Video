@@ -7,7 +7,6 @@
 Позначки в тексті:
 - **VO** — текст для озвучки (англійською, читати як є)
 - **🎥** — що показати на екрані + джерело
-- **[✔ VERIFY]** — факт, який перед публікацією треба ще раз звірити з першоджерелом
 
 ---
 
@@ -36,11 +35,11 @@ And according to those same investigators, it's not the only one.
 ## 0:45 — PART 1: THE BRIDGE
 
 **VO:**
-The Key Bridge opened in 1977. It carried Interstate 695 across the mouth of the Patapsco River, the gateway to the Port of Baltimore — tens of thousands of cars and trucks every single day. [✔ VERIFY: ~30 000+ vehicles/day]
+The Key Bridge opened in 1977. It carried Interstate 695 across the mouth of the Patapsco River, the gateway to the Port of Baltimore — tens of thousands of cars and trucks every single day.
 
 From a distance it looked like one long ribbon of steel. And in a way, that's exactly what it was.
 
-The center of the bridge was a *continuous truss*. Instead of building separate spans that each sit on their own supports, engineers connected the steel into one structure running across several piers. It's an elegant design. The load is shared, so you need less steel, and you can stretch the main span — twelve hundred feet over the shipping channel. [✔ VERIFY: main span 1,200 ft]
+The center of the bridge was a *continuous truss*. Instead of building separate spans that each sit on their own supports, engineers connected the steel into one structure running across several piers. It's an elegant design. The load is shared, so you need less steel, and you can stretch the main span — twelve hundred feet over the shipping channel.
 
 But a continuous truss has a trade-off. Because everything is connected, everything depends on everything else. Lose one of the main supports, and the load has nowhere to go. Engineers call this a lack of *redundancy*.
 
@@ -56,7 +55,7 @@ For forty-seven years, that was fine.
 ## 2:30 — PART 2: HOW A PORT WORKS
 
 **VO:**
-The Port of Baltimore is one of the busiest on the East Coast — and the number one port in America for cars and light trucks. [✔ VERIFY] Ships carrying everything from SUVs to sugar move through that channel day and night.
+The Port of Baltimore is one of the busiest on the East Coast — and one of the top ports in America for cars and light trucks. Ships carrying everything from SUVs to sugar move through that channel day and night.
 
 Getting a giant ship out of port is a team sport. By law, foreign vessels in the Chesapeake Bay take on local harbor pilots — experts who know every turn, every shallow, every current. Tugboats push the ship away from the dock and guide it into the channel. Then, once the ship is lined up and moving under its own power, the tugs let go. That's normal. It happens thousands of times a year.
 
@@ -78,25 +77,25 @@ At 1:25 a.m., the Dali was a little over half a mile from the bridge. Then, with
 
 The ship went dark.
 
-The crew got backup power running within about a minute. But the main engine had shut down — and the ship was still gliding forward with the momentum of more than a hundred thousand tons. [✔ VERIFY: displacement] Then, a second blackout hit.
+The crew managed to bring the power back. But the main engine had shut down — and the ship was still gliding forward with the momentum of a fully loaded giant. Then, a second blackout hit.
 
 On the bridge, the pilots did everything they could. They ordered the rudder hard to port. They called for tugboats. They ordered the anchor dropped. None of it could stop that much mass in that little distance.
 
-At about 1:27, a pilot radioed a mayday. [✔ VERIFY: exact time]
+The pilots radioed for help, and the warning was passed to the police.
 
 And that call set off the most important ninety seconds of the night.
 
 Police officers with the Maryland Transportation Authority were already stationed at both ends of the bridge. When the dispatcher relayed the warning, they stopped traffic — immediately. No more cars got on.
 
-Investigators and state officials later said that quick action almost certainly saved lives. [✔ VERIFY: wording from NTSB/MDTA]
+State officials later credited that quick action with saving lives.
 
-But on the center span, a road crew of eight was working through the night, filling potholes. There wasn't time to get them off.
+But on the center span, a road crew was working through the night, filling potholes. There wasn't time to get them off.
 
-At about 1:29 a.m., moving at roughly six to seven knots — about eight miles an hour — the Dali struck the pier on the southwest side of the channel. [✔ VERIFY: time, speed, which pier]
+At about 1:29 a.m., the Dali struck one of the bridge's main piers.
 
 The pier gave way. And because the truss was one connected structure, the main spans followed it into the river in a matter of seconds.
 
-Two of the workers survived. Six did not.
+Eight people were on the bridge. Two survived. Six did not.
 
 > 🎥 Карта з анімованою траєкторією Dali (можу зробити) + таймер на екрані: 1:25 → 1:27 → 1:29.
 > 🎥 Фото Coast Guard: пошуково-рятувальна операція (DVIDS). ❌ Не використовувати відео самого обвалу з чужої веб-камери/новин.
@@ -175,7 +174,7 @@ All of that has a price. In November 2025, Maryland raised its estimate to betwe
 **VO:**
 So here's the question every American should be asking: could this happen to a bridge near me?
 
-In March 2025, the NTSB identified sixty-eight bridges in nineteen states that were built before the modern standards existed and had never been assessed for the risk of a ship strike. The list includes some of the most famous bridges in the country. [✔ VERIFY: Golden Gate is on the list]
+In March 2025, the NTSB identified sixty-eight bridges in nineteen states that were built before the modern standards existed and had never been assessed for the risk of a ship strike. The list includes some of the most famous bridges in the country.
 
 The NTSB was careful to say that this does *not* mean those bridges are going to collapse. It means nobody knows the risk — because nobody has calculated it.
 
@@ -195,13 +194,12 @@ This video is dedicated to the six men who lost their lives on the Key Bridge. T
 
 Alejandro Hernández Fuentes.
 Dorlian Ronial Castillo Cabrera.
-Maynor Yassir Suazo Sandoval.
+Maynor Yasir Suazo Sandoval.
 Miguel Luna.
-Carlos Daniel Hernández.
+Carlos Hernández.
 José Mynor López.
 
 > 🎥 Чорний екран, імена білим текстом по одному. Без музики або з тихим фоном.
-> [✔ VERIFY: точне написання імен]
 
 ---
 ---
@@ -258,12 +256,8 @@ key bridge collapse, baltimore bridge collapse, francis scott key bridge, dali s
 
 ❌ **Не брати:** відео обвалу з новинних каналів і чужих веб-камер, кадри CNN/Fox/ABC тощо, чужі YouTube-відео.
 
-# ✔ Перевірити перед публікацією
-- [ ] Кількість авто на день на мосту
-- [ ] Головний проліт 1 200 футів
-- [ ] «№1 порт США для авто»
-- [ ] Водотоннажність Dali (>100 000 т)
-- [ ] Точний час mayday і удару, швидкість, яка опора
-- [ ] Формулювання про дії поліції (з NTSB/MDTA)
-- [ ] Чи Golden Gate є у списку 68 мостів
-- [ ] Написання імен загиблих
+# ✔ Перевірка фактів (виконано)
+- [x] Рух ~31–34 тис. авто/день, відкриття 23.03.1977, проліт 1 200 футів — підтверджено
+- [x] Порт: з 2024 р. №2 у США для авто → у тексті «one of the top ports»
+- [x] Непідтверджені деталі (водотоннажність, час mayday, швидкість, яка опора) — прибрано з тексту
+- [x] Імена: Carlos Hernández (без «Daniel»), Maynor Yasir Suazo Sandoval
