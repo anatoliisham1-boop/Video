@@ -1,0 +1,73 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Inter,78,&H00F2F2F2,&H00F2F2F2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.76,C,,0,0,0,,{\pos(540,1420)}SHIPS LOSE POWER.
+Dialogue: 0,0:00:02.08,0:00:02.90,C,,0,0,0,,{\pos(540,1420)}IT'S RARE,
+Dialogue: 0,0:00:02.90,0:00:04.14,C,,0,0,0,,{\pos(540,1420)}BUT IT HAPPENS.
+Dialogue: 0,0:00:04.46,0:00:04.96,C,,0,0,0,,{\pos(540,1420)}SO THE REAL
+Dialogue: 0,0:00:04.96,0:00:05.74,C,,0,0,0,,{\pos(540,1420)}ENGINEERING QUESTION
+Dialogue: 0,0:00:05.74,0:00:06.70,C,,0,0,0,,{\pos(540,1420)}IS THIS:
+Dialogue: 0,0:00:06.92,0:00:07.60,C,,0,0,0,,{\pos(540,1420)}WHY COULD ONE
+Dialogue: 0,0:00:07.60,0:00:08.32,C,,0,0,0,,{\pos(540,1420)}SHIP BRING DOWN
+Dialogue: 0,0:00:08.32,0:00:09.80,C,,0,0,0,,{\pos(540,1420)}AN ENTIRE BRIDGE?
+Dialogue: 0,0:00:10.00,0:00:10.92,C,,0,0,0,,{\pos(540,1420)}FEDERAL AGENCIES
+Dialogue: 0,0:00:10.92,0:00:12.30,C,,0,0,0,,{\pos(540,1420)}STUDIED SHIP COLLISIONS
+Dialogue: 0,0:00:12.30,0:00:13.48,C,,0,0,0,,{\pos(540,1420)}FOR YEARS,
+Dialogue: 0,0:00:13.70,0:00:15.46,C,,0,0,0,,{\pos(540,1420)}AND IN {\c&H2F30E5&}1991{\c&HF2F2F2&},
+Dialogue: 0,0:00:15.46,0:00:16.40,C,,0,0,0,,{\pos(540,1420)}THE NATIONAL BRIDGE
+Dialogue: 0,0:00:16.40,0:00:17.66,C,,0,0,0,,{\pos(540,1420)}STANDARDS BODY,
+Dialogue: 0,0:00:17.66,0:00:18.88,C,,0,0,0,,{\pos(540,1420)}AASHTO,
+Dialogue: 0,0:00:19.00,0:00:19.92,C,,0,0,0,,{\pos(540,1420)}PUBLISHED THE FIRST
+Dialogue: 0,0:00:19.92,0:00:20.90,C,,0,0,0,,{\pos(540,1420)}GUIDE FOR DESIGNING
+Dialogue: 0,0:00:20.90,0:00:22.04,C,,0,0,0,,{\pos(540,1420)}BRIDGES TO SURVIVE
+Dialogue: 0,0:00:22.04,0:00:23.50,C,,0,0,0,,{\pos(540,1420)}VESSEL IMPACTS.
+Dialogue: 0,0:00:23.82,0:00:24.54,C,,0,0,0,,{\pos(540,1420)}NEW BRIDGES WOULD
+Dialogue: 0,0:00:24.54,0:00:25.42,C,,0,0,0,,{\pos(540,1420)}HAVE TO CALCULATE
+Dialogue: 0,0:00:25.42,0:00:26.00,C,,0,0,0,,{\pos(540,1420)}THE RISK OF
+Dialogue: 0,0:00:26.00,0:00:27.36,C,,0,0,0,,{\pos(540,1420)}BEING HIT AND
+Dialogue: 0,0:00:27.36,0:00:28.40,C,,0,0,0,,{\pos(540,1420)}BE PROTECTED AGAINST
+Dialogue: 0,0:00:28.40,0:00:29.14,C,,0,0,0,,{\pos(540,1420)}IT.
+Dialogue: 0,0:00:29.34,0:00:29.80,C,,0,0,0,,{\pos(540,1420)}BUT THERE WAS
+Dialogue: 0,0:00:29.80,0:00:30.96,C,,0,0,0,,{\pos(540,1420)}A GAP.
+Dialogue: 0,0:00:31.08,0:00:31.72,C,,0,0,0,,{\pos(540,1420)}THE NEW RULES
+Dialogue: 0,0:00:31.72,0:00:32.62,C,,0,0,0,,{\pos(540,1420)}APPLIED TO NEW
+Dialogue: 0,0:00:32.62,0:00:33.66,C,,0,0,0,,{\pos(540,1420)}BRIDGES.
+Dialogue: 0,0:00:33.98,0:00:34.88,C,,0,0,0,,{\pos(540,1420)}THOUSANDS OF OLDER
+Dialogue: 0,0:00:34.88,0:00:35.90,C,,0,0,0,,{\pos(540,1420)}BRIDGES,
+Dialogue: 0,0:00:36.00,0:00:36.52,C,,0,0,0,,{\pos(540,1420)}LIKE THE KEY
+Dialogue: 0,0:00:36.52,0:00:37.16,C,,0,0,0,,{\pos(540,1420)}BRIDGE FINISHED
+Dialogue: 0,0:00:37.16,0:00:38.86,C,,0,0,0,,{\pos(540,1420)}IN {\c&H2F30E5&}1977{\c&HF2F2F2&},
+Dialogue: 0,0:00:38.94,0:00:40.18,C,,0,0,0,,{\pos(540,1420)}WERE NEVER REQUIRED
+Dialogue: 0,0:00:40.18,0:00:40.76,C,,0,0,0,,{\pos(540,1420)}TO GO BACK
+Dialogue: 0,0:00:40.76,0:00:41.22,C,,0,0,0,,{\pos(540,1420)}AND RUN THE
+Dialogue: 0,0:00:41.22,0:00:42.26,C,,0,0,0,,{\pos(540,1420)}NUMBERS,
+Dialogue: 0,0:00:42.62,0:00:44.34,C,,0,0,0,,{\pos(540,1420)}SO NOBODY DID.
+Dialogue: 0,0:00:44.76,0:00:46.14,C,,0,0,0,,{\pos(540,1420)}AFTER THE COLLAPSE,
+Dialogue: 0,0:00:46.24,0:00:47.64,C,,0,0,0,,{\pos(540,1420)}THE NTSB RAN
+Dialogue: 0,0:00:47.64,0:00:48.64,C,,0,0,0,,{\pos(540,1420)}THOSE NUMBERS FOR
+Dialogue: 0,0:00:48.64,0:00:50.00,C,,0,0,0,,{\pos(540,1420)}THE KEY BRIDGE.
+Dialogue: 0,0:00:50.32,0:00:51.42,C,,0,0,0,,{\pos(540,1420)}THE RESULT?
+Dialogue: 0,0:00:51.80,0:00:52.42,C,,0,0,0,,{\pos(540,1420)}ITS RISK OF
+Dialogue: 0,0:00:52.42,0:00:53.14,C,,0,0,0,,{\pos(540,1420)}COLLAPSE FROM A
+Dialogue: 0,0:00:53.14,0:00:54.34,C,,0,0,0,,{\pos(540,1420)}SHIP STRIKE WAS
+Dialogue: 0,0:00:54.34,0:00:55.46,C,,0,0,0,,{\pos(540,1420)}ALMOST {\c&H2F30E5&}30{\c&HF2F2F2&} TIMES
+Dialogue: 0,0:00:55.46,0:00:56.52,C,,0,0,0,,{\pos(540,1420)}HIGHER THAN THE
+Dialogue: 0,0:00:56.52,0:00:57.66,C,,0,0,0,,{\pos(540,1420)}ACCEPTABLE THRESHOLD
+Dialogue: 0,0:00:57.66,0:00:58.40,C,,0,0,0,,{\pos(540,1420)}FOR A CRITICAL
+Dialogue: 0,0:00:58.40,0:00:59.38,C,,0,0,0,,{\pos(540,1420)}BRIDGE.
+Dialogue: 0,0:00:59.70,0:01:00.32,C,,0,0,0,,{\pos(540,1420)}THE PROTECTION
+Dialogue: 0,0:01:00.32,0:01:01.84,C,,0,0,0,,{\pos(540,1420)}AROUND ITS PIERS
+Dialogue: 0,0:01:01.84,0:01:02.56,C,,0,0,0,,{\pos(540,1420)}HAD BEEN DESIGNED
+Dialogue: 0,0:01:02.56,0:01:03.04,C,,0,0,0,,{\pos(540,1420)}FOR THE SHIPS
+Dialogue: 0,0:01:03.04,0:01:04.76,C,,0,0,0,,{\pos(540,1420)}OF THE 1970S,
+Dialogue: 0,0:01:04.90,0:01:05.42,C,,0,0,0,,{\pos(540,1420)}NOT FOR THE
+Dialogue: 0,0:01:05.42,0:01:06.08,C,,0,0,0,,{\pos(540,1420)}DOLLY.

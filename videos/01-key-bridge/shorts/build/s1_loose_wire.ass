@@ -1,0 +1,75 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Inter,78,&H00F2F2F2,&H00F2F2F2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:01.06,C,,0,0,0,,{\pos(540,1420)}AT {\c&H2F30E5&}1:25{\c&HF2F2F2&} IN
+Dialogue: 0,0:00:01.06,0:00:01.64,C,,0,0,0,,{\pos(540,1420)}THE MORNING ON
+Dialogue: 0,0:00:01.64,0:00:02.70,C,,0,0,0,,{\pos(540,1420)}MARCH 26TH,
+Dialogue: 0,0:00:02.70,0:00:04.06,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}2024{\c&HF2F2F2&},
+Dialogue: 0,0:00:04.06,0:00:04.50,C,,0,0,0,,{\pos(540,1420)}THE LIGHTS WENT
+Dialogue: 0,0:00:04.50,0:00:04.86,C,,0,0,0,,{\pos(540,1420)}OUT ON A
+Dialogue: 0,0:00:04.86,0:00:05.70,C,,0,0,0,,{\pos(540,1420)}SHIP ALMOST AS
+Dialogue: 0,0:00:05.70,0:00:06.14,C,,0,0,0,,{\pos(540,1420)}LONG AS THE
+Dialogue: 0,0:00:06.14,0:00:06.90,C,,0,0,0,,{\pos(540,1420)}EIFFEL TOWER IS
+Dialogue: 0,0:00:06.90,0:00:07.82,C,,0,0,0,,{\pos(540,1420)}TALL.
+Dialogue: 0,0:00:08.14,0:00:09.48,C,,0,0,0,,{\pos(540,1420)}THE ENGINES STOPPED,
+Dialogue: 0,0:00:09.48,0:00:11.16,C,,0,0,0,,{\pos(540,1420)}THE STEERING STOPPED,
+Dialogue: 0,0:00:11.42,0:00:11.90,C,,0,0,0,,{\pos(540,1420)}BUT THE SHIP
+Dialogue: 0,0:00:11.90,0:00:13.18,C,,0,0,0,,{\pos(540,1420)}KEPT MOVING,
+Dialogue: 0,0:00:13.26,0:00:13.80,C,,0,0,0,,{\pos(540,1420)}STRAIGHT TOWARD
+Dialogue: 0,0:00:13.80,0:00:14.10,C,,0,0,0,,{\pos(540,1420)}ONE OF THE
+Dialogue: 0,0:00:14.10,0:00:14.86,C,,0,0,0,,{\pos(540,1420)}MOST IMPORTANT
+Dialogue: 0,0:00:14.86,0:00:15.48,C,,0,0,0,,{\pos(540,1420)}BRIDGES ON THE
+Dialogue: 0,0:00:15.48,0:00:16.74,C,,0,0,0,,{\pos(540,1420)}EAST COAST.
+Dialogue: 0,0:00:17.08,0:00:17.82,C,,0,0,0,,{\pos(540,1420)}DEEP INSIDE THE
+Dialogue: 0,0:00:17.82,0:00:18.76,C,,0,0,0,,{\pos(540,1420)}DOLLY'S ELECTRICAL
+Dialogue: 0,0:00:18.76,0:00:19.68,C,,0,0,0,,{\pos(540,1420)}SYSTEM,
+Dialogue: 0,0:00:19.82,0:00:20.88,C,,0,0,0,,{\pos(540,1420)}THOUSANDS OF {\c&H2F30E5&}WIRE{\c&HF2F2F2&}S
+Dialogue: 0,0:00:20.88,0:00:21.76,C,,0,0,0,,{\pos(540,1420)}CONNECT TO TERMINAL
+Dialogue: 0,0:00:21.76,0:00:22.74,C,,0,0,0,,{\pos(540,1420)}BLOCKS,
+Dialogue: 0,0:00:23.04,0:00:23.84,C,,0,0,0,,{\pos(540,1420)}ROWS OF SMALL
+Dialogue: 0,0:00:23.84,0:00:24.72,C,,0,0,0,,{\pos(540,1420)}CLAMPS THAT HOLD
+Dialogue: 0,0:00:24.72,0:00:25.40,C,,0,0,0,,{\pos(540,1420)}EACH {\c&H2F30E5&}WIRE{\c&HF2F2F2&} IN
+Dialogue: 0,0:00:25.40,0:00:26.34,C,,0,0,0,,{\pos(540,1420)}PLACE.
+Dialogue: 0,0:00:26.66,0:00:27.64,C,,0,0,0,,{\pos(540,1420)}EVERY {\c&H2F30E5&}WIRE{\c&HF2F2F2&} CARRIES
+Dialogue: 0,0:00:27.64,0:00:28.96,C,,0,0,0,,{\pos(540,1420)}A LABEL BAND,
+Dialogue: 0,0:00:28.96,0:00:29.72,C,,0,0,0,,{\pos(540,1420)}A LITTLE SLEEVE
+Dialogue: 0,0:00:29.72,0:00:30.40,C,,0,0,0,,{\pos(540,1420)}WITH A PRINTED
+Dialogue: 0,0:00:30.40,0:00:31.32,C,,0,0,0,,{\pos(540,1420)}ID,
+Dialogue: 0,0:00:31.68,0:00:32.44,C,,0,0,0,,{\pos(540,1420)}SO TECHNICIANS
+Dialogue: 0,0:00:32.44,0:00:33.66,C,,0,0,0,,{\pos(540,1420)}KNOW WHAT'S WHAT.
+Dialogue: 0,0:00:34.10,0:00:35.02,C,,0,0,0,,{\pos(540,1420)}ON ONE CRITICAL
+Dialogue: 0,0:00:35.02,0:00:36.18,C,,0,0,0,,{\pos(540,1420)}SIGNAL {\c&H2F30E5&}WIRE{\c&HF2F2F2&},
+Dialogue: 0,0:00:36.18,0:00:36.96,C,,0,0,0,,{\pos(540,1420)}THAT LABEL BAND
+Dialogue: 0,0:00:36.96,0:00:37.76,C,,0,0,0,,{\pos(540,1420)}HAD BEEN INSTALLED
+Dialogue: 0,0:00:37.76,0:00:38.10,C,,0,0,0,,{\pos(540,1420)}IN A WAY
+Dialogue: 0,0:00:38.10,0:00:38.80,C,,0,0,0,,{\pos(540,1420)}THAT STOPPED THE
+Dialogue: 0,0:00:38.80,0:00:39.66,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}WIRE{\c&HF2F2F2&} FROM GOING
+Dialogue: 0,0:00:39.66,0:00:40.06,C,,0,0,0,,{\pos(540,1420)}ALL THE WAY
+Dialogue: 0,0:00:40.06,0:00:41.48,C,,0,0,0,,{\pos(540,1420)}INTO ITS TERMINAL.
+Dialogue: 0,0:00:41.70,0:00:43.26,C,,0,0,0,,{\pos(540,1420)}IT LOOKED CONNECTED.
+Dialogue: 0,0:00:43.48,0:00:44.76,C,,0,0,0,,{\pos(540,1420)}IT WAS CONNECTED,
+Dialogue: 0,0:00:44.76,0:00:45.96,C,,0,0,0,,{\pos(540,1420)}JUST BARELY.
+Dialogue: 0,0:00:46.38,0:00:47.36,C,,0,0,0,,{\pos(540,1420)}OVER TIME,
+Dialogue: 0,0:00:47.36,0:00:48.06,C,,0,0,0,,{\pos(540,1420)}WITH THE CONSTANT
+Dialogue: 0,0:00:48.06,0:00:48.74,C,,0,0,0,,{\pos(540,1420)}VIBRATION OF A
+Dialogue: 0,0:00:48.74,0:00:49.90,C,,0,0,0,,{\pos(540,1420)}WORKING SHIP,
+Dialogue: 0,0:00:49.96,0:00:50.76,C,,0,0,0,,{\pos(540,1420)}THE {\c&H2F30E5&}WIRE{\c&HF2F2F2&} WORKED
+Dialogue: 0,0:00:50.76,0:00:51.70,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}LOOSE{\c&HF2F2F2&}.
+Dialogue: 0,0:00:51.96,0:00:52.32,C,,0,0,0,,{\pos(540,1420)}ON THE NIGHT
+Dialogue: 0,0:00:52.32,0:00:53.74,C,,0,0,0,,{\pos(540,1420)}OF MARCH 26TH,
+Dialogue: 0,0:00:53.74,0:00:54.36,C,,0,0,0,,{\pos(540,1420)}THE CONNECTION
+Dialogue: 0,0:00:54.36,0:00:55.28,C,,0,0,0,,{\pos(540,1420)}FAILED,
+Dialogue: 0,0:00:55.32,0:00:56.78,C,,0,0,0,,{\pos(540,1420)}THE BREAKERS OPENED,
+Dialogue: 0,0:00:57.10,0:00:57.54,C,,0,0,0,,{\pos(540,1420)}AND THE SHIP
+Dialogue: 0,0:00:57.54,0:00:58.28,C,,0,0,0,,{\pos(540,1420)}LOST POWER AT
+Dialogue: 0,0:00:58.28,0:00:59.22,C,,0,0,0,,{\pos(540,1420)}THE WORST POSSIBLE
+Dialogue: 0,0:00:59.22,0:00:59.88,C,,0,0,0,,{\pos(540,1420)}MOMENT.

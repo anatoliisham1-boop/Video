@@ -1,0 +1,11 @@
+[
+ {"id":"s1_loose_wire","title":["ONE LOOSE","WIRE<span class=red>.</span>"],"kicker":"KEY BRIDGE · 2024",
+  "ranges":[[0.0,17.08],[409.5,452.9]],
+  "end_card":"Full story on the channel"},
+ {"id":"s2_68_bridges","title":["68 BRIDGES","AT RISK<span class=red>?</span>"],"kicker":"NTSB · MARCH 2025",
+  "ranges":[[538.24,586.32]],
+  "end_card":null},
+ {"id":"s3_one_ship","title":["BUILT FOR","SMALLER SHIPS<span class=red>.</span>"],"kicker":"KEY BRIDGE · 2024",
+  "ranges":[[292.2,302.2],[328.86,348.2],[356.46,393.3]],
+  "end_card":"Full story on the channel"}
+]

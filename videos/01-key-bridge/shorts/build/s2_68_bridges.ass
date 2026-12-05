@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Inter,78,&H00F2F2F2,&H00F2F2F2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.66,C,,0,0,0,,{\pos(540,1420)}SO,
+Dialogue: 0,0:00:00.66,0:00:01.46,C,,0,0,0,,{\pos(540,1420)}HERE'S THE QUESTION
+Dialogue: 0,0:00:01.46,0:00:02.06,C,,0,0,0,,{\pos(540,1420)}EVERY AMERICAN
+Dialogue: 0,0:00:02.06,0:00:03.28,C,,0,0,0,,{\pos(540,1420)}SHOULD BE ASKING:
+Dialogue: 0,0:00:03.68,0:00:04.38,C,,0,0,0,,{\pos(540,1420)}COULD THIS HAPPEN
+Dialogue: 0,0:00:04.38,0:00:04.94,C,,0,0,0,,{\pos(540,1420)}TO A BRIDGE
+Dialogue: 0,0:00:04.94,0:00:05.84,C,,0,0,0,,{\pos(540,1420)}NEAR ME?
+Dialogue: 0,0:00:06.16,0:00:08.00,C,,0,0,0,,{\pos(540,1420)}IN MARCH {\c&H2F30E5&}2025{\c&HF2F2F2&},
+Dialogue: 0,0:00:08.00,0:00:09.28,C,,0,0,0,,{\pos(540,1420)}THE NTSB IDENTIFIED
+Dialogue: 0,0:00:09.28,0:00:10.94,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}68{\c&HF2F2F2&} BRIDGES IN
+Dialogue: 0,0:00:10.94,0:00:12.52,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}19{\c&HF2F2F2&} STATES THAT
+Dialogue: 0,0:00:12.52,0:00:13.18,C,,0,0,0,,{\pos(540,1420)}WERE BUILT BEFORE
+Dialogue: 0,0:00:13.18,0:00:14.18,C,,0,0,0,,{\pos(540,1420)}THE MODERN STANDARDS
+Dialogue: 0,0:00:14.18,0:00:15.04,C,,0,0,0,,{\pos(540,1420)}EXISTED AND HAD
+Dialogue: 0,0:00:15.04,0:00:16.12,C,,0,0,0,,{\pos(540,1420)}NEVER BEEN ASSESSED
+Dialogue: 0,0:00:16.12,0:00:16.62,C,,0,0,0,,{\pos(540,1420)}FOR THE RISK
+Dialogue: 0,0:00:16.62,0:00:17.04,C,,0,0,0,,{\pos(540,1420)}OF A SHIP
+Dialogue: 0,0:00:17.04,0:00:17.92,C,,0,0,0,,{\pos(540,1420)}STRIKE.
+Dialogue: 0,0:00:18.22,0:00:18.94,C,,0,0,0,,{\pos(540,1420)}THE LIST INCLUDES
+Dialogue: 0,0:00:18.94,0:00:19.22,C,,0,0,0,,{\pos(540,1420)}SOME OF THE
+Dialogue: 0,0:00:19.22,0:00:20.10,C,,0,0,0,,{\pos(540,1420)}MOST FAMOUS BRIDGES
+Dialogue: 0,0:00:20.10,0:00:21.24,C,,0,0,0,,{\pos(540,1420)}IN THE COUNTRY.
+Dialogue: 0,0:00:21.54,0:00:22.44,C,,0,0,0,,{\pos(540,1420)}THE NTSB WAS
+Dialogue: 0,0:00:22.44,0:00:23.08,C,,0,0,0,,{\pos(540,1420)}CAREFUL TO SAY
+Dialogue: 0,0:00:23.08,0:00:23.74,C,,0,0,0,,{\pos(540,1420)}THAT THIS DOES
+Dialogue: 0,0:00:23.74,0:00:24.46,C,,0,0,0,,{\pos(540,1420)}NOT MEAN THOSE
+Dialogue: 0,0:00:24.46,0:00:25.08,C,,0,0,0,,{\pos(540,1420)}BRIDGES ARE GOING
+Dialogue: 0,0:00:25.08,0:00:26.28,C,,0,0,0,,{\pos(540,1420)}TO COLLAPSE.
+Dialogue: 0,0:00:26.60,0:00:27.30,C,,0,0,0,,{\pos(540,1420)}IT MEANS NOBODY
+Dialogue: 0,0:00:27.30,0:00:28.52,C,,0,0,0,,{\pos(540,1420)}KNOWS THE RISK,
+Dialogue: 0,0:00:28.52,0:00:29.24,C,,0,0,0,,{\pos(540,1420)}BECAUSE NOBODY
+Dialogue: 0,0:00:29.24,0:00:30.06,C,,0,0,0,,{\pos(540,1420)}HAS CALCULATED
+Dialogue: 0,0:00:30.06,0:00:30.78,C,,0,0,0,,{\pos(540,1420)}IT.
+Dialogue: 0,0:00:30.94,0:00:31.56,C,,0,0,0,,{\pos(540,1420)}THE KEY BRIDGE
+Dialogue: 0,0:00:31.56,0:00:32.46,C,,0,0,0,,{\pos(540,1420)}DIDN'T FALL BECAUSE
+Dialogue: 0,0:00:32.46,0:00:33.84,C,,0,0,0,,{\pos(540,1420)}OF ONE MISTAKE.
+Dialogue: 0,0:00:33.96,0:00:34.58,C,,0,0,0,,{\pos(540,1420)}IT FELL BECAUSE
+Dialogue: 0,0:00:34.58,0:00:35.48,C,,0,0,0,,{\pos(540,1420)}OF TWO PROBLEMS
+Dialogue: 0,0:00:35.48,0:00:36.50,C,,0,0,0,,{\pos(540,1420)}THAT WAITED DECADES
+Dialogue: 0,0:00:36.50,0:00:37.44,C,,0,0,0,,{\pos(540,1420)}TO MEET,
+Dialogue: 0,0:00:37.50,0:00:38.26,C,,0,0,0,,{\pos(540,1420)}A {\c&H2F30E5&}LOOSE{\c&HF2F2F2&} {\c&H2F30E5&}WIRE{\c&HF2F2F2&}
+Dialogue: 0,0:00:38.26,0:00:39.30,C,,0,0,0,,{\pos(540,1420)}ON A SHIP
+Dialogue: 0,0:00:39.30,0:00:39.84,C,,0,0,0,,{\pos(540,1420)}AND A BRIDGE
+Dialogue: 0,0:00:39.84,0:00:40.46,C,,0,0,0,,{\pos(540,1420)}THAT WAS NEVER
+Dialogue: 0,0:00:40.46,0:00:41.22,C,,0,0,0,,{\pos(540,1420)}UPDATED FOR THE
+Dialogue: 0,0:00:41.22,0:00:41.90,C,,0,0,0,,{\pos(540,1420)}SHIPS THAT CAME
+Dialogue: 0,0:00:41.90,0:00:42.94,C,,0,0,0,,{\pos(540,1420)}AFTER IT.
+Dialogue: 0,0:00:43.22,0:00:43.66,C,,0,0,0,,{\pos(540,1420)}IS THERE A
+Dialogue: 0,0:00:43.66,0:00:44.24,C,,0,0,0,,{\pos(540,1420)}BRIDGE ON THAT
+Dialogue: 0,0:00:44.24,0:00:45.50,C,,0,0,0,,{\pos(540,1420)}LIST NEAR YOU?
+Dialogue: 0,0:00:45.98,0:00:46.44,C,,0,0,0,,{\pos(540,1420)}TELL ME IN
+Dialogue: 0,0:00:46.44,0:00:47.42,C,,0,0,0,,{\pos(540,1420)}THE COMMENTS.
