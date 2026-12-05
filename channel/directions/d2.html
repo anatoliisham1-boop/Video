@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;height:940px;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.lab{position:absolute;left:40px;top:26px;font:800 40px Inter;letter-spacing:-.5px}
+.lab small{display:block;font:500 22px Inter;opacity:.75;margin-top:6px;letter-spacing:0}
+.av{position:absolute;left:40px;top:150px;width:300px;height:300px;border-radius:50%;overflow:hidden}
+.row{position:absolute;left:390px;top:150px;display:flex;gap:18px}
+.th{width:372px;height:209px;overflow:hidden;border-radius:9px;position:relative}
+.img{position:absolute;inset:0;background-size:cover;background-position:center}
+.bn{position:absolute;left:40px;right:40px;bottom:40px;height:330px;overflow:hidden;border-radius:10px}
+.cap{position:absolute;font:600 17px Inter;opacity:.6}
+</style></head><body><div id="root"></div>
+<script>
+const P={plane:'photos/Alaska_1282_door_plug_NTSB_02.jpg',dam:'photos/Oroville_Dam_spillway_damage_February_27_2017.jpg',train:'photos/Overhead_aerial_view_Norfolk_Southern_freight_train_derailment_Feb_2023.jpg'};
+const T=[{k:'plane',w1:'4 MISSING',w2:'BOLTS',x:296,y:131,c:'002',place:'PORTLAND'},{k:'dam',w1:'ONE',w2:'CRACK',x:165,y:105,c:'003',place:'OROVILLE'},{k:'train',w1:'ONE HOT',w2:'BEARING',x:195,y:105,c:'004',place:'EAST PALESTINE'}];
+const v=location.search.slice(1),r=document.getElementById('root'),B=document.body;
+const caps=`<div class="cap" style="left:40px;top:462px">аватар</div><div class="cap" style="left:390px;top:378px">обкладинки різних відео</div><div class="cap" style="left:40px;top:542px">банер каналу</div>`;
+const row=f=>`<div class="row">${T.map(f).join('')}</div>`;
+if(v==='case'){B.style.background='#e8dcc0';B.style.color='#1d1a14';
+r.innerHTML=`<div class="lab">1 · Справа розслідування<small>Кожне відео — справа з номером. Папка, друкарська машинка, червона печатка з причиною.</small></div>
+<div class="av" style="background:#d8c48f"><svg width="300" height="300"><g transform="rotate(-8 150 150)" font-family="Courier 10 Pitch" font-weight="700" fill="#b3121f" text-anchor="middle">
+<rect x="35" y="88" width="230" height="124" rx="8" fill="none" stroke="#b3121f" stroke-width="9"/><rect x="48" y="101" width="204" height="98" fill="none" stroke="#b3121f" stroke-width="3"/>
+<text x="150" y="146" font-size="42">WHY IT</text><text x="150" y="190" font-size="42">BREAKS</text></g></svg></div>
+${row(t=>`<div class="th"><div class="img" style="background-image:url(${P[t.k]});filter:contrast(1.1) saturate(.75) sepia(.2)"></div>
+<div style="position:absolute;left:14px;top:14px;background:#e8dcc0;padding:5px 10px 3px;font:700 17px 'Courier 10 Pitch';box-shadow:0 3px 10px rgba(0,0,0,.4);transform:rotate(-2deg)">CASE ${t.c} · ${t.place}</div>
+<div style="position:absolute;right:16px;bottom:18px;border:4px solid #d21f2c;color:#d21f2c;padding:5px 10px;font:700 30px/1 'Courier 10 Pitch';transform:rotate(-6deg);background:rgba(255,255,255,.75)">${t.w1}<br>${t.w2}</div></div>`)}
+<div class="bn" style="background:#d8c48f"><div style="position:absolute;left:0;top:0;width:330px;height:56px;background:#cdb77c;border-radius:0 0 18px 0"></div>
+<div style="position:absolute;left:0;right:0;top:95px;text-align:center;font:700 80px 'Courier 10 Pitch'">WHY IT BREAKS · CASE FILES</div>
+<div style="position:absolute;left:0;right:0;top:200px;text-align:center;font:500 32px 'Courier 10 Pitch'">How America works — and why it breaks. New case every week.</div></div>${caps}`;}
+if(v==='sign'){B.style.background='#111';B.style.color='#f2f2f2';
+const dia=(s,txt)=>`<g transform="translate(${s/2} ${s/2}) rotate(45)"><rect x="${-s*.33}" y="${-s*.33}" width="${s*.66}" height="${s*.66}" rx="${s*.05}" fill="#f7c600" stroke="#111" stroke-width="4"/><rect x="${-s*.29}" y="${-s*.29}" width="${s*.58}" height="${s*.58}" rx="${s*.03}" fill="none" stroke="#111" stroke-width="${s*.025}"/></g>${txt}`;
+r.innerHTML=`<div class="lab">2 · Дорожній знак<small>Жовтий знак-попередження — символ американської дороги й небезпеки. На обкладинці в ньому коротка причина.</small></div>
+<div class="av" style="background:#111"><svg width="300" height="300">${dia(300,`<rect x="137" y="84" width="26" height="92" rx="7" fill="#111"/><circle cx="150" cy="206" r="16" fill="#111"/>`)}</svg></div>
+${row(t=>`<div class="th"><div class="img" style="background-image:url(${P[t.k]});filter:contrast(1.15) brightness(.85)"></div>
+<svg style="position:absolute;right:6px;top:22px" width="180" height="180">${dia(180,`<text x="90" y="86" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111">${t.w1}</text><text x="90" y="110" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111">${t.w2}</text>`)}</svg></div>`)}
+<div class="bn" style="background:#f7c600"><div style="position:absolute;inset:16px;border:10px solid #111;border-radius:16px"></div>
+<div style="position:absolute;left:0;right:0;top:80px;text-align:center;font:900 120px/1 Inter;color:#111;letter-spacing:-3px">WHY IT BREAKS</div>
+<div style="position:absolute;left:0;right:0;top:220px;text-align:center;font:700 38px Inter;color:#111">How America works — and why it breaks</div></div>${caps}`;}
+if(v==='print'){B.style.background='#1d4f91';B.style.color='#fff';B.style.backgroundImage='linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)';B.style.backgroundSize='40px 40px';
+r.innerHTML=`<div class="lab">3 · Креслення<small>Синька інженера: кадри тоновані в синій, причина підписана як на кресленні, місце відмови — червоний пунктир.</small></div>
+<div class="av" style="background:#1d4f91;border:3px solid rgba(255,255,255,.6)"><svg width="300" height="300" font-family="JetBrains Mono" fill="#fff">
+<rect x="45" y="92" width="210" height="120" fill="none" stroke="#fff" stroke-width="5"/><line x1="45" y1="145" x2="255" y2="145" stroke="#fff" stroke-width="3"/><line x1="172" y1="145" x2="172" y2="212" stroke="#fff" stroke-width="3"/>
+<text x="150" y="132" text-anchor="middle" font-size="34" font-weight="800">WHY IT</text><text x="108" y="190" text-anchor="middle" font-size="29" font-weight="800">BREAKS</text><text x="213" y="190" text-anchor="middle" font-size="26" font-weight="800" fill="#ff5a5a">REV</text></svg></div>
+${row(t=>`<div class="th"><div class="img" style="background-image:url(${P[t.k]});filter:grayscale(1) contrast(1.3) brightness(.95)"></div><div style="position:absolute;inset:0;background:#1d4f91;mix-blend-mode:multiply;opacity:.8"></div>
+<svg style="position:absolute;inset:0" width="372" height="209" font-family="JetBrains Mono"><circle cx="${t.x}" cy="${t.y}" r="34" fill="none" stroke="#ff5a5a" stroke-width="4" stroke-dasharray="9 6"/>
+<text x="14" y="36" fill="#fff" font-size="26" font-weight="800">${t.w1}</text><text x="14" y="64" fill="#fff" font-size="26" font-weight="800">${t.w2}</text></svg></div>`)}
+<div class="bn" style="border:3px solid rgba(255,255,255,.7)"><svg width="1520" height="330" font-family="JetBrains Mono" fill="#fff">
+<line x1="40" y1="250" x2="1480" y2="250" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="760" y="150" text-anchor="middle" font-size="96" font-weight="800">WHY IT BREAKS</text><text x="760" y="210" text-anchor="middle" font-size="30">HOW AMERICA WORKS — AND WHY IT BREAKS</text>
+<rect x="1180" y="262" width="320" height="56" fill="none" stroke="#fff" stroke-width="2"/><text x="1196" y="298" font-size="20">SHEET 001 · SCALE 1:1</text></svg></div>${caps}`;}
+if(v==='mono'){B.style.background='#0c0c0c';B.style.color='#f2f2f2';
+r.innerHTML=`<div class="lab">4 · Сіре і червоне<small>Усі кадри чорно-білі. Червоним світиться лише те, що зламалося. Цей прийом і є підписом каналу.</small></div>
+<div class="av" style="background:#0c0c0c;border:2px solid #333"><svg width="300" height="300" font-family="Inter" text-anchor="middle"><text x="150" y="142" font-size="62" font-weight="900" fill="#f2f2f2" letter-spacing="-2">WHY IT</text>
+<text x="140" y="208" font-size="59" font-weight="900" fill="#f2f2f2" letter-spacing="-2">BREAKS</text><circle cx="262" cy="202" r="10" fill="#e5302f"/></svg></div>
+${row(t=>`<div class="th"><div class="img" style="background-image:url(${P[t.k]});filter:grayscale(1) contrast(1.25) brightness(.8)"></div>
+<div class="img" style="background-image:url(${P[t.k]});filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(7) brightness(.85);-webkit-mask-image:radial-gradient(ellipse 48px 42px at ${t.x}px ${t.y}px,#000 55%,transparent 100%)"></div>
+<div style="position:absolute;right:14px;bottom:12px;text-align:right;font:900 40px/0.95 Inter;letter-spacing:-1.5px;color:#fff;text-shadow:0 3px 12px #000">${t.w1}<br>${t.w2}<span style="color:#e5302f">.</span></div></div>`)}
+<div class="bn" style="background:#0c0c0c;border:1px solid #333"><div style="position:absolute;inset:0;display:flex">${T.map(t=>`<div style="flex:1;background:url(${P[t.k]}) center/cover;filter:grayscale(1) brightness(.3)"></div>`).join('')}</div>
+<div style="position:absolute;left:0;right:0;top:95px;text-align:center;font:900 116px/1 Inter;letter-spacing:-4px;color:#fff">WHY IT BREAKS<span style="color:#e5302f">.</span></div>
+<div style="position:absolute;left:0;right:0;top:225px;text-align:center;font:600 36px Inter;color:#cfcfcf">How America works — and why it breaks</div></div>${caps}`;}
+</script></body></html>
