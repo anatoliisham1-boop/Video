@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#0c0c0c;font-family:Inter,sans-serif}
+.img{position:absolute;inset:0;background-size:cover;background-position:center}
+.txt{position:absolute;font:900 140px/0.9 Inter;letter-spacing:-.035em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.85)}
+.red{color:#e5302f}
+</style></head><body>
+<div class="img" id="g"></div><div class="img" id="r"></div><div class="img" id="v"></div><div class="txt" id="t"></div>
+<script>
+// params: photo, x,y (highlight centre, px in 1280x720), rx,ry (highlight radius), l1,l2 (two lines of text), side (left|right)
+const q=new URLSearchParams(location.search), g=id=>document.getElementById(id);
+const photo=q.get('photo'), x=+q.get('x'), y=+q.get('y'), rx=+(q.get('rx')||130), ry=+(q.get('ry')||110);
+g('g').style.cssText+=`background-image:url('${photo}');filter:grayscale(1) contrast(1.25) brightness(.78)`;
+g('r').style.cssText+=`background:#ff2a24;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse ${rx}px ${ry}px at ${x}px ${y}px,#000 55%,transparent 100%)`;
+const side=q.get('side')||'right';
+g('v').style.background=`linear-gradient(${side==='right'?'270deg':'90deg'},rgba(0,0,0,.7),rgba(0,0,0,0) 55%)`;
+const t=g('t'); t.style[side]='48px'; t.style.top='60px'; t.style.textAlign=side;
+t.innerHTML=`${q.get('l1')}<br>${q.get('l2')}<span class="red">.</span>`;
+</script></body></html>

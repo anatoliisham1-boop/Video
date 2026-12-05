@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0c0c0c;font-family:Inter,sans-serif;color:#f2f2f2;overflow:hidden}
+.d{position:relative;overflow:hidden}
+.img{position:absolute;background-size:cover;background-position:center}
+.red{color:#e5302f}
+</style></head><body><div id="root"></div>
+<script>
+const v=location.search.slice(1),r=document.getElementById('root');
+const P=['photos/Alaska_1282_door_plug_NTSB_02.jpg','photos/Oroville_Dam_spillway_damage_February_27_2017.jpg','photos/Overhead_aerial_view_Norfolk_Southern_freight_train_derailment_Feb_2023.jpg'];
+const word=(fs,dot)=>`<div style="font:900 ${fs}px/0.9 Inter;letter-spacing:-.035em">WHY IT<br>BREAKS<span class="red">.</span></div>`;
+if(v==='avatar'){document.body.style.width='800px';
+ r.innerHTML=`<div class="d" style="width:800px;height:800px;display:flex;align-items:center;justify-content:center;background:#0c0c0c">${word(138)}</div>`;}
+if(v==='mark'){document.body.style.background='transparent';document.documentElement.style.background='transparent';
+ r.innerHTML=`<div class="d" style="width:300px;height:300px;border-radius:50%;background:#0c0c0c;display:flex;align-items:center;justify-content:center;border:4px solid #2a2a2a">${word(50)}</div>`;}
+if(v==='logo'){r.innerHTML=`<div class="d" style="width:1600px;height:400px;background:#0c0c0c;display:flex;align-items:center;justify-content:center;flex-direction:column">
+ <div style="font:900 170px/1 Inter;letter-spacing:-.035em">WHY IT BREAKS<span class="red">.</span></div>
+ <div style="font:600 44px Inter;color:#bdbdbd;margin-top:14px">How America works — and why it breaks</div></div>`;}
+if(v==='banner'){r.innerHTML=`<div class="d" style="width:2560px;height:1440px">
+ ${P.map((p,i)=>`<div class="img" style="left:${i*853}px;top:0;width:854px;height:1440px;background-image:url(${p});filter:grayscale(1) contrast(1.2) brightness(.32)"></div>`).join('')}
+ <div style="position:absolute;inset:0;background:radial-gradient(ellipse 1300px 420px at 50% 50%,rgba(12,12,12,.75),rgba(12,12,12,0))"></div>
+ <div style="position:absolute;left:0;right:0;top:585px;text-align:center;font:900 168px/1 Inter;letter-spacing:-.035em">WHY IT BREAKS<span class="red">.</span></div>
+ <div style="position:absolute;left:0;right:0;top:800px;text-align:center;font:600 56px Inter;color:#d0d0d0">How America works — and why it breaks</div></div>`;}
+</script></body></html>
