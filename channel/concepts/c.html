@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}body{width:800px;height:800px;background:#0b1220;background-image:linear-gradient(#16233b 1px,transparent 1px),linear-gradient(90deg,#16233b 1px,transparent 1px);background-size:50px 50px;font-family:Inter,sans-serif}
+</style></head><body><svg width="800" height="800" viewBox="0 0 800 800" id="s"></svg>
+<script>
+const W='#f3f5f8',R='#e5484d',M='#5d6b82',v=location.search.slice(1),s=document.getElementById('s');
+if(v==='crack') s.innerHTML=`
+ <path d="M110 350 H390 L366 380 L394 404 L372 450 H110 Z" fill="${W}"/>
+ <path d="M372 450 L394 404 L366 380 L390 350" stroke="${R}" stroke-width="14" fill="none" stroke-linejoin="round"/>
+ <g transform="translate(36 22) rotate(6 420 400)"><path d="M390 350 H690 V450 H372 L394 404 L366 380 Z" fill="${W}"/>
+ <path d="M372 450 L394 404 L366 380 L390 350" stroke="${R}" stroke-width="14" fill="none" stroke-linejoin="round"/></g>`;
+if(v==='ring') s.innerHTML=`
+ <line x1="400" y1="110" x2="400" y2="690" stroke="${M}" stroke-width="6" stroke-dasharray="18 14"/>
+ <line x1="110" y1="400" x2="690" y2="400" stroke="${M}" stroke-width="6" stroke-dasharray="18 14"/>
+ <circle cx="400" cy="400" r="210" fill="none" stroke="${R}" stroke-width="40"/>
+ <path d="M300 330 L370 385 L340 420 L430 470 L410 500 L500 520" stroke="${W}" stroke-width="22" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+if(v==='curve') s.innerHTML=`
+ <path d="M150 150 V650 H680" stroke="${M}" stroke-width="14" fill="none" stroke-linecap="round"/>
+ <path d="M150 650 L330 290 Q380 215 450 228 Q540 245 560 300" stroke="${W}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M560 300 L585 560" stroke="${R}" stroke-width="30" stroke-linecap="round"/>
+ <g stroke="${R}" stroke-width="14" stroke-linecap="round"><line x1="560" y1="300" x2="610" y2="255"/><line x1="560" y1="300" x2="625" y2="310"/><line x1="560" y1="300" x2="590" y2="235"/></g>`;
+</script></body></html>
