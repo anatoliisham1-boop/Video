@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;height:980px;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.lab{position:absolute;left:40px;top:28px;font:800 40px Inter;letter-spacing:-.5px}
+.lab small{display:block;font:500 22px Inter;opacity:.75;margin-top:6px;letter-spacing:0}
+.av{position:absolute;left:40px;top:170px;width:360px;height:360px;border-radius:50%;overflow:hidden}
+.th{position:absolute;right:40px;top:110px;width:768px;height:432px;overflow:hidden;border-radius:10px}
+.bn{position:absolute;left:40px;right:40px;bottom:40px;height:330px;overflow:hidden;border-radius:10px}
+.cap{position:absolute;font:600 18px Inter;opacity:.6}
+.img{position:absolute;inset:0;background:url(photo.jpg) center/cover}
+</style></head><body><div id="root"></div>
+<script>
+const v=location.search.slice(1),r=document.getElementById('root');
+const caps=`<div class="cap" style="left:40px;top:540px">аватар</div><div class="cap" style="left:792px;top:550px">обкладинка відео</div><div class="cap" style="left:40px;top:582px">банер каналу</div>`;
+if(v==='case'){document.body.style.background='#e8dcc0';document.body.style.color='#1d1a14';
+r.innerHTML=`<div class="lab">1 · Справа розслідування<small>Кожне відео — окрема справа з номером. Стиль офіційних звітів: папка, друкарська машинка, печатка.</small></div>
+<div class="av" style="background:#d8c48f"><svg width="360" height="360"><g transform="rotate(-8 180 180)" font-family="Courier 10 Pitch, monospace" font-weight="700" fill="#b3121f" text-anchor="middle">
+<rect x="45" y="105" width="270" height="150" rx="8" fill="none" stroke="#b3121f" stroke-width="10"/><rect x="60" y="120" width="240" height="120" fill="none" stroke="#b3121f" stroke-width="3"/>
+<text x="180" y="172" font-size="50">WHY IT</text><text x="180" y="224" font-size="50">BREAKS</text></g></svg></div>
+<div class="th"><div class="img" style="filter:contrast(1.15) saturate(.8) sepia(.15)"></div>
+<div style="position:absolute;left:28px;top:26px;background:#e8dcc0;padding:10px 18px 8px;font:700 30px 'Courier 10 Pitch';box-shadow:0 4px 14px rgba(0,0,0,.4);transform:rotate(-2deg)">CASE 001 · BALTIMORE</div>
+<div style="position:absolute;right:30px;bottom:40px;border:7px solid #d21f2c;color:#d21f2c;padding:8px 18px;font:700 64px/1 'Courier 10 Pitch';transform:rotate(-7deg);background:rgba(255,255,255,.12);text-shadow:0 0 1px #d21f2c">CAUSE:<br>1 WIRE</div></div>
+<div class="bn" style="background:#d8c48f"><div style="position:absolute;left:0;top:0;width:330px;height:60px;background:#cdb77c;border-radius:0 0 18px 0"></div>
+<div style="position:absolute;left:0;right:0;top:95px;text-align:center;font:700 74px 'Courier 10 Pitch'">CASE FILES: WHY IT BREAKS</div>
+<div style="position:absolute;left:0;right:0;top:205px;text-align:center;font:500 34px 'Courier 10 Pitch'">How America works — and why it breaks. New case every week.</div>
+<div style="position:absolute;right:120px;top:40px;border:6px solid #b3121f;color:#b3121f;padding:4px 14px;font:700 36px 'Courier 10 Pitch';transform:rotate(8deg)">INVESTIGATED</div></div>${caps}`;}
+if(v==='sign'){document.body.style.background='#111';document.body.style.color='#f2f2f2';
+r.innerHTML=`<div class="lab">2 · Дорожній знак<small>Жовтий знак-попередження — головний символ американської інфраструктури. Впізнається миттєво.</small></div>
+<div class="av" style="background:#111"><svg width="360" height="360"><g transform="translate(180 180) rotate(45)"><rect x="-118" y="-118" width="236" height="236" rx="22" fill="#f7c600" stroke="#111" stroke-width="6"/><rect x="-104" y="-104" width="208" height="208" rx="14" fill="none" stroke="#111" stroke-width="10"/></g>
+<rect x="164" y="98" width="32" height="112" rx="8" fill="#111"/><circle cx="180" cy="248" r="19" fill="#111"/></svg></div>
+<div class="th"><div class="img" style="filter:contrast(1.2) brightness(.8)"></div>
+<svg style="position:absolute;right:30px;top:40px" width="300" height="300"><g transform="translate(150 150) rotate(45)"><rect x="-100" y="-100" width="200" height="200" rx="16" fill="#f7c600" stroke="#111" stroke-width="5"/><rect x="-88" y="-88" width="176" height="176" rx="10" fill="none" stroke="#111" stroke-width="8"/></g>
+<text x="150" y="145" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#111">1 LOOSE</text><text x="150" y="190" text-anchor="middle" font-family="Inter" font-weight="900" font-size="38" fill="#111">WIRE</text></svg></div>
+<div class="bn" style="background:#f7c600"><div style="position:absolute;inset:16px;border:10px solid #111;border-radius:16px"></div>
+<div style="position:absolute;left:0;right:0;top:80px;text-align:center;font:900 120px/1 Inter;color:#111;letter-spacing:-3px">WHY IT BREAKS</div>
+<div style="position:absolute;left:0;right:0;top:220px;text-align:center;font:700 38px Inter;color:#111">How America works — and why it breaks</div></div>${caps}`;}
+if(v==='print'){document.body.style.background='#1d4f91';document.body.style.color='#fff';
+document.body.style.backgroundImage='linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)';document.body.style.backgroundSize='40px 40px';
+r.innerHTML=`<div class="lab">3 · Креслення<small>Синька інженера. У кожному відео головний об'єкт показаний як креслення з розмірами, червоним — місце відмови.</small></div>
+<div class="av" style="background:#1d4f91;border:3px solid rgba(255,255,255,.6)"><svg width="360" height="360" font-family="JetBrains Mono" fill="#fff">
+<rect x="60" y="110" width="240" height="140" fill="none" stroke="#fff" stroke-width="5"/><line x1="60" y1="170" x2="300" y2="170" stroke="#fff" stroke-width="3"/><line x1="200" y1="170" x2="200" y2="250" stroke="#fff" stroke-width="3"/>
+<text x="180" y="155" text-anchor="middle" font-size="40" font-weight="800">WHY IT</text><text x="130" y="222" text-anchor="middle" font-size="34" font-weight="800">BREAKS</text><text x="250" y="222" text-anchor="middle" font-size="30" font-weight="800" fill="#ff5a5a">REV</text></svg></div>
+<div class="th"><div class="img" style="filter:grayscale(1) contrast(1.3) brightness(.9)"></div><div style="position:absolute;inset:0;background:#1d4f91;mix-blend-mode:multiply;opacity:.85"></div>
+<svg style="position:absolute;inset:0" width="768" height="432" font-family="JetBrains Mono"><circle cx="435" cy="300" r="62" fill="none" stroke="#ff5a5a" stroke-width="6" stroke-dasharray="14 8"/>
+<line x1="490" y1="270" x2="600" y2="190" stroke="#fff" stroke-width="3"/><line x1="600" y1="190" x2="740" y2="190" stroke="#fff" stroke-width="3"/>
+<text x="604" y="178" fill="#fff" font-size="30" font-weight="800">1 WIRE</text><text x="30" y="70" fill="#fff" font-size="54" font-weight="800">FAILURE</text><text x="30" y="125" fill="#fff" font-size="54" font-weight="800">POINT</text></svg></div>
+<div class="bn" style="border:3px solid rgba(255,255,255,.7)"><svg width="1520" height="330" font-family="JetBrains Mono" fill="#fff">
+<line x1="40" y1="250" x2="1480" y2="250" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="760" y="150" text-anchor="middle" font-size="96" font-weight="800">WHY IT BREAKS</text><text x="760" y="210" text-anchor="middle" font-size="30">HOW AMERICA WORKS — AND WHY IT BREAKS</text>
+<rect x="1180" y="262" width="320" height="56" fill="none" stroke="#fff" stroke-width="2"/><text x="1196" y="298" font-size="20">SHEET 001 · SCALE 1:1</text></svg></div>${caps}`;}
+if(v==='mono'){document.body.style.background='#0c0c0c';document.body.style.color='#f2f2f2';
+r.innerHTML=`<div class="lab">4 · Сіре і червоне<small>Усі кадри чорно-білі. Червоним фарбується тільки те, що зламалося. Цей прийом стає підписом каналу.</small></div>
+<div class="av" style="background:#0c0c0c;border:2px solid #333"><svg width="360" height="360" font-family="Inter" text-anchor="middle"><text x="180" y="170" font-size="74" font-weight="900" fill="#f2f2f2" letter-spacing="-2">WHY IT</text>
+<text x="164" y="250" font-size="70" font-weight="900" fill="#f2f2f2" letter-spacing="-2">BREAKS</text><circle cx="312" cy="243" r="12" fill="#e5302f"/></svg></div>
+<div class="th"><div class="img" style="filter:grayscale(1) contrast(1.25) brightness(.85)"></div>
+<div class="img" style="filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(.8);-webkit-mask-image:radial-gradient(ellipse 90px 80px at 435px 300px,#000 60%,transparent 100%)"></div>
+<div style="position:absolute;right:34px;top:40px;text-align:right;font:900 92px/0.95 Inter;letter-spacing:-3px;color:#fff">ONE<br>LOOSE<br>WIRE<span style="color:#e5302f">.</span></div></div>
+<div class="bn" style="background:#0c0c0c;border:1px solid #333"><div class="img" style="filter:grayscale(1) brightness(.35);background-position:center 60%"></div>
+<div style="position:absolute;left:0;right:0;top:95px;text-align:center;font:900 116px/1 Inter;letter-spacing:-4px;color:#fff">WHY IT BREAKS<span style="color:#e5302f">.</span></div>
+<div style="position:absolute;left:0;right:0;top:225px;text-align:center;font:600 36px Inter;color:#cfcfcf">How America works — and why it breaks</div></div>${caps}`;}
+</script></body></html>
