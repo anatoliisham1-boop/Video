@@ -9,3 +9,6 @@ videos/*/footage/**/*.jpeg
 videos/*/footage/**/*.png
 videos/*/output/
 videos/*/edit/clips/
+videos/*/footage/**/*.ogv
+videos/*/research/*.pdf
+videos/*/research/*.txt
