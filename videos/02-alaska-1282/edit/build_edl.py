@@ -23,9 +23,9 @@ def p(k,**o): return ('p',img[k],o)
 def g(n,**o): return ('g',G(n),o)
 def v(src,ss,**o): return ('v',src,dict(ss=ss,**o))
 X=[
- (0.0,)+p('n704bfi',zoom=[1.0,1.12]),(4.3,)+v(PDX,122.5),
- (S(1),)+g('t512'),(S(2),)+p('exthole',zoom=[1.0,1.15],pan=[0.62,0.45,0.66,0.42]),(S(3),)+p('cabhole',zoom=[1.05,1.2]),
- (S(4),)+p('cabhole_v',zoom=[1.0,1.1],pan=[0.5,0.4,0.5,0.5]),(S(5),)+p('inv2'),(S(6),)+p('n707',zoom=[1.0,1.1]),
+ (0.0,)+p('cabhole',zoom=[1.3,1.08]),(S(0,3.6),)+p('exthole',zoom=[1.0,1.18],pan=[0.62,0.45,0.66,0.42]),
+ (S(1),)+g('t512'),(S(1,3.4),)+v(PDX,122.5),(S(2),)+p('cabhole_v',zoom=[1.0,1.12],pan=[0.5,0.4,0.5,0.5]),(S(3),)+p('inv0'),
+ (S(4),)+p('inv1'),(S(5),)+p('inv2'),(S(6),)+p('n707',zoom=[1.0,1.1]),
  (S(8),)+p('inv4',zoom=[1.0,1.12]),(S(8,4.0),)+p('lab'),(S(9),)+g('plugbolts'),(S(11),)+p('plant',zoom=[1.0,1.1]),
  (S(12),)+p('n704ext',zoom=[1.0,1.15],pan=[0.4,0.5,0.45,0.5]),(S(12,4.7),)+g('title'),
  # PART 1
@@ -64,7 +64,7 @@ X=[
  # ENDING
  (S(144),)+p('n823'),(S(145),)+p('lab'),(S(146),)+g('paper'),(S(147),)+p('plant'),(S(148),)+p('dep2'),(S(149),)+p('yardlift'),
  (S(150),)+v(PDX,360),(S(151),)+g('seats'),(S(152),)+g('norecord'),(S(153),)+g('plugbolts'),(S(154),)+p('n704ext'),
- (S(155),)+p('n704bfi',zoom=[1.0,1.15]),(677.6,)+g('end'),
+ (S(155),)+p('n704bfi',zoom=[1.0,1.15]),(S(155,4.6),)+g('end'),
 ]
 KIND={'v':'vid','p':'img','g':'gfx'}
 out=[]
@@ -73,7 +73,7 @@ for t,k,ref,o in X:
     if k=='p': e.setdefault('sat',1.0)
     out.append(e)
 ts=[e['t'] for e in out]; assert ts==sorted(ts),[(a,b) for a,b in zip(ts,ts[1:]) if b<a]
-END=684.0
+END=round(T[155]+11.5,2)
 d=[b-a for a,b in zip(ts,ts[1:]+[END])]
 print('shots',len(out),'min',round(min(d),2),'max',round(max(d),2))
 for e,x in zip(out,d):

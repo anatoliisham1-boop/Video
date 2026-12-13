@@ -15,11 +15,11 @@
 ## 0:00 — COLD OPEN
 
 **VO:**
-On January 5th, 2024, a Boeing 737 climbed out of Portland, Oregon, with 177 people on board.
+This hole opened in the side of a brand-new Boeing — at almost fifteen thousand feet, with 177 people on board.
 
-Six minutes later, at almost fifteen thousand feet, a piece of the airplane's wall simply left.
+It was January 5th, 2024, six minutes after takeoff from Portland, Oregon.
 
-A panel the size of a refrigerator door tore away from the side of the cabin, at row 26. Air roared out of the hole. A teenager's shirt was pulled off his body. Phones, a laptop, headrests — gone into the night.
+A panel the size of a refrigerator door had torn away from the cabin wall, at row 26. Air roared out of the hole. A teenager's shirt was pulled off his body. Phones, a laptop, headrests — gone into the night.
 
 The airplane was not old. It had been flying for barely two months.
 
@@ -29,7 +29,7 @@ It was four bolts. Four bolts that were supposed to be there — and weren't. An
 
 This is the story of how a brand-new airplane left the factory with a hole in its paperwork — and how it nearly became a hole in the sky.
 
-> 🎥 Чорний екран → фото NTSB: діра в борту N704AL (зовні) → ч/б, червоний контур отвору. Титр *JAN 5, 2024 · 5:12 PM*. Титр каналу на ~0:40.
+> 🎥 З першого кадру: фото NTSB — дірка в салоні (зсередини), різкий наїзд → дірка зовні. Титр *JAN 5, 2024 · 5:12 PM*. Титр каналу на ~0:40.
 
 ---
 

@@ -1,974 +1,974 @@
 1
-00:00:00,080 --> 00:00:04,820
-On January 5th, 2024, a Boeing
-737 climbed out of Portland,
+00:00:00,100 --> 00:00:02,630
+This hole opened in the side
+of a brand-new Boeing —
 
 2
-00:00:04,840 --> 00:00:07,950
-Oregon, with 177 people on board.
+00:00:02,960 --> 00:00:07,530
+at almost fifteen thousand
+feet, with 177 people on board.
 
 3
-00:00:08,660 --> 00:00:11,310
-Six minutes later, at almost
-fifteen thousand feet,
+00:00:08,180 --> 00:00:13,620
+It was January 5th, 2024, six
+minutes after takeoff from Portland,
 
 4
-00:00:11,700 --> 00:00:13,990
-a piece of the airplane's
-wall simply left.
+00:00:13,640 --> 00:00:14,250
+Oregon.
 
 5
-00:00:14,540 --> 00:00:18,260
-A panel the size of a refrigerator
-door tore away from the side of the
+00:00:14,860 --> 00:00:18,930
+A panel the size of a refrigerator door
+had torn away from the cabin wall,
 
 6
-00:00:18,280 --> 00:00:20,170
-cabin, at row 26.
+00:00:19,100 --> 00:00:20,390
+at row 26.
 
 7
-00:00:20,700 --> 00:00:22,090
+00:00:21,140 --> 00:00:23,090
 Air roared out of the hole.
 
 8
-00:00:22,640 --> 00:00:24,790
+00:00:23,420 --> 00:00:25,650
 A teenager's shirt was
 pulled off his body.
 
 9
-00:00:25,380 --> 00:00:29,310
+00:00:26,060 --> 00:00:29,750
 Phones, a laptop, headrests
 — gone into the night.
 
 10
-00:00:29,960 --> 00:00:31,310
+00:00:30,240 --> 00:00:31,970
 The airplane was not old.
 
 11
-00:00:31,840 --> 00:00:33,870
+00:00:32,400 --> 00:00:34,770
 It had been flying for barely two months.
 
 12
-00:00:34,540 --> 00:00:37,570
+00:00:35,320 --> 00:00:39,190
 And when federal investigators finally
 found out what had gone wrong,
 
 13
-00:00:38,080 --> 00:00:40,600
+00:00:39,480 --> 00:00:42,330
 the answer wasn't a
 crack, or metal fatigue,
 
 14
-00:00:40,620 --> 00:00:41,990
+00:00:42,660 --> 00:00:43,970
 or a design flaw.
 
 15
-00:00:42,560 --> 00:00:43,950
+00:00:44,340 --> 00:00:45,730
 It was four bolts.
 
 16
-00:00:44,620 --> 00:00:46,910
+00:00:46,360 --> 00:00:48,950
 Four bolts that were
 supposed to be there —
 
 17
-00:00:47,180 --> 00:00:48,010
+00:00:49,400 --> 00:00:50,190
 and weren't.
 
 18
-00:00:48,620 --> 00:00:50,450
+00:00:50,800 --> 00:00:53,430
 And nobody could say who took them out.
 
 19
-00:00:51,040 --> 00:00:55,100
+00:00:54,100 --> 00:00:59,020
 This is the story of how a brand-new
 airplane left the factory with a hole
 
 20
-00:00:55,120 --> 00:00:58,810
+00:00:59,040 --> 00:01:02,770
 in its paperwork — and how it
 nearly became a hole in the sky.
 
 21
-00:01:00,420 --> 00:01:03,340
+00:01:04,319 --> 00:01:07,240
 To understand what happened, you need
 to know something strange about this
 
 22
-00:01:03,360 --> 00:01:04,010
+00:01:07,260 --> 00:01:07,910
 airplane.
 
 23
-00:01:04,620 --> 00:01:09,520
+00:01:08,520 --> 00:01:13,420
 The Boeing 737 MAX 9 is a stretched
 version of the most popular jet family
 
 24
-00:01:09,540 --> 00:01:10,270
+00:01:13,440 --> 00:01:14,170
 ever built.
 
 25
-00:01:10,740 --> 00:01:13,250
+00:01:14,640 --> 00:01:17,150
 It's long — a hundred
 and thirty-eight feet.
 
 26
-00:01:13,760 --> 00:01:16,150
+00:01:17,660 --> 00:01:20,070
 And a long airplane can
 carry a lot of people.
 
 27
-00:01:16,800 --> 00:01:21,720
+00:01:20,700 --> 00:01:25,620
 If an airline packs it with seats,
 federal rules say it needs more emergency
 
 28
-00:01:21,740 --> 00:01:22,410
+00:01:25,640 --> 00:01:26,310
 exits.
 
 29
-00:01:23,100 --> 00:01:27,750
+00:01:27,000 --> 00:01:31,650
 So Boeing built the MAX 9 with an
 extra exit opening on each side,
 
 30
-00:01:28,160 --> 00:01:29,070
+00:01:32,060 --> 00:01:32,970
 behind the wing.
 
 31
-00:01:29,740 --> 00:01:34,290
+00:01:33,640 --> 00:01:38,190
 But many airlines, like Alaska, don't
 fill their planes that tightly.
 
 32
-00:01:34,940 --> 00:01:36,790
+00:01:38,840 --> 00:01:40,690
 They don't need that extra exit.
 
 33
-00:01:37,480 --> 00:01:41,770
+00:01:41,380 --> 00:01:45,670
 So instead of a working door, the
 hole gets filled with a door plug.
 
 34
-00:01:42,420 --> 00:01:47,410
+00:01:46,320 --> 00:01:51,310
 From outside, it looks like an ordinary
 piece of fuselage with a window.
 
 35
-00:01:48,080 --> 00:01:50,690
+00:01:51,980 --> 00:01:54,590
 Inside the cabin, you'd never notice it.
 
 36
-00:01:51,300 --> 00:01:55,250
+00:01:55,200 --> 00:01:59,150
 It's a panel about two and a half
 feet wide and five feet tall,
 
 37
-00:01:55,720 --> 00:01:57,650
+00:01:59,620 --> 00:02:01,550
 weighing sixty-three pounds.
 
 38
-00:01:58,440 --> 00:02:00,150
+00:02:02,340 --> 00:02:04,050
 Here's how it stays in place.
 
 39
-00:02:00,960 --> 00:02:05,180
+00:02:04,860 --> 00:02:09,080
 At cruising altitude, the air pressure
 inside the cabin is much higher
 
 40
-00:02:05,200 --> 00:02:06,130
+00:02:09,100 --> 00:02:10,030
 than outside.
 
 41
-00:02:06,540 --> 00:02:09,810
+00:02:10,440 --> 00:02:13,710
 That pressure pushes outward on
 every square inch of the airplane —
 
 42
-00:02:10,400 --> 00:02:13,210
+00:02:14,300 --> 00:02:17,110
 several tons of force
 on a panel that size.
 
 43
-00:02:13,980 --> 00:02:17,580
+00:02:17,880 --> 00:02:21,480
 The plug resists that force with
 twelve small metal fittings along its
 
 44
-00:02:17,600 --> 00:02:18,330
+00:02:21,500 --> 00:02:22,230
 sides.
 
 45
-00:02:18,900 --> 00:02:22,590
+00:02:22,800 --> 00:02:26,490
 They hook against twelve matching
 stops on the airplane's frame,
 
 46
-00:02:22,760 --> 00:02:24,670
+00:02:26,660 --> 00:02:28,570
 like the teeth of a lock.
 
 47
-00:02:25,200 --> 00:02:28,840
+00:02:29,100 --> 00:02:32,740
 As long as those teeth are lined up,
 the cabin pressure actually pushes
 
 48
-00:02:28,860 --> 00:02:30,630
+00:02:32,760 --> 00:02:34,530
 the plug tighter into its frame.
 
 49
-00:02:31,260 --> 00:02:32,330
+00:02:35,160 --> 00:02:36,230
 But there's a catch.
 
 50
-00:02:32,940 --> 00:02:35,270
+00:02:36,860 --> 00:02:39,170
 The plug is designed to be lifted.
 
 51
-00:02:35,920 --> 00:02:39,450
+00:02:39,820 --> 00:02:43,350
 Raise it a couple of inches, and
 the teeth slide past each other —
 
 52
-00:02:39,840 --> 00:02:42,130
+00:02:43,740 --> 00:02:46,030
 and the plug can swing
 open for maintenance.
 
 53
-00:02:42,940 --> 00:02:45,510
+00:02:46,840 --> 00:02:49,410
 So what stops it from rising on its own?
 
 54
-00:02:46,560 --> 00:02:47,430
+00:02:50,460 --> 00:02:51,330
 Four bolts.
 
 55
-00:02:48,080 --> 00:02:51,070
+00:02:51,980 --> 00:02:54,970
 Two at the top, two at the bottom.
 
 56
-00:02:51,980 --> 00:02:54,090
+00:02:55,880 --> 00:02:57,990
 They're the only things
 that hold the plug down.
 
 57
-00:02:55,680 --> 00:02:59,910
+00:02:59,580 --> 00:03:03,810
 Alaska Airlines Flight 1282 pushed
 back in Portland a little after five
 
 58
-00:03:00,060 --> 00:03:02,950
+00:03:03,960 --> 00:03:06,850
 in the evening, bound
 for Ontario, California.
 
 59
-00:03:03,600 --> 00:03:08,870
+00:03:07,500 --> 00:03:12,770
 On board: 171 passengers, two
 pilots, four flight attendants.
 
 60
-00:03:09,580 --> 00:03:14,220
+00:03:13,480 --> 00:03:18,120
 The airplane, registered N704AL, had
 been delivered by Boeing just ten
 
 61
-00:03:14,240 --> 00:03:15,090
+00:03:18,140 --> 00:03:19,010
 weeks earlier.
 
 62
-00:03:15,760 --> 00:03:19,870
+00:03:19,660 --> 00:03:23,770
 At 5:12 PM, climbing through about
 fourteen thousand eight hundred feet,
 
 63
-00:03:20,340 --> 00:03:21,750
+00:03:24,240 --> 00:03:25,650
 there was a loud bang.
 
 64
-00:03:22,320 --> 00:03:24,410
+00:03:26,220 --> 00:03:28,310
 The cabin pressure dropped instantly.
 
 65
-00:03:24,960 --> 00:03:26,890
+00:03:28,860 --> 00:03:30,790
 Warning horns sounded in the cockpit.
 
 66
-00:03:27,260 --> 00:03:31,330
+00:03:31,160 --> 00:03:35,230
 The cockpit door — which is designed to
 blow open in a rapid depressurization,
 
 67
-00:03:31,600 --> 00:03:35,240
+00:03:35,500 --> 00:03:39,140
 a detail the crew had never been told
 — slammed open and struck a flight
 
 68
-00:03:35,260 --> 00:03:35,950
+00:03:39,160 --> 00:03:39,850
 attendant.
 
 69
-00:03:36,480 --> 00:03:38,870
+00:03:40,380 --> 00:03:42,770
 The first officer's headset
 was ripped off her head.
 
 70
-00:03:39,180 --> 00:03:40,850
+00:03:43,080 --> 00:03:44,750
 The checklist flew out of its holder.
 
 71
-00:03:41,300 --> 00:03:44,140
+00:03:45,200 --> 00:03:48,040
 Both pilots grabbed their
 oxygen masks within seconds,
 
 72
-00:03:44,160 --> 00:03:46,350
+00:03:48,060 --> 00:03:50,250
 from memory, exactly as trained.
 
 73
-00:03:46,880 --> 00:03:48,650
+00:03:50,780 --> 00:03:52,550
 The captain started a descent.
 
 74
-00:03:49,000 --> 00:03:51,090
+00:03:52,900 --> 00:03:54,990
 The first officer declared an emergency.
 
 75
-00:03:51,640 --> 00:03:54,210
+00:03:55,540 --> 00:03:58,110
 In the cabin, oxygen masks dropped.
 
 76
-00:03:54,660 --> 00:03:58,170
+00:03:58,540 --> 00:04:02,070
 Air screamed through a hole
 in the left side of row 26.
 
 77
-00:03:58,700 --> 00:04:01,210
+00:04:02,620 --> 00:04:05,110
 The flight attendants couldn't
 hear the pilots over the noise.
 
 78
-00:04:01,860 --> 00:04:03,950
+00:04:05,760 --> 00:04:07,850
 One of them made her way
 back and saw the hole —
 
 79
-00:04:04,400 --> 00:04:07,800
+00:04:08,300 --> 00:04:11,700
 and a mother who believed her
 fifteen-year-old son had been blown out of
 
 80
-00:04:07,820 --> 00:04:08,550
+00:04:11,720 --> 00:04:12,450
 the airplane.
 
 81
-00:04:08,660 --> 00:04:09,350
+00:04:12,560 --> 00:04:13,250
 He hadn't.
 
 82
-00:04:09,700 --> 00:04:11,490
+00:04:13,600 --> 00:04:15,390
 He'd been sitting in row 25.
 
 83
-00:04:12,120 --> 00:04:15,250
+00:04:16,019 --> 00:04:19,170
 The decompression tore off his
 shirt, and he moved to another seat.
 
 84
-00:04:16,079 --> 00:04:19,290
+00:04:19,980 --> 00:04:23,190
 And row 26, the two seats
 right next to the plug?
 
 85
-00:04:20,000 --> 00:04:20,829
+00:04:23,900 --> 00:04:24,730
 They were empty.
 
 86
-00:04:21,279 --> 00:04:24,570
+00:04:25,180 --> 00:04:28,470
 Two passengers had checked
 in for 26A and 26B —
 
 87
-00:04:25,060 --> 00:04:28,030
+00:04:28,960 --> 00:04:31,930
 but showed up late to the airport
 and were put on a later flight.
 
 88
-00:04:28,580 --> 00:04:33,090
+00:04:32,480 --> 00:04:36,990
 Fourteen minutes after the bang,
 Flight 1282 landed back in Portland.
 
 89
-00:04:33,760 --> 00:04:37,090
+00:04:37,660 --> 00:04:40,990
 Seven passengers and one flight
 attendant had minor injuries.
 
 90
-00:04:37,160 --> 00:04:38,050
+00:04:41,060 --> 00:04:41,950
 Nobody died.
 
 91
-00:04:39,360 --> 00:04:42,880
+00:04:43,260 --> 00:04:46,800
 The National Transportation Safety
 Board had investigators in Portland
 
 92
-00:04:42,900 --> 00:04:43,710
+00:04:46,820 --> 00:04:47,630
 the next day.
 
 93
-00:04:44,260 --> 00:04:47,290
+00:04:48,160 --> 00:04:51,210
 The first question was
 obvious: where was the plug?
 
 94
-00:04:47,940 --> 00:04:52,050
+00:04:51,840 --> 00:04:55,950
 The answer came two days later from
 a science teacher named Bob Sauer.
 
 95
-00:04:52,800 --> 00:04:56,610
+00:04:56,700 --> 00:05:00,510
 A sixty-three-pound piece of a
 Boeing was lying in his backyard,
 
 96
-00:04:56,780 --> 00:04:58,790
+00:05:00,680 --> 00:05:02,690
 in the trees west of Portland.
 
 97
-00:04:59,520 --> 00:05:03,370
+00:05:03,420 --> 00:05:07,270
 Around the same time, a man found
 an iPhone on the side of a road.
 
 98
-00:05:04,040 --> 00:05:06,010
+00:05:07,940 --> 00:05:09,910
 It had fallen sixteen thousand feet.
 
 99
-00:05:06,400 --> 00:05:10,750
+00:05:10,320 --> 00:05:14,650
 It still worked — open to an
 Alaska Airlines baggage receipt.
 
 100
-00:05:11,440 --> 00:05:14,810
+00:05:15,340 --> 00:05:18,710
 The plug itself told
 investigators most of the story.
 
 101
-00:05:15,480 --> 00:05:17,610
+00:05:19,380 --> 00:05:21,510
 All twelve of its fittings were intact.
 
 102
-00:05:18,240 --> 00:05:22,960
+00:05:22,140 --> 00:05:26,860
 But they had scrape marks — marks
 that showed the plug had slid upward
 
 103
-00:05:22,980 --> 00:05:24,290
+00:05:26,880 --> 00:05:28,190
 before it flew out.
 
 104
-00:05:24,860 --> 00:05:27,830
+00:05:28,780 --> 00:05:31,730
 And when the investigators looked
 at the hole in the airplane,
 
 105
-00:05:28,140 --> 00:05:29,630
+00:05:32,040 --> 00:05:33,530
 they noticed something missing.
 
 106
-00:05:30,040 --> 00:05:32,810
+00:05:33,940 --> 00:05:36,710
 The four bolts that hold
 the plug down were nowhere.
 
 107
-00:05:33,380 --> 00:05:34,490
+00:05:37,280 --> 00:05:38,390
 Not in the airplane.
 
 108
-00:05:34,600 --> 00:05:35,710
+00:05:38,500 --> 00:05:39,610
 Not on the ground.
 
 109
-00:05:36,300 --> 00:05:38,670
+00:05:40,200 --> 00:05:42,570
 There was no sign they'd been torn out.
 
 110
-00:05:39,300 --> 00:05:40,850
+00:05:43,200 --> 00:05:44,750
 The holes showed no damage.
 
 111
-00:05:41,440 --> 00:05:44,310
+00:05:45,340 --> 00:05:48,210
 The NTSB came to a conclusion
 that stunned the industry:
 
 112
-00:05:44,780 --> 00:05:46,770
+00:05:48,680 --> 00:05:50,670
 the bolts weren't there
 when the plane took off.
 
 113
-00:05:47,180 --> 00:05:49,470
+00:05:51,080 --> 00:05:53,370
 They probably weren't there
 when Boeing delivered it.
 
 114
-00:05:50,940 --> 00:05:54,380
+00:05:54,840 --> 00:05:58,280
 To find out why, you have to follow
 the airplane's body back through the
 
 115
-00:05:54,400 --> 00:05:55,110
+00:05:58,300 --> 00:05:59,010
 factory.
 
 116
-00:05:55,740 --> 00:05:58,550
+00:05:59,640 --> 00:06:02,450
 Boeing doesn't build the whole 737 itself.
 
 117
-00:05:59,200 --> 00:06:02,530
+00:06:03,104 --> 00:06:06,434
 The fuselage is made by a
 supplier, Spirit AeroSystems,
 
 118
-00:06:02,680 --> 00:06:04,030
+00:06:06,584 --> 00:06:07,914
 in Wichita, Kansas.
 
 119
-00:06:04,616 --> 00:06:07,166
+00:06:08,504 --> 00:06:11,054
 It's shipped by rail, more
 than fifteen hundred miles,
 
 120
-00:06:07,256 --> 00:06:10,126
+00:06:11,164 --> 00:06:14,034
 to Boeing's plant in Renton,
 Washington, near Seattle.
 
 121
-00:06:10,716 --> 00:06:13,486
+00:06:14,604 --> 00:06:17,374
 There, the wings, engines
 and interior go in.
 
 122
-00:06:14,176 --> 00:06:16,686
+00:06:18,064 --> 00:06:20,574
 In Wichita, the plug was
 installed and closed —
 
 123
-00:06:16,876 --> 00:06:19,926
+00:06:20,784 --> 00:06:23,814
 bolts and all — in July 2023.
 
 124
-00:06:20,635 --> 00:06:21,646
+00:06:24,544 --> 00:06:25,554
 Records show it.
 
 125
-00:06:22,436 --> 00:06:25,046
+00:06:26,344 --> 00:06:28,934
 The fuselage arrived in
 Renton at the end of August.
 
 126
-00:06:25,576 --> 00:06:30,036
+00:06:29,484 --> 00:06:33,944
 Then, during an inspection, Boeing
 workers found five damaged rivets on
 
 127
-00:06:30,056 --> 00:06:32,506
+00:06:33,964 --> 00:06:36,414
 the frame right next
 to the left door plug.
 
 128
-00:06:33,136 --> 00:06:35,346
+00:06:37,044 --> 00:06:39,234
 What followed was a slow-moving argument.
 
 129
-00:06:36,096 --> 00:06:38,806
+00:06:39,984 --> 00:06:42,714
 A Spirit mechanic stamped
 the rivets as replaced —
 
 130
-00:06:39,256 --> 00:06:40,966
+00:06:43,144 --> 00:06:44,854
 they had actually just been painted over.
 
 131
-00:06:41,636 --> 00:06:44,426
+00:06:45,544 --> 00:06:48,314
 He later said he'd confused
 this airplane with another one.
 
 132
-00:06:45,116 --> 00:06:47,166
+00:06:49,024 --> 00:06:51,074
 Spirit called the damage acceptable.
 
 133
-00:06:47,796 --> 00:06:50,186
+00:06:51,704 --> 00:06:54,074
 Boeing said no, replace them.
 
 134
-00:06:51,056 --> 00:06:54,466
+00:06:54,944 --> 00:06:58,354
 The issue was escalated, up through
 three levels of management.
 
 135
-00:06:54,976 --> 00:06:57,926
+00:06:58,884 --> 00:07:01,834
 To reach those rivets, someone
 had to open the door plug.
 
 136
-00:06:58,176 --> 00:07:01,406
+00:07:02,084 --> 00:07:05,294
 And opening the plug means
 taking out the four bolts.
 
 137
-00:07:01,976 --> 00:07:05,226
+00:07:05,884 --> 00:07:09,134
 On September 18th, 2023,
 the plug was opened.
 
 138
-00:07:05,876 --> 00:07:08,706
+00:07:09,784 --> 00:07:12,614
 One worker later remembered
 seeing it hanging open,
 
 139
-00:07:08,956 --> 00:07:10,206
+00:07:12,864 --> 00:07:14,094
 held up with a strap.
 
 140
-00:07:10,956 --> 00:07:13,826
+00:07:14,864 --> 00:07:17,714
 On September 19th, the rivets were fixed.
 
 141
-00:07:14,396 --> 00:07:18,136
+00:07:18,304 --> 00:07:22,044
 That evening, the plug was closed —
 during a shift when no member of the
 
 142
-00:07:18,156 --> 00:07:19,406
+00:07:22,064 --> 00:07:23,294
 door team was on duty.
 
 143
-00:07:20,096 --> 00:07:21,906
+00:07:24,004 --> 00:07:25,794
 The bolts were not put back.
 
 144
-00:07:23,516 --> 00:07:26,166
+00:07:27,424 --> 00:07:30,074
 How could that happen at the
 world's biggest aircraft maker?
 
 145
-00:07:26,816 --> 00:07:28,286
+00:07:30,724 --> 00:07:32,194
 Here's how it's supposed to work.
 
 146
-00:07:28,836 --> 00:07:32,226
+00:07:32,744 --> 00:07:36,134
 Every job on a Boeing airplane
 is tracked in a computer system.
 
 147
-00:07:32,876 --> 00:07:36,186
+00:07:36,764 --> 00:07:40,074
 If a worker removes something that
 was already installed and inspected
 
 148
-00:07:36,516 --> 00:07:40,876
+00:07:40,404 --> 00:07:44,764
 — like a door plug — they're required
 to create what Boeing calls a removal
 
 149
-00:07:40,896 --> 00:07:41,506
+00:07:44,784 --> 00:07:45,414
 record.
 
 150
-00:07:42,156 --> 00:07:44,066
+00:07:46,044 --> 00:07:47,974
 That record is the safety net.
 
 151
-00:07:44,156 --> 00:07:47,026
+00:07:48,044 --> 00:07:50,934
 It says: this part was taken off.
 
 152
-00:07:47,376 --> 00:07:49,566
+00:07:51,284 --> 00:07:53,454
 It lists every step to put it back.
 
 153
-00:07:49,936 --> 00:07:53,816
+00:07:53,844 --> 00:07:57,724
 And it requires a quality inspector
 to check the work and sign off before
 
 154
-00:07:53,836 --> 00:07:55,146
+00:07:57,744 --> 00:07:59,034
 the airplane moves on.
 
 155
-00:07:55,876 --> 00:07:59,266
+00:07:59,784 --> 00:08:03,174
 For this door plug, no removal
 record was ever created.
 
 156
-00:07:59,916 --> 00:08:02,706
+00:08:03,804 --> 00:08:06,614
 So, in the system, the plug
 had never been opened.
 
 157
-00:08:03,356 --> 00:08:05,186
+00:08:07,264 --> 00:08:09,094
 There was nothing to reinstall.
 
 158
-00:08:05,596 --> 00:08:07,526
+00:08:09,504 --> 00:08:11,414
 Nothing for an inspector to check.
 
 159
-00:08:08,196 --> 00:08:11,966
+00:08:12,084 --> 00:08:15,854
 The airplane rolled on down the
 line, got its seats and panels,
 
 160
-00:08:12,336 --> 00:08:17,766
+00:08:16,224 --> 00:08:21,654
 passed its tests, and was delivered
 to Alaska Airlines on October 31st.
 
 161
-00:08:18,456 --> 00:08:22,026
+00:08:22,364 --> 00:08:25,934
 The NTSB interviewed dozens of
 people at Boeing and Spirit.
 
 162
-00:08:22,676 --> 00:08:24,826
+00:08:26,584 --> 00:08:28,714
 Not one of them knew who opened the plug,
 
 163
-00:08:25,216 --> 00:08:26,286
+00:08:29,104 --> 00:08:30,194
 or who closed it.
 
 164
-00:08:26,876 --> 00:08:30,426
+00:08:30,784 --> 00:08:34,314
 Boeing keeps security camera
 footage for thirty days.
 
 165
-00:08:31,076 --> 00:08:33,226
+00:08:34,964 --> 00:08:37,134
 By the time of the
 accident, it was long gone.
 
 166
-00:08:33,576 --> 00:08:36,586
+00:08:37,484 --> 00:08:40,494
 And the investigators found
 this wasn't a one-time slip.
 
 167
-00:08:37,216 --> 00:08:40,366
+00:08:41,124 --> 00:08:44,254
 Boeing's own instructions
 for removing parts were,
 
 168
-00:08:40,516 --> 00:08:44,326
+00:08:44,404 --> 00:08:48,234
 in the NTSB's words,
 unclear and hard to use.
 
 169
-00:08:45,136 --> 00:08:48,246
+00:08:49,024 --> 00:08:52,154
 They had a history of problems
 going back at least ten years.
 
 170
-00:08:48,796 --> 00:08:53,156
+00:08:52,704 --> 00:08:57,044
 Boeing had promised fixes, and the
 Federal Aviation Administration had
 
 171
-00:08:53,176 --> 00:08:54,086
+00:08:57,064 --> 00:08:57,974
 accepted them.
 
 172
-00:08:54,156 --> 00:08:55,126
+00:08:58,064 --> 00:08:59,014
 They didn't work.
 
 173
-00:08:56,456 --> 00:08:59,306
+00:09:00,364 --> 00:09:03,194
 Now here's the part that
 keeps engineers up at night.
 
 174
-00:08:59,656 --> 00:09:01,906
+00:09:03,564 --> 00:09:05,814
 That airplane didn't fail
 on its first flight.
 
 175
-00:09:02,196 --> 00:09:05,146
+00:09:06,104 --> 00:09:09,054
 It flew 154 times without those bolts.
 
 176
-00:09:05,756 --> 00:09:09,706
+00:09:09,664 --> 00:09:13,614
 With nothing holding it down, every
 flight nudged the plug upward —
 
 177
-00:09:09,996 --> 00:09:11,526
+00:09:13,904 --> 00:09:15,434
 by fractions of an inch.
 
 178
-00:09:12,176 --> 00:09:15,426
+00:09:16,084 --> 00:09:19,314
 Vibration, pressure,
 gravity in turbulence.
 
 179
-00:09:16,216 --> 00:09:19,766
+00:09:20,104 --> 00:09:23,674
 Each time, the teeth slid a
 little further across each other.
 
 180
-00:09:20,436 --> 00:09:23,626
+00:09:24,344 --> 00:09:27,514
 On flight 155, they
 slipped past completely.
 
 181
-00:09:24,296 --> 00:09:28,356
+00:09:28,204 --> 00:09:32,264
 In the weeks before, a pressurization
 warning light had come on three times
 
 182
-00:09:28,376 --> 00:09:29,386
+00:09:32,284 --> 00:09:33,274
 on this airplane.
 
 183
-00:09:29,936 --> 00:09:33,426
+00:09:33,844 --> 00:09:37,334
 Alaska had stopped flying it on long
 routes over the ocean to Hawaii —
 
 184
-00:09:33,556 --> 00:09:34,526
+00:09:37,464 --> 00:09:38,434
 just in case.
 
 185
-00:09:35,156 --> 00:09:39,096
+00:09:39,064 --> 00:09:43,004
 But the NTSB found no evidence those
 warnings had anything to do with the
 
 186
-00:09:39,116 --> 00:09:39,686
+00:09:43,024 --> 00:09:43,594
 plug.
 
 187
-00:09:40,156 --> 00:09:44,656
+00:09:44,044 --> 00:09:48,544
 And the slow upward creep wouldn't have
 been visible in any normal preflight
 
 188
-00:09:44,676 --> 00:09:45,206
+00:09:48,564 --> 00:09:49,094
 check.
 
 189
-00:09:45,856 --> 00:09:49,266
+00:09:49,744 --> 00:09:53,174
 In other words: there was no way
 for the airline to catch it.
 
 190
-00:09:49,816 --> 00:09:52,686
+00:09:53,704 --> 00:09:56,594
 The only place it could have
 been caught was the factory.
 
 191
-00:09:54,296 --> 00:09:59,866
+00:09:58,204 --> 00:10:03,754
 The day after the accident, the FAA
 grounded 171 MAX 9s with door plugs.
 
 192
-00:10:00,436 --> 00:10:04,196
+00:10:04,324 --> 00:10:08,104
 Within days, United and Alaska reported
 finding loose bolts on some of
 
 193
-00:10:04,216 --> 00:10:05,246
+00:10:08,124 --> 00:10:09,154
 their other planes.
 
 194
-00:10:05,916 --> 00:10:10,326
+00:10:09,824 --> 00:10:14,234
 The FAA capped how many 737s
 Boeing could build each month.
 
 195
-00:10:10,996 --> 00:10:13,466
+00:10:14,904 --> 00:10:17,374
 Boeing's CEO announced he would step down.
 
 196
-00:10:13,776 --> 00:10:17,066
+00:10:17,684 --> 00:10:20,953
 And the NTSB issued nineteen
 new safety recommendations —
 
 197
-00:10:17,396 --> 00:10:22,466
+00:10:21,304 --> 00:10:26,354
 to Boeing and to the FAA, the agency
 that's supposed to be watching Boeing.
 
 198
-00:10:23,156 --> 00:10:28,216
+00:10:27,044 --> 00:10:32,104
 Its final verdict, in June 2025: the
 plug came off because of Boeing's
 
 199
-00:10:28,236 --> 00:10:30,716
+00:10:32,124 --> 00:10:34,604
 failure to provide adequate
 training, guidance,
 
 200
-00:10:30,736 --> 00:10:34,426
+00:10:34,624 --> 00:10:38,314
 and oversight — and the FAA's oversight
 wasn't good enough to catch it.
 
 201
-00:10:35,896 --> 00:10:38,426
+00:10:39,784 --> 00:10:42,314
 We like to think airplanes
 are held together by metal.
 
 202
-00:10:38,796 --> 00:10:41,346
+00:10:42,684 --> 00:10:45,234
 Rivets, bolts, aluminum, titanium.
 
 203
-00:10:41,776 --> 00:10:44,566
+00:10:45,684 --> 00:10:48,474
 But a modern airliner is
 also held together by paper.
 
 204
-00:10:45,136 --> 00:10:49,556
+00:10:49,044 --> 00:10:53,444
 By records, signatures, checklists —
 by one person writing down what they
 
 205
-00:10:49,576 --> 00:10:52,106
+00:10:53,464 --> 00:10:56,014
 did, so the next person
 knows what's left to do.
 
 206
-00:10:52,676 --> 00:10:56,566
+00:10:56,564 --> 00:11:00,454
 On Flight 1282, the metal did
 exactly what it was designed to do.
 
 207
-00:10:56,876 --> 00:10:59,566
+00:11:00,764 --> 00:11:03,454
 The plug held for 154 flights.
 
 208
-00:11:00,176 --> 00:11:02,706
+00:11:04,064 --> 00:11:06,614
 The pilots and flight
 attendants did their jobs.
 
 209
-00:11:03,156 --> 00:11:04,786
+00:11:07,064 --> 00:11:08,674
 Two empty seats did the rest.
 
 210
-00:11:05,476 --> 00:11:09,326
+00:11:09,384 --> 00:11:13,234
 What broke was the piece you can't
 see: a record that was never written.
 
 211
-00:11:09,956 --> 00:11:10,866
+00:11:13,864 --> 00:11:14,754
 Four bolts.
 
 212
-00:11:11,316 --> 00:11:12,606
+00:11:15,184 --> 00:11:16,494
 One missing piece of paper.
 
 213
-00:11:13,016 --> 00:11:16,266
+00:11:16,904 --> 00:11:20,174
 And 177 people who got very, very lucky.

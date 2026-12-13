@@ -75,7 +75,7 @@ def main():
     audio = os.path.join(VDIR, edl['audio'])
     fade_out = end - 1.5
     run(['ffmpeg', '-y', '-v', 'error', '-i', silent, '-i', audio,
-         '-filter_complex', f"[0:v]fade=t=in:st=0:d=1,fade=t=out:st={fade_out}:d=1.5[v];"
+         '-filter_complex', f"[0:v]fade=t=in:st=0:d=0.3,fade=t=out:st={fade_out}:d=1.5[v];"
                             f"[1:a]adelay={int(edl.get('audio_offset',0)*1000)}:all=1,apad,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
          '-map', '[v]', '-map', '[a]', '-t', str(end),
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
