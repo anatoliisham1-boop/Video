@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#f2f2f2}
+.red{color:#e5302f}
+#k{position:absolute;top:250px;left:0;right:0;text-align:center;font:700 34px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#bdbdbd}
+#t{position:absolute;top:310px;left:0;right:0;text-align:center;font:900 112px/0.98 Inter;letter-spacing:-.035em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#bar{position:absolute;top:618px;left:0;width:1080px;height:4px;background:#e5302f}
+#w{position:absolute;bottom:150px;left:0;right:0;text-align:center;font:900 40px/1 Inter;letter-spacing:-.02em;opacity:.9}
+</style></head><body>
+<div id="k"></div><div id="t"></div><div id="bar"></div>
+<div id="w">WHY IT BREAKS<span class="red">.</span></div>
+<script>
+const p=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+document.getElementById('k').textContent=p.kicker;
+document.getElementById('t').innerHTML=p.title.join('<br>');
+</script></body></html>

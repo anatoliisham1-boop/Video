@@ -1,0 +1,70 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Inter,78,&H00F2F2F2,&H00F2F2F2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.54,C,,0,0,0,,{\pos(540,1420)}TO REACH THOSE
+Dialogue: 0,0:00:00.54,0:00:01.26,C,,0,0,0,,{\pos(540,1420)}RIVETS,
+Dialogue: 0,0:00:01.26,0:00:01.84,C,,0,0,0,,{\pos(540,1420)}SOMEONE HAD TO
+Dialogue: 0,0:00:01.84,0:00:02.46,C,,0,0,0,,{\pos(540,1420)}OPEN THE DOOR
+Dialogue: 0,0:00:02.46,0:00:03.20,C,,0,0,0,,{\pos(540,1420)}PLUG,
+Dialogue: 0,0:00:03.20,0:00:03.86,C,,0,0,0,,{\pos(540,1420)}AND OPENING THE
+Dialogue: 0,0:00:03.86,0:00:05.10,C,,0,0,0,,{\pos(540,1420)}PLUG MEANS TAKING
+Dialogue: 0,0:00:05.10,0:00:05.74,C,,0,0,0,,{\pos(540,1420)}OUT THE FOUR
+Dialogue: 0,0:00:05.74,0:00:06.76,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}BOLTS{\c&HF2F2F2&}.
+Dialogue: 0,0:00:07.00,0:00:08.04,C,,0,0,0,,{\pos(540,1420)}ON SEPTEMBER 18TH,
+Dialogue: 0,0:00:08.04,0:00:09.12,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}2023{\c&HF2F2F2&},
+Dialogue: 0,0:00:09.12,0:00:09.70,C,,0,0,0,,{\pos(540,1420)}THE PLUG WAS
+Dialogue: 0,0:00:09.70,0:00:10.60,C,,0,0,0,,{\pos(540,1420)}OPENED.
+Dialogue: 0,0:00:10.90,0:00:11.76,C,,0,0,0,,{\pos(540,1420)}ONE WORKER LATER
+Dialogue: 0,0:00:11.76,0:00:12.78,C,,0,0,0,,{\pos(540,1420)}REMEMBERED SEEING
+Dialogue: 0,0:00:12.78,0:00:13.98,C,,0,0,0,,{\pos(540,1420)}IT HANGING OPEN,
+Dialogue: 0,0:00:13.98,0:00:14.48,C,,0,0,0,,{\pos(540,1420)}HELD UP WITH
+Dialogue: 0,0:00:14.48,0:00:15.56,C,,0,0,0,,{\pos(540,1420)}A STRAP.
+Dialogue: 0,0:00:15.98,0:00:17.52,C,,0,0,0,,{\pos(540,1420)}ON SEPTEMBER 19TH,
+Dialogue: 0,0:00:17.52,0:00:18.20,C,,0,0,0,,{\pos(540,1420)}THE RIVETS WERE
+Dialogue: 0,0:00:18.20,0:00:19.18,C,,0,0,0,,{\pos(540,1420)}FIXED.
+Dialogue: 0,0:00:19.42,0:00:19.96,C,,0,0,0,,{\pos(540,1420)}THAT EVENING,
+Dialogue: 0,0:00:19.96,0:00:20.54,C,,0,0,0,,{\pos(540,1420)}THE PLUG WAS
+Dialogue: 0,0:00:20.54,0:00:21.98,C,,0,0,0,,{\pos(540,1420)}CLOSED DURING A
+Dialogue: 0,0:00:21.98,0:00:22.66,C,,0,0,0,,{\pos(540,1420)}SHIFT WHEN NO
+Dialogue: 0,0:00:22.66,0:00:23.18,C,,0,0,0,,{\pos(540,1420)}MEMBER OF THE
+Dialogue: 0,0:00:23.18,0:00:23.76,C,,0,0,0,,{\pos(540,1420)}DOOR TEAM WAS
+Dialogue: 0,0:00:23.76,0:00:24.76,C,,0,0,0,,{\pos(540,1420)}ON DUTY.
+Dialogue: 0,0:00:25.12,0:00:25.88,C,,0,0,0,,{\pos(540,1420)}THE {\c&H2F30E5&}BOLTS{\c&HF2F2F2&} WERE
+Dialogue: 0,0:00:25.88,0:00:27.26,C,,0,0,0,,{\pos(540,1420)}NOT PUT BACK.
+Dialogue: 0,0:00:28.54,0:00:29.12,C,,0,0,0,,{\pos(540,1420)}FOR THIS DOOR
+Dialogue: 0,0:00:29.12,0:00:29.80,C,,0,0,0,,{\pos(540,1420)}PLUG,
+Dialogue: 0,0:00:29.80,0:00:30.82,C,,0,0,0,,{\pos(540,1420)}NO REMOVAL RECORD
+Dialogue: 0,0:00:30.82,0:00:32.28,C,,0,0,0,,{\pos(540,1420)}WAS EVER CREATED.
+Dialogue: 0,0:00:32.56,0:00:32.84,C,,0,0,0,,{\pos(540,1420)}SO,
+Dialogue: 0,0:00:32.84,0:00:33.84,C,,0,0,0,,{\pos(540,1420)}IN THE SYSTEM,
+Dialogue: 0,0:00:33.84,0:00:34.38,C,,0,0,0,,{\pos(540,1420)}THE PLUG HAD
+Dialogue: 0,0:00:34.38,0:00:35.72,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}NEVER{\c&HF2F2F2&} BEEN OPENED.
+Dialogue: 0,0:00:36.02,0:00:36.82,C,,0,0,0,,{\pos(540,1420)}THERE WAS NOTHING
+Dialogue: 0,0:00:36.82,0:00:38.20,C,,0,0,0,,{\pos(540,1420)}TO REINSTALL,
+Dialogue: 0,0:00:38.26,0:00:38.84,C,,0,0,0,,{\pos(540,1420)}NOTHING FOR AN
+Dialogue: 0,0:00:38.84,0:00:40.52,C,,0,0,0,,{\pos(540,1420)}INSPECTOR TO CHECK.
+Dialogue: 0,0:00:40.84,0:00:42.10,C,,0,0,0,,{\pos(540,1420)}THE NTSB INTERVIEWED
+Dialogue: 0,0:00:42.10,0:00:43.02,C,,0,0,0,,{\pos(540,1420)}DOZENS OF PEOPLE
+Dialogue: 0,0:00:43.02,0:00:43.78,C,,0,0,0,,{\pos(540,1420)}AT BOEING AND
+Dialogue: 0,0:00:43.78,0:00:44.76,C,,0,0,0,,{\pos(540,1420)}SPIRIT.
+Dialogue: 0,0:00:45.06,0:00:45.58,C,,0,0,0,,{\pos(540,1420)}NOT ONE OF
+Dialogue: 0,0:00:45.58,0:00:46.22,C,,0,0,0,,{\pos(540,1420)}THEM KNEW WHO
+Dialogue: 0,0:00:46.22,0:00:47.54,C,,0,0,0,,{\pos(540,1420)}OPENED THE PLUG
+Dialogue: 0,0:00:47.58,0:00:48.26,C,,0,0,0,,{\pos(540,1420)}OR WHO CLOSED
+Dialogue: 0,0:00:48.26,0:00:49.02,C,,0,0,0,,{\pos(540,1420)}IT.
+Dialogue: 0,0:00:49.26,0:00:50.42,C,,0,0,0,,{\pos(540,1420)}BOEING KEEPS SECURITY
+Dialogue: 0,0:00:50.42,0:00:51.44,C,,0,0,0,,{\pos(540,1420)}CAMERA FOOTAGE
+Dialogue: 0,0:00:51.44,0:00:53.14,C,,0,0,0,,{\pos(540,1420)}FOR {\c&H2F30E5&}30{\c&HF2F2F2&} DAYS.
+Dialogue: 0,0:00:53.44,0:00:53.94,C,,0,0,0,,{\pos(540,1420)}BY THE TIME
+Dialogue: 0,0:00:53.94,0:00:54.58,C,,0,0,0,,{\pos(540,1420)}OF THE ACCIDENT,
+Dialogue: 0,0:00:54.58,0:00:55.10,C,,0,0,0,,{\pos(540,1420)}IT WAS LONG
+Dialogue: 0,0:00:55.10,0:00:55.66,C,,0,0,0,,{\pos(540,1420)}GONE,

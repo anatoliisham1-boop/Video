@@ -1,0 +1,11 @@
+[
+ {"id":"s1_row26","title":["ROW 26","WAS EMPTY<span class=red>.</span>"],"kicker":"ALASKA 1282 · JAN 2024",
+  "ranges":[[0.0,21.14],[238.54,283.26]],
+  "end_card":"Full story on the channel"},
+ {"id":"s2_154_flights","title":["154 FLIGHTS","NO BOLTS<span class=red>.</span>"],"kicker":"NTSB · AIR-25-04",
+  "ranges":[[540.36,598.2]],
+  "end_card":"Full story on the channel"},
+ {"id":"s3_no_record","title":["NO ONE","WROTE IT DOWN<span class=red>.</span>"],"kicker":"BOEING RENTON · SEPT 2023",
+  "ranges":[[418.88,447.42],[479.78,492.08],[502.36,517.48]],
+  "end_card":"Full story on the channel"}
+]

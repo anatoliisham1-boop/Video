@@ -1,0 +1,72 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Inter,78,&H00F2F2F2,&H00F2F2F2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.16,C,,0,0,0,,{\pos(540,1420)}NOW,
+Dialogue: 0,0:00:00.16,0:00:01.14,C,,0,0,0,,{\pos(540,1420)}HERE'S THE PART
+Dialogue: 0,0:00:01.14,0:00:02.12,C,,0,0,0,,{\pos(540,1420)}THAT KEEPS ENGINEERS
+Dialogue: 0,0:00:02.12,0:00:03.18,C,,0,0,0,,{\pos(540,1420)}UP AT NIGHT.
+Dialogue: 0,0:00:03.20,0:00:04.10,C,,0,0,0,,{\pos(540,1420)}THAT AIRPLANE DIDN'T
+Dialogue: 0,0:00:04.10,0:00:04.66,C,,0,0,0,,{\pos(540,1420)}FAIL ON ITS
+Dialogue: 0,0:00:04.66,0:00:05.74,C,,0,0,0,,{\pos(540,1420)}FIRST FLIGHT.
+Dialogue: 0,0:00:05.74,0:00:07.16,C,,0,0,0,,{\pos(540,1420)}IT FLEW {\c&H2F30E5&}154{\c&HF2F2F2&}
+Dialogue: 0,0:00:07.16,0:00:08.08,C,,0,0,0,,{\pos(540,1420)}TIMES WITHOUT THOSE
+Dialogue: 0,0:00:08.08,0:00:09.04,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}BOLTS{\c&HF2F2F2&}.
+Dialogue: 0,0:00:09.30,0:00:10.04,C,,0,0,0,,{\pos(540,1420)}WITH NOTHING HOLDING
+Dialogue: 0,0:00:10.04,0:00:11.00,C,,0,0,0,,{\pos(540,1420)}IT DOWN,
+Dialogue: 0,0:00:11.00,0:00:12.20,C,,0,0,0,,{\pos(540,1420)}EVERY FLIGHT NUDGED
+Dialogue: 0,0:00:12.20,0:00:13.54,C,,0,0,0,,{\pos(540,1420)}THE PLUG UPWARD
+Dialogue: 0,0:00:13.54,0:00:14.42,C,,0,0,0,,{\pos(540,1420)}BY FRACTIONS OF
+Dialogue: 0,0:00:14.42,0:00:15.42,C,,0,0,0,,{\pos(540,1420)}AN INCH.
+Dialogue: 0,0:00:15.72,0:00:16.50,C,,0,0,0,,{\pos(540,1420)}VIBRATION,
+Dialogue: 0,0:00:16.50,0:00:17.44,C,,0,0,0,,{\pos(540,1420)}PRESSURE,
+Dialogue: 0,0:00:17.54,0:00:17.96,C,,0,0,0,,{\pos(540,1420)}GRAVITY,
+Dialogue: 0,0:00:17.96,0:00:19.30,C,,0,0,0,,{\pos(540,1420)}AND TURBULENCE.
+Dialogue: 0,0:00:19.74,0:00:20.72,C,,0,0,0,,{\pos(540,1420)}EACH TIME,
+Dialogue: 0,0:00:20.72,0:00:21.58,C,,0,0,0,,{\pos(540,1420)}THE TEETH SLID
+Dialogue: 0,0:00:21.58,0:00:22.26,C,,0,0,0,,{\pos(540,1420)}A LITTLE FURTHER
+Dialogue: 0,0:00:22.26,0:00:23.66,C,,0,0,0,,{\pos(540,1420)}ACROSS EACH OTHER.
+Dialogue: 0,0:00:23.98,0:00:25.44,C,,0,0,0,,{\pos(540,1420)}ON FLIGHT {\c&H2F30E5&}155{\c&HF2F2F2&},
+Dialogue: 0,0:00:25.44,0:00:26.34,C,,0,0,0,,{\pos(540,1420)}THEY SLIPPED PAST
+Dialogue: 0,0:00:26.34,0:00:27.50,C,,0,0,0,,{\pos(540,1420)}COMPLETELY.
+Dialogue: 0,0:00:27.84,0:00:28.24,C,,0,0,0,,{\pos(540,1420)}IN THE WEEKS
+Dialogue: 0,0:00:28.24,0:00:29.06,C,,0,0,0,,{\pos(540,1420)}BEFORE,
+Dialogue: 0,0:00:29.06,0:00:30.04,C,,0,0,0,,{\pos(540,1420)}A PRESSURIZATION
+Dialogue: 0,0:00:30.04,0:00:30.74,C,,0,0,0,,{\pos(540,1420)}WARNING LIGHT HAD
+Dialogue: 0,0:00:30.74,0:00:31.52,C,,0,0,0,,{\pos(540,1420)}COME ON THREE
+Dialogue: 0,0:00:31.52,0:00:32.22,C,,0,0,0,,{\pos(540,1420)}TIMES ON THIS
+Dialogue: 0,0:00:32.22,0:00:33.26,C,,0,0,0,,{\pos(540,1420)}AIRPLANE.
+Dialogue: 0,0:00:33.48,0:00:34.34,C,,0,0,0,,{\pos(540,1420)}ALASKA HAD STOPPED
+Dialogue: 0,0:00:34.34,0:00:34.94,C,,0,0,0,,{\pos(540,1420)}FLYING IT ON
+Dialogue: 0,0:00:34.94,0:00:35.72,C,,0,0,0,,{\pos(540,1420)}LONG ROUTES OVER
+Dialogue: 0,0:00:35.72,0:00:36.24,C,,0,0,0,,{\pos(540,1420)}THE OCEAN TO
+Dialogue: 0,0:00:36.24,0:00:37.10,C,,0,0,0,,{\pos(540,1420)}HAWAII,
+Dialogue: 0,0:00:37.10,0:00:38.42,C,,0,0,0,,{\pos(540,1420)}JUST IN CASE.
+Dialogue: 0,0:00:38.70,0:00:39.96,C,,0,0,0,,{\pos(540,1420)}BUT THE NTSB
+Dialogue: 0,0:00:39.96,0:00:41.06,C,,0,0,0,,{\pos(540,1420)}FOUND NO EVIDENCE
+Dialogue: 0,0:00:41.06,0:00:41.70,C,,0,0,0,,{\pos(540,1420)}THOSE WARNINGS
+Dialogue: 0,0:00:41.70,0:00:42.28,C,,0,0,0,,{\pos(540,1420)}HAD ANYTHING TO
+Dialogue: 0,0:00:42.28,0:00:42.66,C,,0,0,0,,{\pos(540,1420)}DO WITH THE
+Dialogue: 0,0:00:42.66,0:00:43.58,C,,0,0,0,,{\pos(540,1420)}PLUG,
+Dialogue: 0,0:00:43.68,0:00:44.54,C,,0,0,0,,{\pos(540,1420)}AND THE SLOW
+Dialogue: 0,0:00:44.54,0:00:46.04,C,,0,0,0,,{\pos(540,1420)}UPWARD CREEP WOULDN'T
+Dialogue: 0,0:00:46.04,0:00:46.76,C,,0,0,0,,{\pos(540,1420)}HAVE BEEN VISIBLE
+Dialogue: 0,0:00:46.76,0:00:47.66,C,,0,0,0,,{\pos(540,1420)}IN ANY NORMAL
+Dialogue: 0,0:00:47.66,0:00:49.08,C,,0,0,0,,{\pos(540,1420)}PRE-FLIGHT CHECK.
+Dialogue: 0,0:00:49.38,0:00:50.52,C,,0,0,0,,{\pos(540,1420)}IN OTHER WORDS,
+Dialogue: 0,0:00:50.62,0:00:51.14,C,,0,0,0,,{\pos(540,1420)}THERE WAS NO
+Dialogue: 0,0:00:51.14,0:00:51.64,C,,0,0,0,,{\pos(540,1420)}WAY FOR THE
+Dialogue: 0,0:00:51.64,0:00:52.42,C,,0,0,0,,{\pos(540,1420)}AIRLINE TO CATCH
+Dialogue: 0,0:00:52.42,0:00:53.16,C,,0,0,0,,{\pos(540,1420)}IT.
+Dialogue: 0,0:00:53.34,0:00:53.88,C,,0,0,0,,{\pos(540,1420)}THE ONLY PLACE
+Dialogue: 0,0:00:53.88,0:00:54.22,C,,0,0,0,,{\pos(540,1420)}IT COULD HAVE
+Dialogue: 0,0:00:54.22,0:00:55.24,C,,0,0,0,,{\pos(540,1420)}BEEN CAUGHT WAS
+Dialogue: 0,0:00:55.24,0:00:56.28,C,,0,0,0,,{\pos(540,1420)}THE FACTORY.
