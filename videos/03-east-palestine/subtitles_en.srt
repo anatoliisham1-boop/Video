@@ -1,0 +1,913 @@
+1
+00:00:00,100 --> 00:00:04,250
+This black cloud rose over a small
+town in Ohio on February 6th,
+
+2
+00:00:04,340 --> 00:00:05,270
+2023.
+
+3
+00:00:06,040 --> 00:00:07,310
+It was not an accident.
+
+4
+00:00:07,860 --> 00:00:08,970
+It was a decision.
+
+5
+00:00:09,700 --> 00:00:13,690
+Three days earlier, a freight train
+had derailed in East Palestine,
+
+6
+00:00:14,020 --> 00:00:16,150
+a town of about five thousand people.
+
+7
+00:00:16,900 --> 00:00:20,830
+Five of the wrecked tank cars
+were full of vinyl chloride —
+
+8
+00:00:21,440 --> 00:00:24,650
+a flammable, toxic gas
+used to make plastic.
+
+9
+00:00:25,140 --> 00:00:28,900
+The people in charge were told those
+cars could explode at any moment and
+
+10
+00:00:28,920 --> 00:00:30,590
+throw steel half a mile.
+
+11
+00:00:31,400 --> 00:00:33,730
+So they blew holes in all five on purpose,
+
+12
+00:00:34,100 --> 00:00:35,730
+and set the chemical on fire.
+
+13
+00:00:36,380 --> 00:00:40,240
+A year and a half later, federal
+investigators concluded that the explosion
+
+14
+00:00:40,260 --> 00:00:41,990
+everyone feared was never coming.
+
+15
+00:00:42,660 --> 00:00:44,290
+The burn wasn't necessary.
+
+16
+00:00:44,880 --> 00:00:47,010
+But the story doesn't
+start with that cloud.
+
+17
+00:00:47,660 --> 00:00:51,190
+It starts with one small part,
+on one ordinary railcar,
+
+18
+00:00:51,860 --> 00:00:54,830
+that got hot — and a
+warning system that saw it,
+
+19
+00:00:55,020 --> 00:00:56,330
+and said almost nothing.
+
+20
+00:00:57,860 --> 00:01:02,530
+Norfolk Southern train 32N was
+enormous, even by American standards.
+
+21
+00:01:02,920 --> 00:01:03,990
+Three locomotives.
+
+22
+00:01:05,099 --> 00:01:05,870
+A hundred and forty-nine freight cars.
+
+23
+00:01:06,280 --> 00:01:10,010
+Almost eighteen thousand tons, stretched
+out over nearly a mile and three
+
+24
+00:01:10,320 --> 00:01:11,030
+quarters of track.
+
+25
+00:01:11,660 --> 00:01:13,720
+It had started in Madison,
+Illinois, near St.
+
+26
+00:01:13,740 --> 00:01:16,710
+Louis, headed east for
+Conway, Pennsylvania.
+
+27
+00:01:17,260 --> 00:01:20,330
+It was carrying a little of
+everything: plastic pellets,
+
+28
+00:01:20,460 --> 00:01:23,880
+lubricating oil, industrial
+chemicals — and,
+
+29
+00:01:23,900 --> 00:01:27,470
+scattered through the train, tank
+cars of hazardous materials.
+
+30
+00:01:28,060 --> 00:01:32,090
+On the evening of February 3rd, it was
+crossing eastern Ohio at about forty-five
+
+31
+00:01:32,540 --> 00:01:33,390
+miles an hour.
+
+32
+00:01:33,960 --> 00:01:36,510
+The twenty-third car in the
+train was a covered hopper,
+
+33
+00:01:36,900 --> 00:01:38,610
+built in 1997.
+
+34
+00:01:39,160 --> 00:01:42,170
+And under it, on the leading
+axle, was a wheel bearing.
+
+35
+00:01:42,820 --> 00:01:45,110
+Every freight car rides
+on bearings like this —
+
+36
+00:01:45,640 --> 00:01:48,470
+a sealed steel cylinder
+around the end of each axle,
+
+37
+00:01:48,860 --> 00:01:50,650
+packed with rollers and grease.
+
+38
+00:01:51,240 --> 00:01:53,190
+A single car has eight of them.
+
+39
+00:01:53,800 --> 00:01:55,770
+A bearing that's healthy runs warm.
+
+40
+00:01:56,100 --> 00:01:58,070
+A bearing that's failing runs hot.
+
+41
+00:01:58,560 --> 00:02:03,390
+And once it starts to fail, it can go
+from bad to catastrophic very quickly.
+
+42
+00:02:03,860 --> 00:02:07,230
+The friction feeds the heat,
+the heat destroys the grease,
+
+43
+00:02:07,540 --> 00:02:09,990
+and the rollers begin to
+grind themselves apart.
+
+44
+00:02:10,660 --> 00:02:14,270
+If it goes all the way, the end of
+the axle can literally burn off.
+
+45
+00:02:15,980 --> 00:02:17,110
+Railroads know this.
+
+46
+00:02:17,720 --> 00:02:19,850
+That's why, every few
+miles along the track,
+
+47
+00:02:20,120 --> 00:02:23,870
+there are hot bearing detectors
+— small boxes beside the rail,
+
+48
+00:02:24,120 --> 00:02:27,070
+with infrared sensors pointed
+up at every passing axle.
+
+49
+00:02:27,720 --> 00:02:30,890
+They measure how much hotter each
+bearing is than the outside air.
+
+50
+00:02:31,560 --> 00:02:34,750
+Train 32N passed three of
+them on its last evening.
+
+51
+00:02:35,400 --> 00:02:40,110
+At 7:37 p.m., in Sebring, Ohio, the
+detector read that bearing at thirty-eight
+
+52
+00:02:40,360 --> 00:02:42,570
+degrees above the air temperature.
+
+53
+00:02:43,220 --> 00:02:43,810
+Normal.
+
+54
+00:02:44,000 --> 00:02:44,770
+No alert.
+
+55
+00:02:46,100 --> 00:02:49,150
+Thirty-four minutes later, the train
+rolled through the town of Salem.
+
+56
+00:02:49,900 --> 00:02:52,860
+Security cameras along the street
+caught something the detector couldn't
+
+57
+00:02:52,880 --> 00:02:57,230
+put into words: a fire, flickering
+under the twenty-third car.
+
+58
+00:02:57,760 --> 00:03:01,020
+The Salem detector read the bearing
+at a hundred and three degrees above
+
+59
+00:03:01,040 --> 00:03:01,710
+ambient.
+
+60
+00:03:02,320 --> 00:03:04,670
+That was high enough for
+a low-priority alert —
+
+61
+00:03:05,120 --> 00:03:08,410
+a note sent to an analyst's
+screen at Norfolk Southern,
+
+62
+00:03:09,000 --> 00:03:11,650
+saying, in effect, keep
+an eye on this one.
+
+63
+00:03:12,260 --> 00:03:16,390
+But Norfolk Southern's rules only warned
+the crew if a bearing hit a hundred
+
+64
+00:03:17,160 --> 00:03:17,950
+and seventy degrees.
+
+65
+00:03:18,640 --> 00:03:20,650
+So the crew heard nothing.
+
+66
+00:03:21,560 --> 00:03:24,750
+And the analyst on duty,
+busy with other alerts,
+
+67
+00:03:25,020 --> 00:03:25,930
+didn't see it.
+
+68
+00:03:26,600 --> 00:03:29,280
+The next detector was
+nineteen miles further on,
+
+69
+00:03:29,300 --> 00:03:30,430
+in East Palestine.
+
+70
+00:03:31,140 --> 00:03:36,250
+At 8:52 p.m., train 32N crossed
+it at forty-three miles an hour.
+
+71
+00:03:36,920 --> 00:03:41,130
+This time, the reading was two hundred
+and fifty-three degrees above ambient
+
+72
+00:03:41,760 --> 00:03:43,770
+— the highest that detector could measure.
+
+73
+00:03:44,520 --> 00:03:47,720
+A computer voice filled
+the cab: "Critical alarm.
+
+74
+00:03:47,740 --> 00:03:48,810
+Critical alarm.
+
+75
+00:03:49,300 --> 00:03:50,630
+Critical alarm."
+
+76
+00:03:51,280 --> 00:03:53,090
+The engineer began to slow the train.
+
+77
+00:03:53,740 --> 00:03:56,170
+Less than a minute later,
+the bearing failed,
+
+78
+00:03:56,300 --> 00:04:00,250
+the axle came apart, and
+thirty-eight cars left the rails.
+
+79
+00:04:01,880 --> 00:04:05,340
+The derailment pileup filled the space
+between the tracks and the houses
+
+80
+00:04:05,360 --> 00:04:06,650
+of East Palestine.
+
+81
+00:04:07,660 --> 00:04:11,870
+Eleven of the derailed cars were tank
+cars carrying hazardous materials.
+
+82
+00:04:12,460 --> 00:04:14,470
+Three of them were torn open in the crash.
+
+83
+00:04:15,140 --> 00:04:18,589
+One of those — an older
+design called a DOT-111 —
+
+84
+00:04:19,019 --> 00:04:22,350
+had its end punched through and
+was spilling butyl acrylate,
+
+85
+00:04:22,720 --> 00:04:24,130
+a flammable liquid.
+
+86
+00:04:24,460 --> 00:04:25,430
+It caught fire.
+
+87
+00:04:25,800 --> 00:04:27,640
+The fire ran along a
+ditch beside the wreck,
+
+88
+00:04:27,660 --> 00:04:29,610
+and spread to car after car.
+
+89
+00:04:30,200 --> 00:04:33,170
+In the end, thirty-five
+railcars were burning.
+
+90
+00:04:33,780 --> 00:04:35,970
+The first firefighters
+arrived within minutes.
+
+91
+00:04:36,240 --> 00:04:37,910
+Most were volunteers.
+
+92
+00:04:38,460 --> 00:04:41,420
+The deputy fire chief later said the
+fire was bigger than anything he had
+
+93
+00:04:41,440 --> 00:04:42,230
+ever seen.
+
+94
+00:04:42,620 --> 00:04:47,110
+The thing they needed most was a
+list: which car was carrying what.
+
+95
+00:04:47,980 --> 00:04:52,300
+At 9:04 p.m., the town's dispatch
+called Norfolk Southern and asked for
+
+96
+00:04:52,320 --> 00:04:53,670
+the train's consist.
+
+97
+00:04:54,360 --> 00:04:57,090
+Investigators found no
+evidence anyone called back.
+
+98
+00:04:57,760 --> 00:05:01,110
+A hazmat team finally pulled
+the list up on a phone app.
+
+99
+00:05:01,540 --> 00:05:04,170
+The man running the scene
+got it by word of mouth.
+
+100
+00:05:04,620 --> 00:05:08,910
+The fire chief didn't see a complete
+paper copy until two in the morning.
+
+101
+00:05:09,340 --> 00:05:13,860
+And on the burning cars themselves,
+many of the warning placards had melted
+
+102
+00:05:13,880 --> 00:05:14,490
+away.
+
+103
+00:05:15,320 --> 00:05:18,520
+Around eleven that night, about two
+thousand residents within a mile of
+
+104
+00:05:18,540 --> 00:05:21,010
+the tracks were told to leave their homes.
+
+105
+00:05:22,520 --> 00:05:25,830
+Then attention turned to five cars
+that hadn't broken open at all.
+
+106
+00:05:26,300 --> 00:05:31,090
+They were DOT-105 tank cars —
+thick, insulated pressure vessels,
+
+107
+00:05:31,280 --> 00:05:32,410
+built for gases.
+
+108
+00:05:32,980 --> 00:05:37,210
+Each was full of vinyl chloride,
+the raw material for PVC pipe.
+
+109
+00:05:37,780 --> 00:05:40,410
+Heated by the fire, the
+gas inside expanded,
+
+110
+00:05:40,600 --> 00:05:44,090
+and the safety valves on top did
+exactly what they were designed to do:
+
+111
+00:05:44,620 --> 00:05:48,070
+they opened, vented burning
+gas, and closed again.
+
+112
+00:05:48,780 --> 00:05:50,850
+Over and over, through the night.
+
+113
+00:05:51,560 --> 00:05:55,730
+Then on the evening of February 4th,
+one valve did something different.
+
+114
+00:05:56,140 --> 00:05:59,270
+It vented hard, without stopping,
+for about seventy minutes.
+
+115
+00:06:00,100 --> 00:06:02,330
+Then it shut and never opened again.
+
+116
+00:06:03,124 --> 00:06:06,684
+To the railroad's hazmat contractors,
+that looked like a sign of something
+
+117
+00:06:06,704 --> 00:06:08,954
+terrible: polymerization.
+
+118
+00:06:09,604 --> 00:06:11,994
+Vinyl chloride can, under
+the right conditions,
+
+119
+00:06:12,144 --> 00:06:14,174
+start turning into plastic by itself.
+
+120
+00:06:14,864 --> 00:06:16,294
+That reaction makes heat.
+
+121
+00:06:16,764 --> 00:06:18,314
+The heat makes pressure.
+
+122
+00:06:18,884 --> 00:06:21,274
+And if the plastic clogs the safety valve,
+
+123
+00:06:21,564 --> 00:06:23,334
+the pressure has nowhere to go.
+
+124
+00:06:23,984 --> 00:06:27,094
+The end result would be what
+responders call a BLEVE —
+
+125
+00:06:27,664 --> 00:06:30,654
+a boiling liquid expanding
+vapor explosion.
+
+126
+00:06:31,344 --> 00:06:33,254
+A tank car bursting all at once.
+
+127
+00:06:33,944 --> 00:06:37,964
+A computer model run for the railroad
+estimated that pieces could fly half
+
+128
+00:06:37,984 --> 00:06:38,694
+a mile.
+
+129
+00:06:39,584 --> 00:06:41,974
+From that point on, the
+contractors later said,
+
+130
+00:06:42,124 --> 00:06:45,234
+they were "already there at
+vent and burn in our minds."
+
+131
+00:06:46,704 --> 00:06:49,734
+But there was one group that knew
+vinyl chloride better than anyone.
+
+132
+00:06:50,104 --> 00:06:53,334
+The company that made it
+and shipped it: Oxy Vinyls.
+
+133
+00:06:53,824 --> 00:06:55,554
+Their people arrived on scene.
+
+134
+00:06:55,944 --> 00:06:57,494
+Their chemists looked at the data.
+
+135
+00:06:58,024 --> 00:07:01,214
+And their answer was: this
+isn't polymerization.
+
+136
+00:07:01,744 --> 00:07:04,144
+The tanks had been loaded
+with almost no oxygen,
+
+137
+00:07:04,164 --> 00:07:05,614
+which the reaction needs.
+
+138
+00:07:06,184 --> 00:07:07,474
+The temperatures were wrong.
+
+139
+00:07:08,023 --> 00:07:10,734
+A runaway reaction would make
+a tank hotter and hotter —
+
+140
+00:07:11,324 --> 00:07:14,304
+but the hottest car had peaked at a
+hundred and thirty-eight degrees,
+
+141
+00:07:14,324 --> 00:07:15,294
+and was cooling.
+
+142
+00:07:15,924 --> 00:07:17,594
+By the next afternoon it was down
+to a hundred and twenty-six.
+
+143
+00:07:19,564 --> 00:07:21,714
+Oxy Vinyls told the contractors directly:
+
+144
+00:07:22,044 --> 00:07:26,174
+if you vent and burn, don't do
+it because of polymerization —
+
+145
+00:07:26,744 --> 00:07:28,174
+because it's not happening.
+
+146
+00:07:29,104 --> 00:07:32,614
+That message never reached
+the man making the decision.
+
+147
+00:07:33,884 --> 00:07:36,714
+On February 6th, the
+incident command met —
+
+148
+00:07:38,184 --> 00:07:42,414
+sixty to a hundred people, including
+the governors of Ohio and Pennsylvania.
+
+149
+00:07:43,564 --> 00:07:45,394
+Oxy Vinyls wasn't invited.
+
+150
+00:07:46,024 --> 00:07:49,594
+Nobody in the room mentioned
+that the manufacturer disagreed.
+
+151
+00:07:50,564 --> 00:07:54,264
+Afterward, the fire chief was taken into
+a separate room with the railroad's
+
+152
+00:07:54,284 --> 00:07:54,814
+team.
+
+153
+00:07:55,484 --> 00:07:58,314
+He was told he had thirteen
+minutes to decide —
+
+154
+00:07:58,964 --> 00:08:02,744
+they wanted to start before three p.m.,
+while the weather would still carry
+
+155
+00:08:02,764 --> 00:08:04,214
+the smoke up and away.
+
+156
+00:08:04,904 --> 00:08:07,694
+He later said he felt
+overwhelmed and blindsided.
+
+157
+00:08:07,984 --> 00:08:08,914
+He said yes.
+
+158
+00:08:10,524 --> 00:08:12,414
+The evacuation zone was widened.
+
+159
+00:08:13,024 --> 00:08:16,574
+Delayed by wiring problems and by
+people wandering into the danger area,
+
+160
+00:08:16,904 --> 00:08:19,314
+the charges went off at 4:37 p.m.
+
+161
+00:08:20,104 --> 00:08:23,634
+Each of the five tank cars was punched
+open at the top and at the bottom.
+
+162
+00:08:24,104 --> 00:08:27,444
+The vinyl chloride poured into
+trenches dug beside the track,
+
+163
+00:08:27,464 --> 00:08:29,474
+and flares set it alight.
+
+164
+00:08:30,064 --> 00:08:34,034
+A column of black smoke climbed over
+East Palestine and spread into a cloud
+
+165
+00:08:34,104 --> 00:08:35,694
+that could be seen for miles.
+
+166
+00:08:36,384 --> 00:08:39,234
+Burning vinyl chloride
+makes hydrogen chloride —
+
+167
+00:08:39,704 --> 00:08:42,294
+a gas that becomes acid
+when it meets moisture —
+
+168
+00:08:42,824 --> 00:08:45,994
+and, the railroad said,
+traces of phosgene.
+
+169
+00:08:46,624 --> 00:08:49,654
+Two days later, the
+evacuation order was lifted.
+
+170
+00:08:50,284 --> 00:08:53,124
+Trains were running through town again
+before the soil underneath had been
+
+171
+00:08:53,144 --> 00:08:53,814
+dug out.
+
+172
+00:08:54,444 --> 00:08:57,584
+The cleanup that followed has cost
+Norfolk Southern more than a billion
+
+173
+00:08:57,604 --> 00:08:58,354
+dollars.
+
+174
+00:08:58,944 --> 00:08:59,444
+The U.S.
+
+175
+00:08:59,464 --> 00:09:03,544
+EPA reported more than two hundred
+thousand tons of contaminated soil hauled
+
+176
+00:09:03,564 --> 00:09:04,174
+away.
+
+177
+00:09:04,724 --> 00:09:08,274
+Residents won a six-hundred-million-dollar
+class action settlement —
+
+178
+00:09:08,664 --> 00:09:10,914
+without the railroad admitting wrongdoing.
+
+179
+00:09:12,424 --> 00:09:17,654
+In June 2024, the National Transportation
+Safety Board published its findings.
+
+180
+00:09:18,224 --> 00:09:20,674
+The derailment was caused
+by a failing bearing.
+
+181
+00:09:21,124 --> 00:09:24,034
+The detectors along the track
+couldn't see its true temperature —
+
+182
+00:09:24,344 --> 00:09:27,374
+they measure the outside of a
+bearing that burns from the inside —
+
+183
+00:09:27,724 --> 00:09:30,454
+and they were too far apart
+to catch a failure that fast.
+
+184
+00:09:30,904 --> 00:09:33,614
+The fire spread because
+an old tank car design,
+
+185
+00:09:33,844 --> 00:09:35,874
+known to be weak for
+more than thirty years,
+
+186
+00:09:36,024 --> 00:09:37,314
+was still on the rails.
+
+187
+00:09:37,604 --> 00:09:40,814
+And the vent and burn — the
+cloud everyone remembers —
+
+188
+00:09:41,344 --> 00:09:43,874
+was not necessary to prevent an explosion.
+
+189
+00:09:44,544 --> 00:09:46,694
+None of those failures
+was enough on its own.
+
+190
+00:09:47,364 --> 00:09:48,674
+A bearing fails.
+
+191
+00:09:49,164 --> 00:09:50,834
+A detector reads low.
+
+192
+00:09:51,484 --> 00:09:53,054
+A threshold is set high.
+
+193
+00:09:53,884 --> 00:09:55,474
+A phone call isn't returned.
+
+194
+00:09:56,144 --> 00:09:59,424
+A warning from the people who know
+the chemical doesn't make it into the
+
+195
+00:09:59,444 --> 00:09:59,974
+room.
+
+196
+00:10:00,784 --> 00:10:02,474
+That's how it usually breaks.
+
+197
+00:10:03,184 --> 00:10:06,914
+Not with one big mistake — but
+with a chain of small ones,
+
+198
+00:10:07,204 --> 00:10:09,634
+each of them reasonable
+to the person making it,
+
+199
+00:10:09,944 --> 00:10:13,714
+until a small town in Ohio is
+watching the sky turn black.

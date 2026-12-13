@@ -1,0 +1,770 @@
+[
+ {
+  "sec": 0,
+  "text": "This black cloud rose over a small town in Ohio on February 6th, 2023.",
+  "start": 0.1,
+  "end": 6.04
+ },
+ {
+  "sec": 0,
+  "text": "It was not an accident.",
+  "start": 6.04,
+  "end": 7.86
+ },
+ {
+  "sec": 0,
+  "text": "It was a decision.",
+  "start": 7.86,
+  "end": 9.7
+ },
+ {
+  "sec": 0,
+  "text": "Three days earlier, a freight train had derailed in East Palestine, a town of about five thousand people.",
+  "start": 9.7,
+  "end": 16.9
+ },
+ {
+  "sec": 0,
+  "text": "Five of the wrecked tank cars were full of vinyl chloride — a flammable, toxic gas used to make plastic.",
+  "start": 16.9,
+  "end": 25.14
+ },
+ {
+  "sec": 0,
+  "text": "The people in charge were told those cars could explode at any moment and throw steel half a mile.",
+  "start": 25.14,
+  "end": 31.4
+ },
+ {
+  "sec": 0,
+  "text": "So they blew holes in all five on purpose, and set the chemical on fire.",
+  "start": 31.4,
+  "end": 36.38
+ },
+ {
+  "sec": 0,
+  "text": "A year and a half later, federal investigators concluded that the explosion everyone feared was never coming.",
+  "start": 36.38,
+  "end": 42.66
+ },
+ {
+  "sec": 0,
+  "text": "The burn wasn't necessary.",
+  "start": 42.66,
+  "end": 44.88
+ },
+ {
+  "sec": 0,
+  "text": "But the story doesn't start with that cloud.",
+  "start": 44.88,
+  "end": 47.66
+ },
+ {
+  "sec": 0,
+  "text": "It starts with one small part, on one ordinary railcar, that got hot — and a warning system that saw it, and said almost nothing.",
+  "start": 47.66,
+  "end": 57.86
+ },
+ {
+  "sec": 1,
+  "text": "Norfolk Southern train 32N was enormous, even by American standards.",
+  "start": 57.86,
+  "end": 62.92
+ },
+ {
+  "sec": 1,
+  "text": "Three locomotives.",
+  "start": 62.92,
+  "end": 65.099
+ },
+ {
+  "sec": 1,
+  "text": "A hundred and forty-nine freight cars.",
+  "start": 65.099,
+  "end": 66.28
+ },
+ {
+  "sec": 1,
+  "text": "Almost eighteen thousand tons, stretched out over nearly a mile and three quarters of track.",
+  "start": 66.28,
+  "end": 71.66
+ },
+ {
+  "sec": 1,
+  "text": "It had started in Madison, Illinois, near St.",
+  "start": 71.66,
+  "end": 73.74
+ },
+ {
+  "sec": 1,
+  "text": "Louis, headed east for Conway, Pennsylvania.",
+  "start": 73.74,
+  "end": 77.26
+ },
+ {
+  "sec": 1,
+  "text": "It was carrying a little of everything: plastic pellets, lubricating oil, industrial chemicals — and, scattered through the train, tank cars of hazardous materials.",
+  "start": 77.26,
+  "end": 88.06
+ },
+ {
+  "sec": 1,
+  "text": "On the evening of February 3rd, it was crossing eastern Ohio at about forty-five miles an hour.",
+  "start": 88.06,
+  "end": 93.96
+ },
+ {
+  "sec": 1,
+  "text": "The twenty-third car in the train was a covered hopper, built in 1997.",
+  "start": 93.96,
+  "end": 99.16
+ },
+ {
+  "sec": 1,
+  "text": "And under it, on the leading axle, was a wheel bearing.",
+  "start": 99.16,
+  "end": 102.82
+ },
+ {
+  "sec": 1,
+  "text": "Every freight car rides on bearings like this — a sealed steel cylinder around the end of each axle, packed with rollers and grease.",
+  "start": 102.82,
+  "end": 111.24
+ },
+ {
+  "sec": 1,
+  "text": "A single car has eight of them.",
+  "start": 111.24,
+  "end": 113.8
+ },
+ {
+  "sec": 1,
+  "text": "A bearing that's healthy runs warm.",
+  "start": 113.8,
+  "end": 116.1
+ },
+ {
+  "sec": 1,
+  "text": "A bearing that's failing runs hot.",
+  "start": 116.1,
+  "end": 118.56
+ },
+ {
+  "sec": 1,
+  "text": "And once it starts to fail, it can go from bad to catastrophic very quickly.",
+  "start": 118.56,
+  "end": 123.86
+ },
+ {
+  "sec": 1,
+  "text": "The friction feeds the heat, the heat destroys the grease, and the rollers begin to grind themselves apart.",
+  "start": 123.86,
+  "end": 130.66
+ },
+ {
+  "sec": 1,
+  "text": "If it goes all the way, the end of the axle can literally burn off.",
+  "start": 130.66,
+  "end": 135.98
+ },
+ {
+  "sec": 2,
+  "text": "Railroads know this.",
+  "start": 135.98,
+  "end": 137.72
+ },
+ {
+  "sec": 2,
+  "text": "That's why, every few miles along the track, there are hot bearing detectors — small boxes beside the rail, with infrared sensors pointed up at every passing axle.",
+  "start": 137.72,
+  "end": 147.72
+ },
+ {
+  "sec": 2,
+  "text": "They measure how much hotter each bearing is than the outside air.",
+  "start": 147.72,
+  "end": 151.56
+ },
+ {
+  "sec": 2,
+  "text": "Train 32N passed three of them on its last evening.",
+  "start": 151.56,
+  "end": 155.4
+ },
+ {
+  "sec": 2,
+  "text": "At 7:37 p.m., in Sebring, Ohio, the detector read that bearing at thirty-eight degrees above the air temperature.",
+  "start": 155.4,
+  "end": 163.22
+ },
+ {
+  "sec": 2,
+  "text": "Normal.",
+  "start": 163.22,
+  "end": 164.0
+ },
+ {
+  "sec": 2,
+  "text": "No alert.",
+  "start": 164.0,
+  "end": 166.1
+ },
+ {
+  "sec": 2,
+  "text": "Thirty-four minutes later, the train rolled through the town of Salem.",
+  "start": 166.1,
+  "end": 169.9
+ },
+ {
+  "sec": 2,
+  "text": "Security cameras along the street caught something the detector couldn't put into words: a fire, flickering under the twenty-third car.",
+  "start": 169.9,
+  "end": 177.76
+ },
+ {
+  "sec": 2,
+  "text": "The Salem detector read the bearing at a hundred and three degrees above ambient.",
+  "start": 177.76,
+  "end": 182.32
+ },
+ {
+  "sec": 2,
+  "text": "That was high enough for a low-priority alert — a note sent to an analyst's screen at Norfolk Southern, saying, in effect, keep an eye on this one.",
+  "start": 182.32,
+  "end": 192.26
+ },
+ {
+  "sec": 2,
+  "text": "But Norfolk Southern's rules only warned the crew if a bearing hit a hundred and seventy degrees.",
+  "start": 192.26,
+  "end": 198.64
+ },
+ {
+  "sec": 2,
+  "text": "So the crew heard nothing.",
+  "start": 198.64,
+  "end": 201.56
+ },
+ {
+  "sec": 2,
+  "text": "And the analyst on duty, busy with other alerts, didn't see it.",
+  "start": 201.56,
+  "end": 206.6
+ },
+ {
+  "sec": 2,
+  "text": "The next detector was nineteen miles further on, in East Palestine.",
+  "start": 206.6,
+  "end": 211.14
+ },
+ {
+  "sec": 2,
+  "text": "At 8:52 p.m., train 32N crossed it at forty-three miles an hour.",
+  "start": 211.14,
+  "end": 216.92
+ },
+ {
+  "sec": 2,
+  "text": "This time, the reading was two hundred and fifty-three degrees above ambient — the highest that detector could measure.",
+  "start": 216.92,
+  "end": 224.52
+ },
+ {
+  "sec": 2,
+  "text": "A computer voice filled the cab: \"Critical alarm.",
+  "start": 224.52,
+  "end": 227.74
+ },
+ {
+  "sec": 2,
+  "text": "Critical alarm.",
+  "start": 227.74,
+  "end": 229.3
+ },
+ {
+  "sec": 2,
+  "text": "Critical alarm.\"",
+  "start": 229.3,
+  "end": 231.28
+ },
+ {
+  "sec": 2,
+  "text": "The engineer began to slow the train.",
+  "start": 231.28,
+  "end": 233.74
+ },
+ {
+  "sec": 2,
+  "text": "Less than a minute later, the bearing failed, the axle came apart, and thirty-eight cars left the rails.",
+  "start": 233.74,
+  "end": 241.88
+ },
+ {
+  "sec": 3,
+  "text": "The derailment pileup filled the space between the tracks and the houses of East Palestine.",
+  "start": 241.88,
+  "end": 247.66
+ },
+ {
+  "sec": 3,
+  "text": "Eleven of the derailed cars were tank cars carrying hazardous materials.",
+  "start": 247.66,
+  "end": 252.46
+ },
+ {
+  "sec": 3,
+  "text": "Three of them were torn open in the crash.",
+  "start": 252.46,
+  "end": 255.14
+ },
+ {
+  "sec": 3,
+  "text": "One of those — an older design called a DOT-111 — had its end punched through and was spilling butyl acrylate, a flammable liquid.",
+  "start": 255.14,
+  "end": 264.46
+ },
+ {
+  "sec": 3,
+  "text": "It caught fire.",
+  "start": 264.46,
+  "end": 265.8
+ },
+ {
+  "sec": 3,
+  "text": "The fire ran along a ditch beside the wreck, and spread to car after car.",
+  "start": 265.8,
+  "end": 270.2
+ },
+ {
+  "sec": 3,
+  "text": "In the end, thirty-five railcars were burning.",
+  "start": 270.2,
+  "end": 273.78
+ },
+ {
+  "sec": 3,
+  "text": "The first firefighters arrived within minutes.",
+  "start": 273.78,
+  "end": 276.24
+ },
+ {
+  "sec": 3,
+  "text": "Most were volunteers.",
+  "start": 276.24,
+  "end": 278.46
+ },
+ {
+  "sec": 3,
+  "text": "The deputy fire chief later said the fire was bigger than anything he had ever seen.",
+  "start": 278.46,
+  "end": 282.62
+ },
+ {
+  "sec": 3,
+  "text": "The thing they needed most was a list: which car was carrying what.",
+  "start": 282.62,
+  "end": 287.98
+ },
+ {
+  "sec": 3,
+  "text": "At 9:04 p.m., the town's dispatch called Norfolk Southern and asked for the train's consist.",
+  "start": 287.98,
+  "end": 294.36
+ },
+ {
+  "sec": 3,
+  "text": "Investigators found no evidence anyone called back.",
+  "start": 294.36,
+  "end": 297.76
+ },
+ {
+  "sec": 3,
+  "text": "A hazmat team finally pulled the list up on a phone app.",
+  "start": 297.76,
+  "end": 301.54
+ },
+ {
+  "sec": 3,
+  "text": "The man running the scene got it by word of mouth.",
+  "start": 301.54,
+  "end": 304.62
+ },
+ {
+  "sec": 3,
+  "text": "The fire chief didn't see a complete paper copy until two in the morning.",
+  "start": 304.62,
+  "end": 309.34
+ },
+ {
+  "sec": 3,
+  "text": "And on the burning cars themselves, many of the warning placards had melted away.",
+  "start": 309.34,
+  "end": 315.32
+ },
+ {
+  "sec": 3,
+  "text": "Around eleven that night, about two thousand residents within a mile of the tracks were told to leave their homes.",
+  "start": 315.32,
+  "end": 322.52
+ },
+ {
+  "sec": 4,
+  "text": "Then attention turned to five cars that hadn't broken open at all.",
+  "start": 322.52,
+  "end": 326.3
+ },
+ {
+  "sec": 4,
+  "text": "They were DOT-105 tank cars — thick, insulated pressure vessels, built for gases.",
+  "start": 326.3,
+  "end": 332.98
+ },
+ {
+  "sec": 4,
+  "text": "Each was full of vinyl chloride, the raw material for PVC pipe.",
+  "start": 332.98,
+  "end": 337.78
+ },
+ {
+  "sec": 4,
+  "text": "Heated by the fire, the gas inside expanded, and the safety valves on top did exactly what they were designed to do: they opened, vented burning gas, and closed again.",
+  "start": 337.78,
+  "end": 348.78
+ },
+ {
+  "sec": 4,
+  "text": "Over and over, through the night.",
+  "start": 348.78,
+  "end": 351.56
+ },
+ {
+  "sec": 4,
+  "text": "Then on the evening of February 4th, one valve did something different.",
+  "start": 351.56,
+  "end": 356.14
+ },
+ {
+  "sec": 4,
+  "text": "It vented hard, without stopping, for about seventy minutes.",
+  "start": 356.14,
+  "end": 360.1
+ },
+ {
+  "sec": 4,
+  "text": "Then it shut and never opened again.",
+  "start": 360.1,
+  "end": 363.124
+ },
+ {
+  "sec": 4,
+  "text": "To the railroad's hazmat contractors, that looked like a sign of something terrible: polymerization.",
+  "start": 363.124,
+  "end": 369.604
+ },
+ {
+  "sec": 4,
+  "text": "Vinyl chloride can, under the right conditions, start turning into plastic by itself.",
+  "start": 369.604,
+  "end": 374.864
+ },
+ {
+  "sec": 4,
+  "text": "That reaction makes heat.",
+  "start": 374.864,
+  "end": 376.764
+ },
+ {
+  "sec": 4,
+  "text": "The heat makes pressure.",
+  "start": 376.764,
+  "end": 378.884
+ },
+ {
+  "sec": 4,
+  "text": "And if the plastic clogs the safety valve, the pressure has nowhere to go.",
+  "start": 378.884,
+  "end": 383.984
+ },
+ {
+  "sec": 4,
+  "text": "The end result would be what responders call a BLEVE — a boiling liquid expanding vapor explosion.",
+  "start": 383.984,
+  "end": 391.344
+ },
+ {
+  "sec": 4,
+  "text": "A tank car bursting all at once.",
+  "start": 391.344,
+  "end": 393.944
+ },
+ {
+  "sec": 4,
+  "text": "A computer model run for the railroad estimated that pieces could fly half a mile.",
+  "start": 393.944,
+  "end": 399.584
+ },
+ {
+  "sec": 4,
+  "text": "From that point on, the contractors later said, they were \"already there at vent and burn in our minds.\"",
+  "start": 399.584,
+  "end": 406.704
+ },
+ {
+  "sec": 5,
+  "text": "But there was one group that knew vinyl chloride better than anyone.",
+  "start": 406.704,
+  "end": 410.104
+ },
+ {
+  "sec": 5,
+  "text": "The company that made it and shipped it: Oxy Vinyls.",
+  "start": 410.104,
+  "end": 413.824
+ },
+ {
+  "sec": 5,
+  "text": "Their people arrived on scene.",
+  "start": 413.824,
+  "end": 415.944
+ },
+ {
+  "sec": 5,
+  "text": "Their chemists looked at the data.",
+  "start": 415.944,
+  "end": 418.024
+ },
+ {
+  "sec": 5,
+  "text": "And their answer was: this isn't polymerization.",
+  "start": 418.024,
+  "end": 421.744
+ },
+ {
+  "sec": 5,
+  "text": "The tanks had been loaded with almost no oxygen, which the reaction needs.",
+  "start": 421.744,
+  "end": 426.184
+ },
+ {
+  "sec": 5,
+  "text": "The temperatures were wrong.",
+  "start": 426.184,
+  "end": 428.023
+ },
+ {
+  "sec": 5,
+  "text": "A runaway reaction would make a tank hotter and hotter — but the hottest car had peaked at a hundred and thirty-eight degrees, and was cooling.",
+  "start": 428.023,
+  "end": 435.924
+ },
+ {
+  "sec": 5,
+  "text": "By the next afternoon it was down to a hundred and twenty-six.",
+  "start": 435.924,
+  "end": 439.564
+ },
+ {
+  "sec": 5,
+  "text": "Oxy Vinyls told the contractors directly: if you vent and burn, don't do it because of polymerization — because it's not happening.",
+  "start": 439.564,
+  "end": 449.104
+ },
+ {
+  "sec": 5,
+  "text": "That message never reached the man making the decision.",
+  "start": 449.104,
+  "end": 453.884
+ },
+ {
+  "sec": 5,
+  "text": "On February 6th, the incident command met — sixty to a hundred people, including the governors of Ohio and Pennsylvania.",
+  "start": 453.884,
+  "end": 463.564
+ },
+ {
+  "sec": 5,
+  "text": "Oxy Vinyls wasn't invited.",
+  "start": 463.564,
+  "end": 466.024
+ },
+ {
+  "sec": 5,
+  "text": "Nobody in the room mentioned that the manufacturer disagreed.",
+  "start": 466.024,
+  "end": 470.564
+ },
+ {
+  "sec": 5,
+  "text": "Afterward, the fire chief was taken into a separate room with the railroad's team.",
+  "start": 470.564,
+  "end": 475.484
+ },
+ {
+  "sec": 5,
+  "text": "He was told he had thirteen minutes to decide — they wanted to start before three p.m., while the weather would still carry the smoke up and away.",
+  "start": 475.484,
+  "end": 484.904
+ },
+ {
+  "sec": 5,
+  "text": "He later said he felt overwhelmed and blindsided.",
+  "start": 484.904,
+  "end": 487.984
+ },
+ {
+  "sec": 5,
+  "text": "He said yes.",
+  "start": 487.984,
+  "end": 490.524
+ },
+ {
+  "sec": 6,
+  "text": "The evacuation zone was widened.",
+  "start": 490.524,
+  "end": 493.024
+ },
+ {
+  "sec": 6,
+  "text": "Delayed by wiring problems and by people wandering into the danger area, the charges went off at 4:37 p.m.",
+  "start": 493.024,
+  "end": 500.104
+ },
+ {
+  "sec": 6,
+  "text": "Each of the five tank cars was punched open at the top and at the bottom.",
+  "start": 500.104,
+  "end": 504.104
+ },
+ {
+  "sec": 6,
+  "text": "The vinyl chloride poured into trenches dug beside the track, and flares set it alight.",
+  "start": 504.104,
+  "end": 510.064
+ },
+ {
+  "sec": 6,
+  "text": "A column of black smoke climbed over East Palestine and spread into a cloud that could be seen for miles.",
+  "start": 510.064,
+  "end": 516.384
+ },
+ {
+  "sec": 6,
+  "text": "Burning vinyl chloride makes hydrogen chloride — a gas that becomes acid when it meets moisture — and, the railroad said, traces of phosgene.",
+  "start": 516.384,
+  "end": 526.624
+ },
+ {
+  "sec": 6,
+  "text": "Two days later, the evacuation order was lifted.",
+  "start": 526.624,
+  "end": 530.284
+ },
+ {
+  "sec": 6,
+  "text": "Trains were running through town again before the soil underneath had been dug out.",
+  "start": 530.284,
+  "end": 534.444
+ },
+ {
+  "sec": 6,
+  "text": "The cleanup that followed has cost Norfolk Southern more than a billion dollars.",
+  "start": 534.444,
+  "end": 538.944
+ },
+ {
+  "sec": 6,
+  "text": "The U.S.",
+  "start": 538.944,
+  "end": 539.464
+ },
+ {
+  "sec": 6,
+  "text": "EPA reported more than two hundred thousand tons of contaminated soil hauled away.",
+  "start": 539.464,
+  "end": 544.724
+ },
+ {
+  "sec": 6,
+  "text": "Residents won a six-hundred-million-dollar class action settlement — without the railroad admitting wrongdoing.",
+  "start": 544.724,
+  "end": 552.424
+ },
+ {
+  "sec": 7,
+  "text": "In June 2024, the National Transportation Safety Board published its findings.",
+  "start": 552.424,
+  "end": 558.224
+ },
+ {
+  "sec": 7,
+  "text": "The derailment was caused by a failing bearing.",
+  "start": 558.224,
+  "end": 561.124
+ },
+ {
+  "sec": 7,
+  "text": "The detectors along the track couldn't see its true temperature — they measure the outside of a bearing that burns from the inside — and they were too far apart to catch a failure that fast.",
+  "start": 561.124,
+  "end": 570.904
+ },
+ {
+  "sec": 7,
+  "text": "The fire spread because an old tank car design, known to be weak for more than thirty years, was still on the rails.",
+  "start": 570.904,
+  "end": 577.604
+ },
+ {
+  "sec": 7,
+  "text": "And the vent and burn — the cloud everyone remembers — was not necessary to prevent an explosion.",
+  "start": 577.604,
+  "end": 584.544
+ },
+ {
+  "sec": 7,
+  "text": "None of those failures was enough on its own.",
+  "start": 584.544,
+  "end": 587.364
+ },
+ {
+  "sec": 7,
+  "text": "A bearing fails.",
+  "start": 587.364,
+  "end": 589.164
+ },
+ {
+  "sec": 7,
+  "text": "A detector reads low.",
+  "start": 589.164,
+  "end": 591.484
+ },
+ {
+  "sec": 7,
+  "text": "A threshold is set high.",
+  "start": 591.484,
+  "end": 593.884
+ },
+ {
+  "sec": 7,
+  "text": "A phone call isn't returned.",
+  "start": 593.884,
+  "end": 596.144
+ },
+ {
+  "sec": 7,
+  "text": "A warning from the people who know the chemical doesn't make it into the room.",
+  "start": 596.144,
+  "end": 600.784
+ },
+ {
+  "sec": 7,
+  "text": "That's how it usually breaks.",
+  "start": 600.784,
+  "end": 603.184
+ },
+ {
+  "sec": 7,
+  "text": "Not with one big mistake — but with a chain of small ones, each of them reasonable to the person making it, until a small town in Ohio is watching the sky turn black.",
+  "start": 603.184,
+  "end": 613.464
+ }
+]

@@ -1,0 +1,41 @@
+On February 6, 2023, a column of black smoke rose over East Palestine, Ohio. It wasn't an accident: five tank cars of vinyl chloride were blown open and set on fire on purpose, because the people in charge were told they could explode. Federal investigators later concluded that explosion was never coming.
+
+This is the full chain, from one overheating wheel bearing and three trackside detectors to a burning DOT-111 tank car, a phone call that wasn't returned, and a 13-minute decision made without the one company that knew the chemical best.
+
+CHAPTERS
+0:00 The cloud
+0:57 Train 32N
+2:16 Three detectors
+4:01 The fire
+5:22 Five tank cars
+6:46 The experts who said no
+8:10 4:37 p.m.
+9:12 Why it breaks
+
+SOURCES
+• NTSB, Railroad Investigation Report RIR-24-05, Norfolk Southern Railway Derailment and Hazardous Materials Release, East Palestine, Ohio (June 25, 2024; corrected July 23, 2024): https://www.ntsb.gov/investigations/AccidentReports/Reports/RIR2405%20CORRECTED.pdf
+• NTSB investigation RRD23MR005: https://www.ntsb.gov/investigations/Pages/RRD23MR005.aspx
+• U.S. EPA, East Palestine train derailment, 450-day update (Dec 2024): https://www.epa.gov/system/files/documents/2025-01/final-eptd-eo-report-450-day-update-dec-22-2024-002.pdf
+• AP via PBS NewsHour, judge approves $600 million settlement (Sept 2024): https://www.pbs.org/newshour/nation/judge-approves-600-million-settlement-for-ohio-residents-near-2023-train-derailment
+
+FOOTAGE & PHOTOS
+NTSB, NOAA/CIRA and federal images are in the public domain. Figures from NTSB report RIR-24-05. The vent-and-burn photo in the report is credited to Norfolk Southern; it is used here for commentary and criticism. Other images and video from Wikimedia Commons, used under Creative Commons licenses:
+• thunderlips36 — "Smoke from the fire on the night of the accident" (video and 4 photos) (CC BY-SA 4.0)
+• thunderlips36 — "Clean up of a small creek in East Palestine, Ohio (AV5Fy8q)" (CC BY-SA 4.0)
+• thunderlips36 — "Digging up a creek and filtering the water at a park in East Palestine, Ohio (eBRpwim)" (CC BY-SA 4.0)
+• thunderlips36 — "Entrance to East Palestine City Park on 2023-02-27 (LxK55vk)" (CC BY-SA 4.0)
+• thunderlips36 — "Air monitoring device in East Palestine, Ohio (Uva9Xup)" (CC BY-SA 4.0)
+• The National Guard — "Ohio National Guard's 52nd Civil Support Team… East Palestine, Ohio, Feb. 7, 2023" (1, 3) (CC BY 2.0)
+• jsj1771 — "Trains in Marion, Ohio (April 2019) (HD)" (CC BY 3.0)
+• James St. John — "Norfolk Southern Railway freight train (10 May 2016; Horseshoe Curve, Pennsylvania, USA) 2" (CC BY 2.0)
+• Tyler Silvest — "NS 9155 Leads WB Covered Hopper Olathe, KS 10-1-17" (CC BY 2.0)
+• BBT609 — "Defect Detector", "Defect Detector bungalow", "Hot Bearing Detector" (CC BY-SA 3.0)
+• SwalleyD — "HBD DD1" (CC0)
+• Marcus Wong (Wongm) — "Railway defect detectors" (CC BY-SA 4.0)
+• 636Buster — "East Palestine OH downtown", "East Palestine, Ohio August 2022" (CC BY-SA 4.0)
+• Dougtone — "East Palestine, Ohio" (CC BY-SA 2.0)
+Images were cropped and animated.
+
+Narration is AI-generated (ElevenLabs). Script researched and fact-checked against the NTSB final report. Norfolk Southern settled the class action without admitting wrongdoing.
+
+#EastPalestine #NorfolkSouthern #NTSB #trainderailment #vinylchloride #engineering #howamericaworks
