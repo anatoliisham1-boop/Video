@@ -4,14 +4,14 @@ This is how an airliner is built, how a door plug works, and how a missing piece
 
 CHAPTERS
 0:00 The door that left
-1:00 The door that isn't a door
-2:55 Flight 1282
-4:39 A door in the backyard
-5:50 The factory
-7:23 The missing piece of paper
-8:56 154 flights
-9:54 Aftershocks
-10:35 Held together by paper
+1:04 The door that isn't a door
+2:59 Flight 1282
+4:43 A door in the backyard
+5:54 The factory
+7:27 The missing piece of paper
+9:00 154 flights
+9:58 Aftershocks
+10:39 Held together by paper
 
 SOURCES
 • NTSB, Aviation Investigation Report AIR-25-04, In-Flight Separation of Left Mid Exit Door Plug, Alaska Airlines Flight 1282 (June 2025): https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR2504.pdf
