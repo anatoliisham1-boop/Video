@@ -23,7 +23,7 @@ def p(k,**o): return ('p',img[k],o)
 def g(n,**o): return ('g',G(n),o)
 def v(src,ss,**o): return ('v',src,dict(ss=ss,**o))
 X=[
- (0.0,)+p('n704bfi',zoom=[1.0,1.12]),(4.3,)+v(PDX,120),
+ (0.0,)+p('n704bfi',zoom=[1.0,1.12]),(4.3,)+v(PDX,122.5),
  (S(1),)+g('t512'),(S(2),)+p('exthole',zoom=[1.0,1.15],pan=[0.62,0.45,0.66,0.42]),(S(3),)+p('cabhole',zoom=[1.05,1.2]),
  (S(4),)+p('cabhole_v',zoom=[1.0,1.1],pan=[0.5,0.4,0.5,0.5]),(S(5),)+p('inv2'),(S(6),)+p('n707',zoom=[1.0,1.1]),
  (S(8),)+p('inv4',zoom=[1.0,1.12]),(S(8,4.0),)+p('lab'),(S(9),)+g('plugbolts'),(S(11),)+p('plant',zoom=[1.0,1.1]),
