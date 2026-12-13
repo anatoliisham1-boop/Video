@@ -1,0 +1,62 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Inter,78,&H00F2F2F2,&H00F2F2F2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,-1:59:59.98,0:00:00.72,C,,0,0,0,,{\pos(540,1420)}THE DERAILMENT
+Dialogue: 0,0:00:00.72,0:00:01.60,C,,0,0,0,,{\pos(540,1420)}PILEUP FILLED THE
+Dialogue: 0,0:00:01.60,0:00:02.34,C,,0,0,0,,{\pos(540,1420)}SPACE BETWEEN THE
+Dialogue: 0,0:00:02.34,0:00:02.98,C,,0,0,0,,{\pos(540,1420)}TRACKS AND THE
+Dialogue: 0,0:00:02.98,0:00:03.90,C,,0,0,0,,{\pos(540,1420)}HOUSES OF EAST
+Dialogue: 0,0:00:03.90,0:00:05.10,C,,0,0,0,,{\pos(540,1420)}PALESTINE.
+Dialogue: 0,0:00:05.36,0:00:06.02,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}11{\c&HF2F2F2&} OF THE
+Dialogue: 0,0:00:06.02,0:00:07.48,C,,0,0,0,,{\pos(540,1420)}DERAILED CARS WERE
+Dialogue: 0,0:00:07.48,0:00:08.66,C,,0,0,0,,{\pos(540,1420)}TANK CARS CARRYING
+Dialogue: 0,0:00:08.66,0:00:10.32,C,,0,0,0,,{\pos(540,1420)}HAZARDOUS MATERIALS.
+Dialogue: 0,0:00:10.62,0:00:11.08,C,,0,0,0,,{\pos(540,1420)}THE THING THEY
+Dialogue: 0,0:00:11.08,0:00:12.14,C,,0,0,0,,{\pos(540,1420)}NEEDED MOST WAS
+Dialogue: 0,0:00:12.14,0:00:13.26,C,,0,0,0,,{\pos(540,1420)}A LIST,
+Dialogue: 0,0:00:13.48,0:00:14.26,C,,0,0,0,,{\pos(540,1420)}WHICH CAR WAS
+Dialogue: 0,0:00:14.26,0:00:15.46,C,,0,0,0,,{\pos(540,1420)}CARRYING WHAT.
+Dialogue: 0,0:00:15.98,0:00:17.36,C,,0,0,0,,{\pos(540,1420)}AT {\c&H2F30E5&}9:04{\c&HF2F2F2&} PM,
+Dialogue: 0,0:00:17.36,0:00:18.34,C,,0,0,0,,{\pos(540,1420)}THE TOWN'S DISPATCH
+Dialogue: 0,0:00:18.34,0:00:19.10,C,,0,0,0,,{\pos(540,1420)}CALLED NORFOLK
+Dialogue: 0,0:00:19.10,0:00:20.18,C,,0,0,0,,{\pos(540,1420)}SOUTHERN AND ASKED
+Dialogue: 0,0:00:20.18,0:00:20.86,C,,0,0,0,,{\pos(540,1420)}FOR THE TRAIN'S
+Dialogue: 0,0:00:20.86,0:00:22.02,C,,0,0,0,,{\pos(540,1420)}CONSIST.
+Dialogue: 0,0:00:22.36,0:00:23.26,C,,0,0,0,,{\pos(540,1420)}INVESTIGATORS FOUND
+Dialogue: 0,0:00:23.26,0:00:24.24,C,,0,0,0,,{\pos(540,1420)}NO EVIDENCE ANYONE
+Dialogue: 0,0:00:24.24,0:00:25.44,C,,0,0,0,,{\pos(540,1420)}CALLED BACK.
+Dialogue: 0,0:00:25.76,0:00:26.76,C,,0,0,0,,{\pos(540,1420)}A HAZMAT TEAM
+Dialogue: 0,0:00:26.76,0:00:27.42,C,,0,0,0,,{\pos(540,1420)}FINALLY PULLED
+Dialogue: 0,0:00:27.42,0:00:28.12,C,,0,0,0,,{\pos(540,1420)}THE LIST UP
+Dialogue: 0,0:00:28.12,0:00:28.66,C,,0,0,0,,{\pos(540,1420)}ON A PHONE
+Dialogue: 0,0:00:28.66,0:00:29.46,C,,0,0,0,,{\pos(540,1420)}APP.
+Dialogue: 0,0:00:29.54,0:00:30.20,C,,0,0,0,,{\pos(540,1420)}THE MAN RUNNING
+Dialogue: 0,0:00:30.20,0:00:30.98,C,,0,0,0,,{\pos(540,1420)}THE SCENE GOT
+Dialogue: 0,0:00:30.98,0:00:31.46,C,,0,0,0,,{\pos(540,1420)}IT BY WORD
+Dialogue: 0,0:00:31.46,0:00:32.52,C,,0,0,0,,{\pos(540,1420)}OF MOUTH.
+Dialogue: 0,0:00:32.62,0:00:33.28,C,,0,0,0,,{\pos(540,1420)}THE FIRE CHIEF
+Dialogue: 0,0:00:33.28,0:00:33.86,C,,0,0,0,,{\pos(540,1420)}DIDN'T SEE A
+Dialogue: 0,0:00:33.86,0:00:34.58,C,,0,0,0,,{\pos(540,1420)}COMPLETE PAPER
+Dialogue: 0,0:00:34.58,0:00:36.06,C,,0,0,0,,{\pos(540,1420)}COPY UNTIL {\c&H2F30E5&}2:00{\c&HF2F2F2&}
+Dialogue: 0,0:00:36.06,0:00:37.26,C,,0,0,0,,{\pos(540,1420)}IN THE MORNING.
+Dialogue: 0,0:00:37.34,0:00:37.74,C,,0,0,0,,{\pos(540,1420)}AND ON THE
+Dialogue: 0,0:00:37.74,0:00:39.68,C,,0,0,0,,{\pos(540,1420)}BURNING CARS THEMSELVES,
+Dialogue: 0,0:00:39.82,0:00:40.30,C,,0,0,0,,{\pos(540,1420)}MANY OF THE
+Dialogue: 0,0:00:40.30,0:00:41.30,C,,0,0,0,,{\pos(540,1420)}WARNING PLACARDS
+Dialogue: 0,0:00:41.30,0:00:42.84,C,,0,0,0,,{\pos(540,1420)}HAD MELTED AWAY.
+Dialogue: 0,0:00:43.32,0:00:44.12,C,,0,0,0,,{\pos(540,1420)}AROUND {\c&H2F30E5&}11:00{\c&HF2F2F2&} THAT
+Dialogue: 0,0:00:44.12,0:00:44.52,C,,0,0,0,,{\pos(540,1420)}NIGHT,
+Dialogue: 0,0:00:44.52,0:00:45.82,C,,0,0,0,,{\pos(540,1420)}ABOUT {\c&H2F30E5&}2,000{\c&HF2F2F2&} RESIDENTS
+Dialogue: 0,0:00:45.82,0:00:46.48,C,,0,0,0,,{\pos(540,1420)}WITHIN A MILE
+Dialogue: 0,0:00:46.48,0:00:47.50,C,,0,0,0,,{\pos(540,1420)}OF THE TRACKS
+Dialogue: 0,0:00:47.50,0:00:47.96,C,,0,0,0,,{\pos(540,1420)}WERE TOLD TO
+Dialogue: 0,0:00:47.96,0:00:49.06,C,,0,0,0,,{\pos(540,1420)}LEAVE THEIR HOMES.

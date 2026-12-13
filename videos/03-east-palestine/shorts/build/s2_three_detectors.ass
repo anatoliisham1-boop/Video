@@ -1,0 +1,78 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Inter,78,&H00F2F2F2,&H00F2F2F2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.22,0:00:01.66,C,,0,0,0,,{\pos(540,1420)}32N PASSED THREE
+Dialogue: 0,0:00:01.66,0:00:02.06,C,,0,0,0,,{\pos(540,1420)}OF THEM ON
+Dialogue: 0,0:00:02.06,0:00:03.50,C,,0,0,0,,{\pos(540,1420)}ITS LAST EVENING.
+Dialogue: 0,0:00:03.80,0:00:05.22,C,,0,0,0,,{\pos(540,1420)}AT {\c&H2F30E5&}7:37{\c&HF2F2F2&} PM
+Dialogue: 0,0:00:05.22,0:00:05.80,C,,0,0,0,,{\pos(540,1420)}IN SEBRING,
+Dialogue: 0,0:00:05.80,0:00:06.82,C,,0,0,0,,{\pos(540,1420)}OHIO,
+Dialogue: 0,0:00:06.88,0:00:07.64,C,,0,0,0,,{\pos(540,1420)}THE DETECTOR READ
+Dialogue: 0,0:00:07.64,0:00:08.32,C,,0,0,0,,{\pos(540,1420)}THAT BEARING AT
+Dialogue: 0,0:00:08.32,0:00:09.98,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}38{\c&HF2F2F2&} DEGREES ABOVE
+Dialogue: 0,0:00:09.98,0:00:11.32,C,,0,0,0,,{\pos(540,1420)}THE AIR TEMPERATURE.
+Dialogue: 0,0:00:11.62,0:00:12.40,C,,0,0,0,,{\pos(540,1420)}NORMAL,
+Dialogue: 0,0:00:12.40,0:00:13.52,C,,0,0,0,,{\pos(540,1420)}NO ALERT.
+Dialogue: 0,0:00:13.98,0:00:15.40,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}34{\c&HF2F2F2&} MINUTES LATER,
+Dialogue: 0,0:00:15.40,0:00:16.08,C,,0,0,0,,{\pos(540,1420)}THE TRAIN ROLLED
+Dialogue: 0,0:00:16.08,0:00:16.72,C,,0,0,0,,{\pos(540,1420)}THROUGH THE TOWN
+Dialogue: 0,0:00:16.72,0:00:17.90,C,,0,0,0,,{\pos(540,1420)}OF SALEM.
+Dialogue: 0,0:00:18.30,0:00:19.12,C,,0,0,0,,{\pos(540,1420)}SECURITY CAMERAS
+Dialogue: 0,0:00:19.12,0:00:19.82,C,,0,0,0,,{\pos(540,1420)}ALONG THE STREET
+Dialogue: 0,0:00:19.82,0:00:20.40,C,,0,0,0,,{\pos(540,1420)}CAUGHT SOMETHING
+Dialogue: 0,0:00:20.40,0:00:21.28,C,,0,0,0,,{\pos(540,1420)}THE DETECTOR COULDN'T
+Dialogue: 0,0:00:21.28,0:00:22.60,C,,0,0,0,,{\pos(540,1420)}PUT INTO WORDS,
+Dialogue: 0,0:00:22.66,0:00:24.16,C,,0,0,0,,{\pos(540,1420)}A FIRE FLICKERING
+Dialogue: 0,0:00:24.16,0:00:25.08,C,,0,0,0,,{\pos(540,1420)}UNDER THE 23RD
+Dialogue: 0,0:00:25.08,0:00:25.98,C,,0,0,0,,{\pos(540,1420)}CAR.
+Dialogue: 0,0:00:26.16,0:00:27.12,C,,0,0,0,,{\pos(540,1420)}THE SALEM DETECTOR
+Dialogue: 0,0:00:27.12,0:00:27.72,C,,0,0,0,,{\pos(540,1420)}READ THE BEARING
+Dialogue: 0,0:00:27.72,0:00:29.10,C,,0,0,0,,{\pos(540,1420)}AT {\c&H2F30E5&}103{\c&HF2F2F2&} DEGREES
+Dialogue: 0,0:00:29.10,0:00:30.46,C,,0,0,0,,{\pos(540,1420)}ABOVE AMBIENT.
+Dialogue: 0,0:00:30.82,0:00:31.70,C,,0,0,0,,{\pos(540,1420)}NORFOLK SOUTHERN'S
+Dialogue: 0,0:00:31.70,0:00:33.16,C,,0,0,0,,{\pos(540,1420)}RULES ONLY WARNED
+Dialogue: 0,0:00:33.16,0:00:33.86,C,,0,0,0,,{\pos(540,1420)}THE CREW IF
+Dialogue: 0,0:00:33.86,0:00:34.68,C,,0,0,0,,{\pos(540,1420)}A BEARING HIT
+Dialogue: 0,0:00:34.68,0:00:36.70,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}170{\c&HF2F2F2&} DEGREES.
+Dialogue: 0,0:00:37.04,0:00:37.84,C,,0,0,0,,{\pos(540,1420)}SO,
+Dialogue: 0,0:00:37.84,0:00:38.48,C,,0,0,0,,{\pos(540,1420)}THE CREW HEARD
+Dialogue: 0,0:00:38.48,0:00:39.40,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}NOTHING{\c&HF2F2F2&},
+Dialogue: 0,0:00:40.00,0:00:40.84,C,,0,0,0,,{\pos(540,1420)}THE NEXT DETECTOR
+Dialogue: 0,0:00:40.84,0:00:41.94,C,,0,0,0,,{\pos(540,1420)}WAS {\c&H2F30E5&}19{\c&HF2F2F2&} MILES
+Dialogue: 0,0:00:41.94,0:00:42.80,C,,0,0,0,,{\pos(540,1420)}FURTHER ON IN
+Dialogue: 0,0:00:42.80,0:00:44.18,C,,0,0,0,,{\pos(540,1420)}EAST PALESTINE.
+Dialogue: 0,0:00:44.54,0:00:46.10,C,,0,0,0,,{\pos(540,1420)}AT {\c&H2F30E5&}8:52{\c&HF2F2F2&} PM,
+Dialogue: 0,0:00:46.10,0:00:47.88,C,,0,0,0,,{\pos(540,1420)}TRAIN 32N CROSSED
+Dialogue: 0,0:00:47.88,0:00:48.78,C,,0,0,0,,{\pos(540,1420)}IT AT {\c&H2F30E5&}43{\c&HF2F2F2&}
+Dialogue: 0,0:00:48.78,0:00:50.00,C,,0,0,0,,{\pos(540,1420)}MILES AN HOUR.
+Dialogue: 0,0:00:50.32,0:00:51.18,C,,0,0,0,,{\pos(540,1420)}THIS TIME,
+Dialogue: 0,0:00:51.18,0:00:51.94,C,,0,0,0,,{\pos(540,1420)}THE READING WAS
+Dialogue: 0,0:00:51.94,0:00:53.86,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}253{\c&HF2F2F2&} DEGREES ABOVE
+Dialogue: 0,0:00:53.86,0:00:54.88,C,,0,0,0,,{\pos(540,1420)}AMBIENT,
+Dialogue: 0,0:00:55.16,0:00:55.88,C,,0,0,0,,{\pos(540,1420)}THE HIGHEST THAT
+Dialogue: 0,0:00:55.88,0:00:56.60,C,,0,0,0,,{\pos(540,1420)}DETECTOR COULD
+Dialogue: 0,0:00:56.60,0:00:57.52,C,,0,0,0,,{\pos(540,1420)}MEASURE.
+Dialogue: 0,0:00:57.92,0:00:58.80,C,,0,0,0,,{\pos(540,1420)}A COMPUTER VOICE
+Dialogue: 0,0:00:58.80,0:00:59.46,C,,0,0,0,,{\pos(540,1420)}FILLED THE CAB,
+Dialogue: 0,0:00:59.46,0:01:01.14,C,,0,0,0,,{\pos(540,1420)}"CRITICAL {\c&H2F30E5&}ALARM{\c&HF2F2F2&},
+Dialogue: 0,0:01:01.14,0:01:02.56,C,,0,0,0,,{\pos(540,1420)}CRITICAL {\c&H2F30E5&}ALARM{\c&HF2F2F2&},
+Dialogue: 0,0:01:02.70,0:01:04.38,C,,0,0,0,,{\pos(540,1420)}CRITICAL {\c&H2F30E5&}ALARM{\c&HF2F2F2&}."
+Dialogue: 0,0:01:04.68,0:01:05.44,C,,0,0,0,,{\pos(540,1420)}THE ENGINEER BEGAN
+Dialogue: 0,0:01:05.44,0:01:05.96,C,,0,0,0,,{\pos(540,1420)}TO SLOW THE
+Dialogue: 0,0:01:05.96,0:01:06.84,C,,0,0,0,,{\pos(540,1420)}TRAIN.
+Dialogue: 0,0:01:07.14,0:01:07.58,C,,0,0,0,,{\pos(540,1420)}LESS THAN A
+Dialogue: 0,0:01:07.58,0:01:08.52,C,,0,0,0,,{\pos(540,1420)}MINUTE LATER,
+Dialogue: 0,0:01:08.52,0:01:09.70,C,,0,0,0,,{\pos(540,1420)}THE BEARING FAILED,
+Dialogue: 0,0:01:09.70,0:01:10.38,C,,0,0,0,,{\pos(540,1420)}THE AXLE CAME
+Dialogue: 0,0:01:10.38,0:01:11.32,C,,0,0,0,,{\pos(540,1420)}APART,
+Dialogue: 0,0:01:11.42,0:01:12.62,C,,0,0,0,,{\pos(540,1420)}AND {\c&H2F30E5&}38{\c&HF2F2F2&} CARS
+Dialogue: 0,0:01:12.62,0:01:13.70,C,,0,0,0,,{\pos(540,1420)}LEFT THE RAILS.

@@ -1,0 +1,67 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Inter,78,&H00F2F2F2,&H00F2F2F2,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.92,C,,0,0,0,,{\pos(540,1420)}THIS BLACK CLOUD
+Dialogue: 0,0:00:00.92,0:00:01.52,C,,0,0,0,,{\pos(540,1420)}ROSE OVER A
+Dialogue: 0,0:00:01.52,0:00:02.22,C,,0,0,0,,{\pos(540,1420)}SMALL TOWN IN
+Dialogue: 0,0:00:02.22,0:00:03.70,C,,0,0,0,,{\pos(540,1420)}OHIO ON FEBRUARY
+Dialogue: 0,0:00:03.70,0:00:04.34,C,,0,0,0,,{\pos(540,1420)}6TH,
+Dialogue: 0,0:00:04.34,0:00:05.62,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}2023{\c&HF2F2F2&}.
+Dialogue: 0,0:00:06.04,0:00:06.48,C,,0,0,0,,{\pos(540,1420)}IT WAS NOT
+Dialogue: 0,0:00:06.48,0:00:07.66,C,,0,0,0,,{\pos(540,1420)}AN ACCIDENT,
+Dialogue: 0,0:00:07.86,0:00:08.22,C,,0,0,0,,{\pos(540,1420)}IT WAS A
+Dialogue: 0,0:00:08.22,0:00:09.32,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}DECISION{\c&HF2F2F2&}.
+Dialogue: 0,0:00:09.94,0:00:10.58,C,,0,0,0,,{\pos(540,1420)}VINYLS TOLD THE
+Dialogue: 0,0:00:10.58,0:00:12.14,C,,0,0,0,,{\pos(540,1420)}CONTRACTORS DIRECTLY,
+Dialogue: 0,0:00:12.14,0:00:12.84,C,,0,0,0,,{\pos(540,1420)}"IF YOU VENT
+Dialogue: 0,0:00:12.84,0:00:14.04,C,,0,0,0,,{\pos(540,1420)}AND BURN,
+Dialogue: 0,0:00:14.16,0:00:14.70,C,,0,0,0,,{\pos(540,1420)}DON'T DO IT
+Dialogue: 0,0:00:14.70,0:00:16.62,C,,0,0,0,,{\pos(540,1420)}BECAUSE OF POLYMERIZATION,
+Dialogue: 0,0:00:16.84,0:00:17.58,C,,0,0,0,,{\pos(540,1420)}BECAUSE IT'S NOT
+Dialogue: 0,0:00:17.58,0:00:19.40,C,,0,0,0,,{\pos(540,1420)}HAPPENING." THAT
+Dialogue: 0,0:00:19.40,0:00:20.84,C,,0,0,0,,{\pos(540,1420)}MESSAGE {\c&H2F30E5&}NEVER{\c&HF2F2F2&} REACHED
+Dialogue: 0,0:00:20.84,0:00:21.80,C,,0,0,0,,{\pos(540,1420)}THE MAN MAKING
+Dialogue: 0,0:00:21.80,0:00:23.06,C,,0,0,0,,{\pos(540,1420)}THE {\c&H2F30E5&}DECISION{\c&HF2F2F2&}.
+Dialogue: 0,0:00:23.98,0:00:25.46,C,,0,0,0,,{\pos(540,1420)}ON FEBRUARY 6TH,
+Dialogue: 0,0:00:25.46,0:00:26.36,C,,0,0,0,,{\pos(540,1420)}THE INCIDENT COMMAND
+Dialogue: 0,0:00:26.36,0:00:27.16,C,,0,0,0,,{\pos(540,1420)}MET,
+Dialogue: 0,0:00:27.42,0:00:28.74,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}60{\c&HF2F2F2&} TO {\c&H2F30E5&}100{\c&HF2F2F2&}
+Dialogue: 0,0:00:28.74,0:00:29.66,C,,0,0,0,,{\pos(540,1420)}PEOPLE,
+Dialogue: 0,0:00:29.76,0:00:30.80,C,,0,0,0,,{\pos(540,1420)}INCLUDING THE GOVERNORS
+Dialogue: 0,0:00:30.80,0:00:31.60,C,,0,0,0,,{\pos(540,1420)}OF OHIO AND
+Dialogue: 0,0:00:31.60,0:00:32.86,C,,0,0,0,,{\pos(540,1420)}PENNSYLVANIA.
+Dialogue: 0,0:00:33.66,0:00:34.80,C,,0,0,0,,{\pos(540,1420)}OXY VINYLS WASN'T
+Dialogue: 0,0:00:34.80,0:00:35.84,C,,0,0,0,,{\pos(540,1420)}INVITED.
+Dialogue: 0,0:00:36.12,0:00:36.72,C,,0,0,0,,{\pos(540,1420)}{\c&H2F30E5&}NOBODY{\c&HF2F2F2&} IN THE
+Dialogue: 0,0:00:36.72,0:00:37.48,C,,0,0,0,,{\pos(540,1420)}ROOM MENTIONED
+Dialogue: 0,0:00:37.48,0:00:38.72,C,,0,0,0,,{\pos(540,1420)}THAT THE MANUFACTURER
+Dialogue: 0,0:00:38.72,0:00:40.04,C,,0,0,0,,{\pos(540,1420)}DISAGREED.
+Dialogue: 0,0:00:40.66,0:00:41.58,C,,0,0,0,,{\pos(540,1420)}AFTERWARD,
+Dialogue: 0,0:00:41.58,0:00:42.14,C,,0,0,0,,{\pos(540,1420)}THE FIRE CHIEF
+Dialogue: 0,0:00:42.14,0:00:42.82,C,,0,0,0,,{\pos(540,1420)}WAS TAKEN INTO
+Dialogue: 0,0:00:42.82,0:00:43.56,C,,0,0,0,,{\pos(540,1420)}A SEPARATE ROOM
+Dialogue: 0,0:00:43.56,0:00:44.38,C,,0,0,0,,{\pos(540,1420)}WITH THE RAILROAD'S
+Dialogue: 0,0:00:44.38,0:00:45.26,C,,0,0,0,,{\pos(540,1420)}TEAM.
+Dialogue: 0,0:00:45.58,0:00:46.20,C,,0,0,0,,{\pos(540,1420)}HE WAS TOLD
+Dialogue: 0,0:00:46.20,0:00:47.14,C,,0,0,0,,{\pos(540,1420)}HE HAD {\c&H2F30E5&}13{\c&HF2F2F2&}
+Dialogue: 0,0:00:47.14,0:00:48.76,C,,0,0,0,,{\pos(540,1420)}MINUTES TO DECIDE.
+Dialogue: 0,0:00:49.06,0:00:49.62,C,,0,0,0,,{\pos(540,1420)}THEY WANTED TO
+Dialogue: 0,0:00:49.62,0:00:50.52,C,,0,0,0,,{\pos(540,1420)}START BEFORE {\c&H2F30E5&}3:00{\c&HF2F2F2&}
+Dialogue: 0,0:00:50.52,0:00:51.38,C,,0,0,0,,{\pos(540,1420)}P.M.
+Dialogue: 0,0:00:51.64,0:00:52.20,C,,0,0,0,,{\pos(540,1420)}WHILE THE WEATHER
+Dialogue: 0,0:00:52.20,0:00:52.86,C,,0,0,0,,{\pos(540,1420)}WOULD STILL CARRY
+Dialogue: 0,0:00:52.86,0:00:53.54,C,,0,0,0,,{\pos(540,1420)}THE SMOKE UP
+Dialogue: 0,0:00:53.54,0:00:54.66,C,,0,0,0,,{\pos(540,1420)}AND AWAY.
+Dialogue: 0,0:00:55.00,0:00:55.54,C,,0,0,0,,{\pos(540,1420)}HE LATER SAID
+Dialogue: 0,0:00:55.54,0:00:56.58,C,,0,0,0,,{\pos(540,1420)}HE FELT OVERWHELMED
+Dialogue: 0,0:00:56.58,0:00:58.08,C,,0,0,0,,{\pos(540,1420)}AND BLINDSIDED.
+Dialogue: 0,0:00:58.08,0:00:59.06,C,,0,0,0,,{\pos(540,1420)}HE SAID YES.

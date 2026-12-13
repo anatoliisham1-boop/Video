@@ -6,8 +6,8 @@
 | Коли (17:00 ET) | Файл | Тривалість |
 |---|---|---|
 | Пн 14 гру | s1_row26.mp4 | 68 с |
-| Ср 16 гру | s2_154_flights.mp4 | 60 с |
-| Чт 17 гру | s3_no_record.mp4 | 59 с |
+| Чт 17 гру | s2_154_flights.mp4 | 60 с |
+| Нд 20 гру | s3_no_record.mp4 | 59 с |
 
 У Studio для кожного: **Related video → Four Missing Bolts: The Door That Fell Off a Brand-New Boeing**.
 Altered/synthetic content: **Yes** (AI-голос). Audience: not made for kids.
