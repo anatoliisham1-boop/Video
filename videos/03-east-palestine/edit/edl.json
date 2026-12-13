@@ -667,9 +667,9 @@
   },
   {
    "t": 413.82,
-   "kind": "img",
-   "src": "footage/main/Air_monitoring_device_in_East_Palestine_Ohio_Uva9Xup_.jpg",
-   "sat": 1.0
+   "kind": "vid",
+   "src": "footage/main/NTSB_B-Roll_of_the_February_3rd_2023_train_derailment_in_East_Palestine_Ohio_USA.webm",
+   "ss": 22
   },
   {
    "t": 415.94,
@@ -790,10 +790,13 @@
   },
   {
    "t": 510.06,
-   "kind": "vid",
-   "src": "footage/main/Ohio_Chemical_Explosion_Plume_CIRA_2023-02-06_.webm",
-   "ss": 0,
-   "speed": 0.35
+   "kind": "img",
+   "src": "footage/main/Aerial_view_Norfolk_Southern_freight_train_derailment_Feb_2023.jpg",
+   "zoom": [
+    1.15,
+    1.0
+   ],
+   "sat": 1.0
   },
   {
    "t": 516.38,
