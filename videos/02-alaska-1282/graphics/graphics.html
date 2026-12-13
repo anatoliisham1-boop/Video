@@ -1,0 +1,144 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0c0c0c;--fg:#f2f2f2;--mut:#8a8a8a;--dim:#3a3a3a;--red:#e5302f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;background:var(--bg);color:var(--fg);font-family:Inter,sans-serif;overflow:hidden}
+.g{display:none;width:1920px;height:1080px;position:relative}
+.g.on{display:flex}
+.c{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k{font:700 30px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.big{font-size:150px;font-weight:900;letter-spacing:-.035em;line-height:.98}
+.mid{font-size:72px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sub{font-size:40px;color:#bdbdbd;font-weight:500;margin-top:30px}
+.red{color:var(--red)}
+.rule{width:110px;height:6px;background:var(--red);margin:38px 0}
+svg text{font-family:Inter,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.q{font-size:58px;font-weight:600;line-height:1.3;max-width:1450px}
+</style></head><body>
+
+<div class="g c" id="title"><div class="k">Why It Breaks · Alaska Airlines 1282</div><div class="rule"></div>
+<div class="big">FOUR MISSING<br>BOLTS<span class="red">.</span></div></div>
+
+<div class="g c" id="t512"><div class="k">January 5, 2024 · Portland, Oregon</div><div class="big" style="font-size:240px">5:12 <span class="red">PM</span></div><div class="sub">Six minutes after takeoff</div></div>
+<div class="g c" id="alt"><div class="k">Climbing through</div><div class="big" style="font-size:240px">14,830 <span class="red">FT</span></div><div class="sub">Cabin pressure drops in one second</div></div>
+<div class="g c" id="landed"><div class="k">Back in Portland</div><div class="big" style="font-size:240px">5:26 <span class="red">PM</span></div><div class="sub">Landed 14 minutes after the bang · 177 on board · no deaths</div></div>
+<div class="g c" id="onboard"><div class="k">Flight 1282 · PDX → ONT</div><div class="big" style="font-size:200px">177</div><div class="sub">171 passengers · 2 pilots · 4 flight attendants</div></div>
+
+<!-- side view: where the plug is -->
+<div class="g c" id="plugloc"><svg width="1800" height="900" viewBox="0 0 1800 900" id="svgLoc"></svg></div>
+<!-- front view of plug: fittings + bolts -->
+<div class="g c" id="plug"><svg width="1800" height="1000" viewBox="0 0 1800 1000" id="svgPlug"></svg></div>
+<div class="g c" id="plugbolts"><svg width="1800" height="1000" viewBox="0 0 1800 1000" id="svgPlugB"></svg></div>
+<div class="g c" id="plugup"><svg width="1800" height="1000" viewBox="0 0 1800 1000" id="svgPlugU"></svg></div>
+<div class="g c" id="counter"><svg width="1800" height="1000" viewBox="0 0 1800 1000" id="svgCnt"></svg></div>
+
+<div class="g c" id="dims"><div class="k">Mid exit door plug</div><div class="big" style="font-size:180px">29 × 59 <span style="font-size:90px;color:#bdbdbd">in</span></div><div class="sub">63 lb · 12 stop fittings · 4 bolts</div></div>
+
+<div class="g c" id="seats"><svg width="1600" height="900" viewBox="0 0 1600 900" id="svgSeats"></svg></div>
+
+<div class="g c" id="route"><svg width="1700" height="900" viewBox="0 0 1700 900">
+ <text x="850" y="90" text-anchor="middle" fill="#8a8a8a" font-size="30" letter-spacing="6" font-weight="700" class="mono">HOW A 737 IS BUILT</text>
+ <path d="M300,650 C700,250 1100,200 1400,300" stroke="#f2f2f2" stroke-width="5" fill="none" stroke-dasharray="14 12"/>
+ <circle cx="300" cy="650" r="18" fill="#f2f2f2"/><circle cx="1400" cy="300" r="18" fill="#e5302f"/>
+ <text x="300" y="730" text-anchor="middle" fill="#f2f2f2" font-size="54" font-weight="800">WICHITA, KS</text>
+ <text x="300" y="780" text-anchor="middle" fill="#8a8a8a" font-size="32">Spirit AeroSystems · fuselage</text>
+ <text x="1400" y="230" text-anchor="middle" fill="#f2f2f2" font-size="54" font-weight="800">RENTON, WA</text>
+ <text x="1400" y="180" text-anchor="middle" fill="#8a8a8a" font-size="32">Boeing · final assembly</text>
+ <text x="860" y="420" text-anchor="middle" fill="#bdbdbd" font-size="38" font-weight="600">by rail · 1,500+ miles</text>
+</svg></div>
+
+<div class="g c" id="sept"><svg width="1840" height="1000" viewBox="0 0 1840 1000" id="svgSept"></svg></div>
+
+<div class="g c" id="record"><svg width="1840" height="900" viewBox="0 0 1840 900" id="svgRec"></svg></div>
+<div class="g c" id="norecord"><svg width="1840" height="900" viewBox="0 0 1840 900" id="svgRec2"></svg></div>
+
+<div class="g c" id="days30"><div class="k">Boeing security video kept for</div><div class="big" style="font-size:260px">30 <span class="red">DAYS</span></div><div class="sub">The plug was opened 108 days before the accident</div></div>
+<div class="g c" id="tenyrs"><div class="k">NTSB, final report</div><div class="rule"></div><div class="q">“The BPI had a documented history of compliance issues for at least <span class="red">10 years</span> before the accident.”</div><div class="sub" style="font-size:32px">BPI = Boeing’s instructions for removing parts</div></div>
+<div class="g c" id="lights"><div class="k">Pressurization AUTO FAIL light</div><div class="mid" style="margin-top:40px">Dec 7 · Jan 3 · Jan 4</div><div class="sub">NTSB: no evidence it was linked to the plug</div></div>
+<div class="g c" id="grounded"><div class="k">January 6, 2024</div><div class="big" style="font-size:240px">171</div><div class="sub">Boeing 737 MAX 9s grounded by the FAA</div></div>
+<div class="g c" id="recs"><div class="k">NTSB · June 24, 2025</div><div class="big" style="font-size:240px">19</div><div class="sub">new safety recommendations · 11 to the FAA · 8 to Boeing</div></div>
+<div class="g c" id="verdict"><div class="k">Probable cause · NTSB AIR-25-04</div><div class="rule"></div><div class="q">“…Boeing’s failure to provide adequate <span class="red">training, guidance, and oversight</span> necessary to ensure that manufacturing personnel could consistently and correctly comply with its parts removal process…”</div></div>
+<div class="g c" id="paper"><div class="big" style="font-size:130px">HELD TOGETHER<br>BY PAPER<span class="red">.</span></div></div>
+<div class="g c" id="end"><div class="big" style="font-size:170px">WHY IT<br>BREAKS<span class="red">.</span></div><div class="sub">How America works — and why it breaks</div></div>
+
+<script>
+const P=new URLSearchParams(location.search), id=location.search.slice(1).split('&')[0];
+document.getElementById(id)?.classList.add('on');
+const R='#e5302f',F='#f2f2f2',M='#8a8a8a',D='#3a3a3a';
+const el=(svg,h)=>svg.insertAdjacentHTML('beforeend',h);
+// --- side view
+(function(){const s=document.getElementById('svgLoc');
+ el(s,`<text x="900" y="80" text-anchor="middle" fill="${M}" font-size="30" letter-spacing="6" font-weight="700" class="mono">BOEING 737 MAX 9 · LEFT SIDE</text>
+ <path d="M120,430 Q140,360 260,350 L1520,350 Q1620,355 1660,300 L1720,200 L1760,200 L1740,380 Q1720,470 1600,480 L260,480 Q140,480 120,430Z" fill="#1c1c1c" stroke="${F}" stroke-width="4"/>
+ <path d="M700,470 L520,690 L640,690 L930,480Z" fill="#161616" stroke="${M}" stroke-width="3"/>`);
+ for(let x=330;x<1560;x+=34){ if(x>1060&&x<1120) continue; el(s,`<rect x="${x}" y="382" width="16" height="24" rx="7" fill="${M}"/>`);}
+ el(s,`<rect x="1062" y="370" width="54" height="92" rx="8" fill="none" stroke="${R}" stroke-width="6"/>
+ <rect x="1081" y="384" width="16" height="24" rx="7" fill="${M}"/>
+ <line x1="1089" y1="470" x2="1089" y2="600" stroke="${R}" stroke-width="3"/>
+ <text x="1089" y="650" text-anchor="middle" fill="${R}" font-size="44" font-weight="800">DOOR PLUG · ROW 26</text>
+ <text x="1089" y="700" text-anchor="middle" fill="${M}" font-size="30">an exit opening that Alaska didn't need</text>`);})();
+// --- plug front view
+function plug(s,{bolts=true,lift=0,boltsRed=true,label=true,note=''}={}){
+ const x0=650,y0=160,w=500,h=700;
+ el(s,`<rect x="${x0-90}" y="${y0-60}" width="${w+180}" height="${h+120}" fill="#141414" stroke="${D}" stroke-width="3"/>`);
+ // frame stops (fixed)
+ for(let i=0;i<6;i++){const y=y0+60+i*110; el(s,`<rect x="${x0-60}" y="${y}" width="44" height="34" fill="${M}"/><rect x="${x0+w+16}" y="${y}" width="44" height="34" fill="${M}"/>`);}
+ const g=`<g transform="translate(0,${-lift})">`;
+ let p=g+`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="18" fill="#262626" stroke="${F}" stroke-width="5"/>
+ <rect x="${x0+w/2-60}" y="${y0+200}" width="120" height="170" rx="40" fill="#111" stroke="${M}" stroke-width="3"/>`;
+ for(let i=0;i<6;i++){const y=y0+60+i*110+36; p+=`<rect x="${x0-14}" y="${y}" width="30" height="30" fill="${F}"/><rect x="${x0+w-16}" y="${y}" width="30" height="30" fill="${F}"/>`;}
+ p+='</g>'; el(s,p);
+ if(bolts){const c=boltsRed?R:F;
+  [[x0+40,y0-30],[x0+w-40,y0-30],[x0+40,y0+h+30],[x0+w-40,y0+h+30]].forEach(([x,y])=>el(s,`<circle cx="${x}" cy="${y}" r="20" fill="${c}"/><circle cx="${x}" cy="${y}" r="7" fill="#0c0c0c"/>`));}
+ if(label){el(s,`<text x="${x0-130}" y="${y0+300}" text-anchor="end" fill="${M}" font-size="30">plug fittings</text>
+  <text x="${x0-130}" y="${y0+340}" text-anchor="end" fill="${M}" font-size="30">rest on frame stops</text>`);}
+ if(note) el(s,note);
+}
+plug(document.getElementById('svgPlug'),{bolts:false,note:`<text x="1300" y="470" fill="${F}" font-size="44" font-weight="800">12 STOPS</text><text x="1300" y="520" fill="${M}" font-size="30">cabin pressure pushes</text><text x="1300" y="560" fill="${M}" font-size="30">the plug against them</text>
+ <path d="M1240,620 l60,0 m-20,-16 l20,16 l-20,16" stroke="${R}" stroke-width="5" fill="none"/>`});
+plug(document.getElementById('svgPlugB'),{note:`<text x="1300" y="470" fill="${R}" font-size="44" font-weight="800">4 BOLTS</text><text x="1300" y="520" fill="${M}" font-size="30">the only thing that</text><text x="1300" y="560" fill="${M}" font-size="30">stops it moving up</text>`});
+plug(document.getElementById('svgPlugU'),{bolts:false,lift:60,note:`<text x="1300" y="470" fill="${F}" font-size="44" font-weight="800">LIFTED</text><text x="1300" y="520" fill="${M}" font-size="30">fittings clear the stops —</text><text x="1300" y="560" fill="${M}" font-size="30">the plug can swing open</text>
+ <path d="M1240,380 l0,-70 m-16,20 l16,-20 l16,20" stroke="${R}" stroke-width="5" fill="none"/>`});
+// --- counter frame: ?counter&f=N (N flights, 0..155)
+(function(){const n=+(P.get('f')||0),s=document.getElementById('svgCnt');
+ const lift=Math.min(36,n/154*34)+(n>=155?400:0);
+ plug(s,{bolts:false,lift:Math.min(lift,40),label:false,note:''});
+ if(n>=155) el(s,`<rect x="650" y="160" width="500" height="700" fill="#0c0c0c"/><text x="900" y="530" text-anchor="middle" fill="${R}" font-size="64" font-weight="900">GONE</text>`);
+ el(s,`<text x="1300" y="420" fill="${M}" font-size="30" letter-spacing="5" class="mono" font-weight="700">FLIGHT</text>
+ <text x="1300" y="560" fill="${n>=155?R:F}" font-size="150" font-weight="900">${Math.max(1,n)}</text>
+ <text x="1300" y="620" fill="${M}" font-size="30">no bolts · plug creeps up</text>`);})();
+// --- seats
+(function(){const s=document.getElementById('svgSeats');
+ el(s,`<text x="800" y="70" text-anchor="middle" fill="${M}" font-size="30" letter-spacing="6" font-weight="700" class="mono">LEFT SIDE · ROWS 25–27</text>
+ <line x1="230" y1="120" x2="230" y2="800" stroke="${F}" stroke-width="6"/>`);
+ const rows=[25,26,27];rows.forEach((r,i)=>{const y=180+i*210;
+  el(s,`<text x="1330" y="${y+95}" fill="${M}" font-size="44" font-weight="800">${r}</text>`);
+  ['A','B','C'].forEach((c,j)=>{const x=300+j*190, empty=(r==26&&j<2);
+   el(s,`<rect x="${x}" y="${y}" width="150" height="150" rx="22" fill="${empty?'none':'#2a2a2a'}" stroke="${empty?R:M}" stroke-width="${empty?6:3}" ${empty?'stroke-dasharray="14 10"':''}/>
+   <text x="${x+75}" y="${y+95}" text-anchor="middle" fill="${empty?R:F}" font-size="44" font-weight="800">${r}${c}</text>`);});});
+ el(s,`<rect x="200" y="410" width="60" height="140" fill="${R}"/>
+ <text x="180" y="490" text-anchor="end" fill="${R}" font-size="34" font-weight="800">HOLE</text>
+ <text x="1000" y="500" fill="${R}" font-size="40" font-weight="800">EMPTY</text>
+ <text x="1000" y="545" fill="${M}" font-size="28">2 passengers came</text><text x="1000" y="580" fill="${M}" font-size="28">late to the airport</text>`);})();
+// --- September timeline
+(function(){const s=document.getElementById('svgSept');
+ const ev=[['JUL 28','Wichita: plug closed','4 bolts ✓',F],['AUG 31','Fuselage arrives','in Renton',M],['SEP 1','5 damaged rivets','found by Boeing',M],['SEP 6','Rivets stamped “replaced”','actually painted over',M],['SEP 11','Boeing: not acceptable','replace them',M],['SEP 14–17','Escalated','Tier 1 → 2 → 3',M],['SEP 18','PLUG OPENED','4 bolts removed',R],['SEP 19','PLUG CLOSED','no bolts · no record',R],['OCT 31','Delivered','to Alaska Airlines',F]];
+ el(s,`<text x="920" y="70" text-anchor="middle" fill="${M}" font-size="30" letter-spacing="6" font-weight="700" class="mono">RENTON FACTORY · 2023</text><line x1="80" y1="500" x2="1760" y2="500" stroke="${D}" stroke-width="4"/>`);
+ ev.forEach((e,i)=>{const x=120+i*200, up=i%2==0, y=up?380:640;
+  el(s,`<circle cx="${x}" cy="500" r="${e[3]==R?16:11}" fill="${e[3]}"/><line x1="${x}" y1="${up?420:520}" x2="${x}" y2="${up?480:580}" stroke="${D}" stroke-width="2"/>
+  <text x="${x}" y="${y-70}" text-anchor="middle" fill="${e[3]==R?R:F}" font-size="28" font-weight="800" class="mono">${e[0]}</text>
+  <text x="${x}" y="${y-26}" text-anchor="middle" fill="${e[3]==R?R:F}" font-size="25" font-weight="700">${e[1]}</text>
+  <text x="${x}" y="${y+8}" text-anchor="middle" fill="${M}" font-size="22">${e[2]}</text>`);});})();
+// --- removal record flow
+function flow(s,broken){const st=[['Part removed','plug opened'],['Removal record','created in system'],['Reinstall steps','bolts, nuts, pins'],['Inspector','checks & signs'],['Delivery','to the airline']];
+ el(s,`<text x="920" y="90" text-anchor="middle" fill="${M}" font-size="30" letter-spacing="6" font-weight="700" class="mono">${broken?'WHAT HAPPENED':'HOW IT SHOULD WORK'}</text>`);
+ st.forEach((t,i)=>{const x=60+i*360, bad=broken&&i==1, skip=broken&&(i==2||i==3);
+  const col=bad?R:skip?D:F;
+  el(s,`<rect x="${x}" y="330" width="300" height="200" rx="18" fill="${bad?'none':'#1c1c1c'}" stroke="${col}" stroke-width="${bad?6:3}" ${bad?'stroke-dasharray="16 10"':''}/>
+  <text x="${x+150}" y="420" text-anchor="middle" fill="${skip?'#555':bad?R:F}" font-size="34" font-weight="800">${t[0]}</text>
+  <text x="${x+150}" y="465" text-anchor="middle" fill="${skip?'#444':M}" font-size="26">${t[1]}</text>`);
+  if(i<4) el(s,`<path d="M${x+310},430 l40,0 m-14,-12 l14,12 l-14,12" stroke="${broken&&i>=1&&i<=2?D:M}" stroke-width="4" fill="none"/>`);});
+ if(broken) el(s,`<text x="570" y="610" text-anchor="middle" fill="${R}" font-size="40" font-weight="900">NEVER CREATED</text>
+ <text x="1110" y="610" text-anchor="middle" fill="#666" font-size="30">nothing to reinstall · nothing to check</text>`);}
+flow(document.getElementById('svgRec'),false);flow(document.getElementById('svgRec2'),true);
+</script></body></html>

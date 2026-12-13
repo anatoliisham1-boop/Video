@@ -32,6 +32,8 @@ for i in range(0,len(sel),20):
             cands=[(ii.get('thumburl') or ii['url']).split('?')[0].replace('//thumb.wikimedia.org/','//upload.wikimedia.org/')]; ext=os.path.splitext(cands[0])[1].lower()
         safe=re.sub(r'[^A-Za-z0-9._-]+','_',os.path.splitext(p['title'][5:])[0])[:110]
         fn=os.path.join(outdir,safe+ext)
+        if any(c.get('file')==os.path.basename(fn) for c in credits.values()):
+            safe=safe[:100]+'_'+re.sub(r'[^0-9]','',p['title'])[-3:]; fn=os.path.join(outdir,safe+ext)
         ok=any(dl(c,fn) for c in cands); time.sleep(2)
         if not ok: print('dl fail',p['title'],flush=True); continue
         credits[p['title']]={'file':os.path.basename(fn),'license':lic,'artist':re.sub('<[^>]+>','',em.get('Artist',{}).get('value',''))[:200].strip(),'source':ii.get('descriptionurl')}

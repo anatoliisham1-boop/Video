@@ -1,0 +1,982 @@
+{
+ "audio": "vo/full_voiceover.mp3",
+ "end": 684.0,
+ "output": "output/alaska_1282_v1.mp4",
+ "shots": [
+  {
+   "t": 0.0,
+   "kind": "img",
+   "src": "footage/main/N704AL_2023-10-28_KBFI.jpg",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 4.3,
+   "kind": "vid",
+   "src": "footage/main/18.0667_Minutes_of_Close-Up_Takeoffs_Landings_-_PORTLAND_AIRPORT_PDX_.webm",
+   "ss": 120
+  },
+  {
+   "t": 8.66,
+   "kind": "gfx",
+   "src": "graphics/t512.png"
+  },
+  {
+   "t": 14.54,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_02.jpg",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "pan": [
+    0.62,
+    0.45,
+    0.66,
+    0.42
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 20.7,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_05.jpg",
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 22.64,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_01.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "pan": [
+    0.5,
+    0.4,
+    0.5,
+    0.5
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 25.38,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__793.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 29.96,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_N707AL_a_brand_new_Boeing_737-9_MAX_departing_TPA.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 34.54,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__795.jpg",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 38.54,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_door_plug_inspected_at_NTSB_lab.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 42.56,
+   "kind": "gfx",
+   "src": "graphics/plugbolts.png"
+  },
+  {
+   "t": 48.62,
+   "kind": "img",
+   "src": "footage/main/Boeing_Plant_in_Renton_5-18-2010_4622746048_.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 51.04,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_03.jpg",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "pan": [
+    0.4,
+    0.5,
+    0.45,
+    0.5
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 55.74,
+   "kind": "gfx",
+   "src": "graphics/title.png"
+  },
+  {
+   "t": 60.42,
+   "kind": "img",
+   "src": "footage/main/Boeing_737-9_MAX_9_N931AK_msn_43353_ln_8152_5-22-2023_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 64.62,
+   "kind": "img",
+   "src": "footage/main/Boeing_737_MAX_9_-_Alaska_Airlines_-_N823AK.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 70.74,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_737_MAX_9_N913AK_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 73.76,
+   "kind": "img",
+   "src": "footage/main/WestJet_Boeing_737_MAX_8_Interior.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 76.8,
+   "kind": "img",
+   "src": "footage/main/Economy_class_cabin_interior_of_Boeing_737_MAX_aircraft_of_Flydubai_2022.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 83.1,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Boeing_737-9_MAX_N928AK_departing_Boston_June_2025_1.jpg",
+   "pan": [
+    0.45,
+    0.5,
+    0.55,
+    0.5
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 89.74,
+   "kind": "img",
+   "src": "footage/main/Alaska_737-9_MAX_N966AK_on_final_approach_to_Boston_Oct_2024_1.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 94.94,
+   "kind": "img",
+   "src": "footage/main/Alaska_737-9_MAX_N966AK_on_final_approach_to_Boston_Oct_2024_2.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 97.48,
+   "kind": "gfx",
+   "src": "graphics/plugloc.png"
+  },
+  {
+   "t": 102.42,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__794.jpg",
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 108.08,
+   "kind": "img",
+   "src": "footage/main/Southwest_737_MAX_8_Cabin.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 111.3,
+   "kind": "gfx",
+   "src": "graphics/dims.png"
+  },
+  {
+   "t": 118.44,
+   "kind": "vid",
+   "src": "footage/main/18.0667_Minutes_of_Close-Up_Takeoffs_Landings_-_PORTLAND_AIRPORT_PDX_.webm",
+   "ss": 340
+  },
+  {
+   "t": 120.96,
+   "kind": "img",
+   "src": "footage/main/737_MAX_cockpit.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 126.54,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Boeing_737-9_MAX_N928AK_departing_Boston_June_2025_2.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 133.98,
+   "kind": "gfx",
+   "src": "graphics/plug.png"
+  },
+  {
+   "t": 138.9,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_door_plug_inspected_at_NTSB_lab.jpg",
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 145.2,
+   "kind": "gfx",
+   "src": "graphics/plug.png"
+  },
+  {
+   "t": 152.94,
+   "kind": "img",
+   "src": "footage/main/Alaska_1282_door_plug_NTSB_02.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 155.92,
+   "kind": "gfx",
+   "src": "graphics/plugup.png"
+  },
+  {
+   "t": 162.94,
+   "kind": "gfx",
+   "src": "graphics/plug.png"
+  },
+  {
+   "t": 166.56,
+   "kind": "gfx",
+   "src": "graphics/plugbolts.png"
+  },
+  {
+   "t": 171.98,
+   "kind": "img",
+   "src": "footage/main/Alaska_1282_door_plug_NTSB_01.jpg",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 175.68,
+   "kind": "img",
+   "src": "footage/main/Portland_International_Airport_Aerial_August_2022.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 183.6,
+   "kind": "gfx",
+   "src": "graphics/onboard.png"
+  },
+  {
+   "t": 189.58,
+   "kind": "img",
+   "src": "footage/main/N704AL_2023-10-28_KBFI.jpg",
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "pan": [
+    0.5,
+    0.55,
+    0.55,
+    0.55
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 195.76,
+   "kind": "gfx",
+   "src": "graphics/alt.png"
+  },
+  {
+   "t": 202.32,
+   "kind": "img",
+   "src": "footage/main/737_MAX_cockpit.jpg",
+   "zoom": [
+    1.15,
+    1.3
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 204.96,
+   "kind": "vid",
+   "src": "footage/main/Video_of_Cockpit_in_night.webm",
+   "ss": 20
+  },
+  {
+   "t": 207.26,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_04.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 211.86,
+   "kind": "img",
+   "src": "footage/main/737_Max_Cockpit.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 216.48,
+   "kind": "vid",
+   "src": "footage/main/Adria_Airways_A319_Night_landing_takeoff_Frankfurt_Landing_at_Ljubljana_cockpit_.webm",
+   "ss": 300
+  },
+  {
+   "t": 221.3,
+   "kind": "vid",
+   "src": "footage/main/Video_of_Cockpit_in_night.webm",
+   "ss": 40
+  },
+  {
+   "t": 226.88,
+   "kind": "vid",
+   "src": "footage/main/18.0667_Minutes_of_Close-Up_Takeoffs_Landings_-_PORTLAND_AIRPORT_PDX_.webm",
+   "ss": 500
+  },
+  {
+   "t": 231.64,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 234.66,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_05.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 238.7,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__792.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 241.86,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_01.jpg",
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 248.66,
+   "kind": "gfx",
+   "src": "graphics/seats.png"
+  },
+  {
+   "t": 252.12,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__793.jpg",
+   "zoom": [
+    1.1,
+    1.2
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 256.08,
+   "kind": "gfx",
+   "src": "graphics/seats.png"
+  },
+  {
+   "t": 261.28,
+   "kind": "img",
+   "src": "footage/main/Portland_International_Airport_Aerial_August_2022.jpg",
+   "zoom": [
+    1.15,
+    1.3
+   ],
+   "pan": [
+    0.4,
+    0.5,
+    0.6,
+    0.5
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 268.58,
+   "kind": "vid",
+   "src": "footage/main/18.0667_Minutes_of_Close-Up_Takeoffs_Landings_-_PORTLAND_AIRPORT_PDX_.webm",
+   "ss": 180
+  },
+  {
+   "t": 273.76,
+   "kind": "gfx",
+   "src": "graphics/landed.png"
+  },
+  {
+   "t": 279.36,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__796.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 284.26,
+   "kind": "img",
+   "src": "footage/main/AlaskaAirlines1282.jpg",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 287.94,
+   "kind": "img",
+   "src": "footage/main/Alaska_1282_door_plug_NTSB_03.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 292.8,
+   "kind": "img",
+   "src": "footage/main/Alaska_1282_door_plug_NTSB_01.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 299.52,
+   "kind": "img",
+   "src": "footage/main/Portland_at_night_3561.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 304.04,
+   "kind": "img",
+   "src": "footage/main/AlaskaAirlines1282.jpg",
+   "zoom": [
+    1.3,
+    1.5
+   ],
+   "pan": [
+    0.4,
+    0.35,
+    0.42,
+    0.38
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 311.44,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_door_plug_inspected_at_NTSB_lab.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 315.48,
+   "kind": "gfx",
+   "src": "graphics/plug.png"
+  },
+  {
+   "t": 318.24,
+   "kind": "img",
+   "src": "footage/main/Alaska_1282_door_plug_NTSB_02.jpg",
+   "zoom": [
+    1.15,
+    1.3
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 324.86,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_02.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 330.04,
+   "kind": "gfx",
+   "src": "graphics/plug.png"
+  },
+  {
+   "t": 336.3,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__795.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 341.44,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_03.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 347.18,
+   "kind": "img",
+   "src": "footage/main/N704AL_2023-10-28_KBFI.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 350.94,
+   "kind": "img",
+   "src": "footage/main/Boeing_Plant_in_Renton_5-18-2010_4622746048_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 355.74,
+   "kind": "img",
+   "src": "footage/main/Aerial_Boeing_Renton_Factory_November_2011.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 359.2,
+   "kind": "img",
+   "src": "footage/main/Boeing_Wichita.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 364.62,
+   "kind": "img",
+   "src": "footage/main/Boeing_737_fuselage_train_hull_3473.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 370.72,
+   "kind": "img",
+   "src": "footage/main/Plane_Train_-_Flickr_-_brewbooks.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 374.18,
+   "kind": "gfx",
+   "src": "graphics/route.png"
+  },
+  {
+   "t": 382.44,
+   "kind": "img",
+   "src": "footage/main/Boeing_Renton_Factory_from_the_south_2019.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 385.58,
+   "kind": "img",
+   "src": "footage/main/Secretary_Kerry_Arrives_at_the_Boeing_Co._s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regi.jpg",
+   "zoom": [
+    1.2,
+    1.35
+   ],
+   "pan": [
+    0.25,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 393.14,
+   "kind": "gfx",
+   "src": "graphics/sept.png"
+  },
+  {
+   "t": 405.12,
+   "kind": "img",
+   "src": "footage/main/Secretary_Kerry_Arrives_at_the_Boeing_Co._s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pa_737.jpg",
+   "zoom": [
+    1.3,
+    1.45
+   ],
+   "pan": [
+    0.2,
+    0.3,
+    0.25,
+    0.3
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 411.06,
+   "kind": "gfx",
+   "src": "graphics/sept.png"
+  },
+  {
+   "t": 414.98,
+   "kind": "gfx",
+   "src": "graphics/plugbolts.png"
+  },
+  {
+   "t": 418.18,
+   "kind": "gfx",
+   "src": "graphics/plugup.png"
+  },
+  {
+   "t": 421.98,
+   "kind": "gfx",
+   "src": "graphics/sept.png"
+  },
+  {
+   "t": 425.88,
+   "kind": "img",
+   "src": "footage/main/Alaska_1282_door_plug_NTSB_02.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 430.96,
+   "kind": "img",
+   "src": "footage/main/Boeing_Plant_in_Renton_5-18-2010_4622746048_.jpg",
+   "zoom": [
+    1.15,
+    1.3
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 434.4,
+   "kind": "gfx",
+   "src": "graphics/sept.png"
+  },
+  {
+   "t": 440.1,
+   "kind": "gfx",
+   "src": "graphics/plug.png"
+  },
+  {
+   "t": 443.52,
+   "kind": "img",
+   "src": "footage/main/Boeing_737_MAX_23514088802_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 446.82,
+   "kind": "img",
+   "src": "footage/main/Renton_7648.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 448.84,
+   "kind": "gfx",
+   "src": "graphics/record.png"
+  },
+  {
+   "t": 452.88,
+   "kind": "img",
+   "src": "footage/main/Secretary_Kerry_Arrives_at_the_Boeing_Co._s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regi.jpg",
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "pan": [
+    0.7,
+    0.3,
+    0.65,
+    0.3
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 462.16,
+   "kind": "gfx",
+   "src": "graphics/record.png"
+  },
+  {
+   "t": 467.38,
+   "kind": "img",
+   "src": "footage/main/Boeing_Plant_in_Renton_5-18-2010_4622746048_.jpg",
+   "pan": [
+    0.3,
+    0.5,
+    0.4,
+    0.5
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 469.94,
+   "kind": "gfx",
+   "src": "graphics/record.png"
+  },
+  {
+   "t": 475.88,
+   "kind": "gfx",
+   "src": "graphics/norecord.png"
+  },
+  {
+   "t": 483.36,
+   "kind": "img",
+   "src": "footage/main/Aerial_Boeing_Renton_Factory_November_2011.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 488.2,
+   "kind": "img",
+   "src": "footage/main/N704AL_2023-10-28_KBFI.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 493.2,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_N707AL_a_brand_new_Boeing_737-9_MAX_departing_TPA.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 498.46,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 502.68,
+   "kind": "img",
+   "src": "footage/main/Secretary_Kerry_Arrives_at_the_Boeing_Co._s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pa_737.jpg",
+   "zoom": [
+    1.2,
+    1.3
+   ],
+   "pan": [
+    0.6,
+    0.4,
+    0.55,
+    0.4
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 506.88,
+   "kind": "gfx",
+   "src": "graphics/days30.png"
+  },
+  {
+   "t": 513.58,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__796.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 517.22,
+   "kind": "gfx",
+   "src": "graphics/tenyrs.png"
+  },
+  {
+   "t": 528.8,
+   "kind": "img",
+   "src": "footage/main/Boeing_Renton_Factory_from_the_south_2019.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 534.16,
+   "kind": "gfx",
+   "src": "graphics/plug.png"
+  },
+  {
+   "t": 536.46,
+   "kind": "img",
+   "src": "footage/main/737_MAX_cockpit.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 539.66,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Boeing_737-9_MAX_N928AK_departing_Boston_June_2025_1.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 542.2,
+   "kind": "img",
+   "src": "footage/main/Alaska_737-9_MAX_N966AK_on_final_approach_to_Boston_Oct_2024_1.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 545.76,
+   "kind": "vid",
+   "src": "graphics/counter.mp4",
+   "ss": 0,
+   "speed": 0.68
+  },
+  {
+   "t": 560.44,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_05.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 564.3,
+   "kind": "gfx",
+   "src": "graphics/lights.png"
+  },
+  {
+   "t": 569.94,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_737_MAX_9_N913AK_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 575.16,
+   "kind": "gfx",
+   "src": "graphics/lights.png"
+  },
+  {
+   "t": 580.16,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_03.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 585.86,
+   "kind": "img",
+   "src": "footage/main/Boeing_Plant_in_Renton_5-18-2010_4622746048_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 589.82,
+   "kind": "img",
+   "src": "footage/main/Secretary_Kerry_Arrives_at_the_Boeing_Co._s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regi.jpg",
+   "zoom": [
+    1.2,
+    1.35
+   ],
+   "pan": [
+    0.3,
+    0.3,
+    0.25,
+    0.3
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 594.3,
+   "kind": "gfx",
+   "src": "graphics/grounded.png"
+  },
+  {
+   "t": 600.44,
+   "kind": "img",
+   "src": "footage/main/NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__794.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 605.92,
+   "kind": "img",
+   "src": "footage/main/Aerial_Boeing_Renton_Factory_November_2011.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 611.0,
+   "kind": "img",
+   "src": "footage/main/Boeing_Renton_Factory_from_the_south_2019.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 613.78,
+   "kind": "gfx",
+   "src": "graphics/recs.png"
+  },
+  {
+   "t": 623.16,
+   "kind": "img",
+   "src": "footage/main/Chair-Homendy-2024.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 627.16,
+   "kind": "gfx",
+   "src": "graphics/verdict.png"
+  },
+  {
+   "t": 635.9,
+   "kind": "img",
+   "src": "footage/main/Boeing_737_MAX_9_-_Alaska_Airlines_-_N823AK.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 638.8,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_door_plug_inspected_at_NTSB_lab.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 641.78,
+   "kind": "gfx",
+   "src": "graphics/paper.png"
+  },
+  {
+   "t": 645.14,
+   "kind": "img",
+   "src": "footage/main/Boeing_Plant_in_Renton_5-18-2010_4622746048_.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 652.68,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Boeing_737-9_MAX_N928AK_departing_Boston_June_2025_2.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 656.88,
+   "kind": "img",
+   "src": "footage/main/Alaska_1282_door_plug_NTSB_02.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 660.18,
+   "kind": "vid",
+   "src": "footage/main/18.0667_Minutes_of_Close-Up_Takeoffs_Landings_-_PORTLAND_AIRPORT_PDX_.webm",
+   "ss": 360
+  },
+  {
+   "t": 663.16,
+   "kind": "gfx",
+   "src": "graphics/seats.png"
+  },
+  {
+   "t": 665.48,
+   "kind": "gfx",
+   "src": "graphics/norecord.png"
+  },
+  {
+   "t": 669.96,
+   "kind": "gfx",
+   "src": "graphics/plugbolts.png"
+  },
+  {
+   "t": 671.32,
+   "kind": "img",
+   "src": "footage/main/Alaska_Airlines_Flight_1282_NTSB_03.jpg",
+   "sat": 1.0
+  },
+  {
+   "t": 673.02,
+   "kind": "img",
+   "src": "footage/main/N704AL_2023-10-28_KBFI.jpg",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "sat": 1.0
+  },
+  {
+   "t": 677.6,
+   "kind": "gfx",
+   "src": "graphics/end.png"
+  }
+ ]
+}

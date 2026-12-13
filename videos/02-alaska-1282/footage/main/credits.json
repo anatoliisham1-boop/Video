@@ -77,42 +77,6 @@
   "artist": "Nick Dean",
   "source": "https://commons.wikimedia.org/wiki/File:N704AL_2023-10-28_KBFI.jpg"
  },
- "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 1.jpg": {
-  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
-  "license": "Public domain",
-  "artist": "NTSBgov",
-  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_1.jpg"
- },
- "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 2.jpg": {
-  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
-  "license": "Public domain",
-  "artist": "NTSBgov",
-  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_2.jpg"
- },
- "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 3.jpg": {
-  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
-  "license": "Public domain",
-  "artist": "NTSBgov",
-  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_3.jpg"
- },
- "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 4.jpg": {
-  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
-  "license": "Public domain",
-  "artist": "NTSBgov",
-  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_4.jpg"
- },
- "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 5.jpg": {
-  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
-  "license": "Public domain",
-  "artist": "NTSBgov",
-  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_5.jpg"
- },
- "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 6.jpg": {
-  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
-  "license": "Public domain",
-  "artist": "NTSBgov",
-  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_6.jpg"
- },
  "File:18.0667 Minutes of Close-Up Takeoffs & Landings - PORTLAND AIRPORT (PDX).webm": {
   "file": "18.0667_Minutes_of_Close-Up_Takeoffs_Landings_-_PORTLAND_AIRPORT_PDX_.webm",
   "license": "CC BY 3.0",
@@ -317,11 +281,29 @@
   "artist": "Chris Light",
   "source": "https://commons.wikimedia.org/wiki/File:Renton_7648.jpg"
  },
- "File:Secretary Kerry Arrives at the Boeing Co.'s 737 Airplane Factory in Advance of Speech on U.S. and Pacific Regional Trade Policy.jpg": {
-  "file": "Secretary_Kerry_Arrives_at_the_Boeing_Co._s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regi.jpg",
+ "File:737 Max Cockpit.jpg": {
+  "file": "737_Max_Cockpit.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Funforme3",
+  "source": "https://commons.wikimedia.org/wiki/File:737_Max_Cockpit.jpg"
+ },
+ "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 1.jpg": {
+  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_.jpg",
   "license": "Public domain",
-  "artist": "Us Department of State",
-  "source": "https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Arrives_at_the_Boeing_Co.%27s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regional_Trade_Policy.jpg"
+  "artist": "NTSBgov",
+  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_1.jpg"
+ },
+ "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 4.jpg": {
+  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__794.jpg",
+  "license": "Public domain",
+  "artist": "NTSBgov",
+  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_4.jpg"
+ },
+ "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 5.jpg": {
+  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__795.jpg",
+  "license": "Public domain",
+  "artist": "NTSBgov",
+  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_5.jpg"
  },
  "File:Secretary Kerry Arrives at the Boeing Co.'s 737 Airplane Factory in Advance of Speech on U.S. and Pacific Regional Trade Policy 2.jpg": {
   "file": "Secretary_Kerry_Arrives_at_the_Boeing_Co._s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regi.jpg",
@@ -329,10 +311,28 @@
   "artist": "US Department of State",
   "source": "https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Arrives_at_the_Boeing_Co.%27s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regional_Trade_Policy_2.jpg"
  },
- "File:737 Max Cockpit.jpg": {
-  "file": "737_Max_Cockpit.jpg",
-  "license": "CC BY-SA 4.0",
-  "artist": "Funforme3",
-  "source": "https://commons.wikimedia.org/wiki/File:737_Max_Cockpit.jpg"
+ "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 2.jpg": {
+  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__792.jpg",
+  "license": "Public domain",
+  "artist": "NTSBgov",
+  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_2.jpg"
+ },
+ "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 3.jpg": {
+  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__793.jpg",
+  "license": "Public domain",
+  "artist": "NTSBgov",
+  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_3.jpg"
+ },
+ "File:NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 6.jpg": {
+  "file": "NTSB_investigation_of_the_January_5_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing__796.jpg",
+  "license": "Public domain",
+  "artist": "NTSBgov",
+  "source": "https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_6.jpg"
+ },
+ "File:Secretary Kerry Arrives at the Boeing Co.'s 737 Airplane Factory in Advance of Speech on U.S. and Pacific Regional Trade Policy.jpg": {
+  "file": "Secretary_Kerry_Arrives_at_the_Boeing_Co._s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pa_737.jpg",
+  "license": "Public domain",
+  "artist": "Us Department of State",
+  "source": "https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Arrives_at_the_Boeing_Co.%27s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regional_Trade_Policy.jpg"
  }
 }

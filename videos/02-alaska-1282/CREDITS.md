@@ -1,0 +1,51 @@
+# Credits — Video 2 (Alaska 1282)
+
+## CC-licensed
+- AlaskaAirlines1282.jpg — MediaGuy768 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:AlaskaAirlines1282.jpg
+- N704AL 2023-10-28 KBFI.jpg — Nick Dean — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:N704AL_2023-10-28_KBFI.jpg
+- 18.0667 Minutes of Close-Up Takeoffs & Landings - PORTLAND AIRPORT (PDX).webm — PDX Spotting — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:18.0667_Minutes_of_Close-Up_Takeoffs_%26_Landings_-_PORTLAND_AIRPORT_(PDX).webm
+- 737 MAX cockpit.jpg — GeoMancer448 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:737_MAX_cockpit.jpg
+- Adria Airways A319 Night landing takeoff Frankfurt + Landing at Ljubljana (cockpit).ogv — jan tisler — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Adria_Airways_A319_Night_landing_takeoff_Frankfurt_%2B_Landing_at_Ljubljana_(cockpit).ogv
+- Boeing Wichita.jpg — mhowry/Matt Howry — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Boeing_Wichita.jpg
+- Economy class cabin interior of Boeing 737 MAX aircraft of Flydubai, 2022.jpg — Kgbo — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Economy_class_cabin_interior_of_Boeing_737_MAX_aircraft_of_Flydubai,_2022.jpg
+- Plane Train - Flickr - brewbooks.jpg — brewbooks from near Seattle, USA — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Plane_Train_-_Flickr_-_brewbooks.jpg
+- Portland International Airport Aerial August 2022.jpg — Truflip99 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Portland_International_Airport_Aerial_August_2022.jpg
+- Portland at night 3561.jpg — Chris Light — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Portland_at_night_3561.jpg
+- Southwest 737 MAX 8 Cabin.jpg — Ian Abbott — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Southwest_737_MAX_8_Cabin.jpg
+- Video of Cockpit in night.ogv — Freshman404, with special thanks to Nick — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Video_of_Cockpit_in_night.ogv
+- WestJet Boeing 737 MAX 8 Interior.jpg — Troutfarm27 — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:WestJet_Boeing_737_MAX_8_Interior.jpg
+- Aerial Boeing Renton Factory November 2011.jpg — Jelson25 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Aerial_Boeing_Renton_Factory_November_2011.jpg
+- Alaska 737-9 MAX N966AK on final approach to Boston Oct 2024 1.jpg — 4300streetcar — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Alaska_737-9_MAX_N966AK_on_final_approach_to_Boston_Oct_2024_1.jpg
+- Alaska 737-9 MAX N966AK on final approach to Boston Oct 2024 2.jpg — 4300streetcar — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Alaska_737-9_MAX_N966AK_on_final_approach_to_Boston_Oct_2024_2.jpg
+- Alaska Airlines 737 MAX 9 (N913AK).jpg — Sam Almo-Milkin — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_737_MAX_9_(N913AK).jpg
+- Alaska Airlines Boeing 737-9 MAX N928AK departing Boston June 2025 1.jpg — 4300streetcar — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_Boeing_737-9_MAX_N928AK_departing_Boston_June_2025_1.jpg
+- Alaska Airlines Boeing 737-9 MAX N928AK departing Boston June 2025 2.jpg — 4300streetcar — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_Boeing_737-9_MAX_N928AK_departing_Boston_June_2025_2.jpg
+- Alaska Airlines N707AL a brand new Boeing 737-9 MAX departing TPA.jpg — Andrew Heneen — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_N707AL_a_brand_new_Boeing_737-9_MAX_departing_TPA.jpg
+- Boeing 737-9 MAX 9 (N931AK, msn 43353, ln 8152) (5-22-2023).jpg — ZLEA — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Boeing_737-9_MAX_9_(N931AK,_msn_43353,_ln_8152)_(5-22-2023).jpg
+- Boeing 737 MAX (23514088802).jpg — Aka The Beav from Seattle, Washington — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Boeing_737_MAX_(23514088802).jpg
+- Boeing 737 MAX 9 - Alaska Airlines - N823AK.jpg — Oleg Yunakov — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Boeing_737_MAX_9_-_Alaska_Airlines_-_N823AK.jpg
+- Boeing 737 fuselage train hull 3473.jpg — Dan Bennett from Seattle, USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Boeing_737_fuselage_train_hull_3473.jpg
+- Boeing Renton Factory from the south, 2019.jpg — SounderBruce — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Boeing_Renton_Factory_from_the_south,_2019.jpg
+- Renton 7648.jpg — Chris Light — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Renton_7648.jpg
+- 737 Max Cockpit.jpg — Funforme3 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:737_Max_Cockpit.jpg
+
+## Public domain
+- Alaska 1282 door plug NTSB 01.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_1282_door_plug_NTSB_01.jpg
+- Alaska 1282 door plug NTSB 02.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_1282_door_plug_NTSB_02.jpg
+- Alaska 1282 door plug NTSB 03.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_1282_door_plug_NTSB_03.jpg
+- Alaska Airlines Flight 1282 NTSB 01.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_Flight_1282_NTSB_01.jpg
+- Alaska Airlines Flight 1282 NTSB 02.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_Flight_1282_NTSB_02.jpg
+- Alaska Airlines Flight 1282 NTSB 03.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_Flight_1282_NTSB_03.jpg
+- Alaska Airlines Flight 1282 NTSB 04.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_Flight_1282_NTSB_04.jpg
+- Alaska Airlines Flight 1282 NTSB 05.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_Flight_1282_NTSB_05.jpg
+- Alaska Airlines door plug inspected at NTSB lab.jpg — National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Alaska_Airlines_door_plug_inspected_at_NTSB_lab.jpg
+- Chair-Homendy-2024.jpg — w:National Transportation Safety Board — https://commons.wikimedia.org/wiki/File:Chair-Homendy-2024.jpg
+- Boeing Plant in Renton, 5-18-2010 (4622746048).jpg — U.S. Department of the Treasury — https://commons.wikimedia.org/wiki/File:Boeing_Plant_in_Renton,_5-18-2010_(4622746048).jpg
+- NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 1.jpg — NTSBgov — https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_1.jpg
+- NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 4.jpg — NTSBgov — https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_4.jpg
+- NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 5.jpg — NTSBgov — https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_5.jpg
+- Secretary Kerry Arrives at the Boeing Co.'s 737 Airplane Factory in Advance of Speech on U.S. and Pacific Regional Trade Policy 2.jpg — US Department of State — https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Arrives_at_the_Boeing_Co.%27s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regional_Trade_Policy_2.jpg
+- NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 2.jpg — NTSBgov — https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_2.jpg
+- NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 3.jpg — NTSBgov — https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_3.jpg
+- NTSB investigation of the January 5, 2023 accident involving Alaska Airlines Flight 1282 on a Boeing 737-9 MAX - 6.jpg — NTSBgov — https://commons.wikimedia.org/wiki/File:NTSB_investigation_of_the_January_5,_2023_accident_involving_Alaska_Airlines_Flight_1282_on_a_Boeing_737-9_MAX_-_6.jpg
+- Secretary Kerry Arrives at the Boeing Co.'s 737 Airplane Factory in Advance of Speech on U.S. and Pacific Regional Trade Policy.jpg — Us Department of State — https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Arrives_at_the_Boeing_Co.%27s_737_Airplane_Factory_in_Advance_of_Speech_on_U.S._and_Pacific_Regional_Trade_Policy.jpg
